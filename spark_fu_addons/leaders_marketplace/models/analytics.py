@@ -99,13 +99,15 @@ class AnalyticsSnapshot(models.Model):
             rec.summary_html = rec._summary() if rec.payload else False
 
     def _summary(self):
-        """The numbers of the report as plain tables and tiles, in the language of the person looking at it."""
+        """The numbers of the report as a page a person can read: tiles, bars and small tables, in the language of the
+        person looking at it. Inline styles only, so it looks the same wherever it is shown."""
         from markupsafe import Markup, escape
         self.ensure_one()
         ar = (self.env.lang or "").startswith("ar")
         i = 0 if ar else 1
         T = lambda a, e: a if ar else e  # noqa: E731
         d = json.loads(self.payload)
+        ink, muted, line, soft, brand = "#1f2937", "#6b7280", "#e5e7eb", "#f3f4f6", "#714b67"
 
         def num(value):
             return escape("{:,}".format(value) if isinstance(value, int) else value)
@@ -113,39 +115,139 @@ class AnalyticsSnapshot(models.Model):
         def name(pair):
             return escape(pair["ar" if ar else "en"])
 
-        def table(headers, rows):
-            head = Markup("").join(Markup("<th>%s</th>") % h for h in headers)
-            body = Markup("").join(Markup("<tr>%s</tr>") % Markup("").join(Markup("<td>%s</td>") % c for c in row) for row in rows)
-            return Markup('<table class="table table-sm table-striped"><thead><tr>%s</tr></thead><tbody>%s</tbody></table>') % (head, body)
+        def title(text, hint=""):
+            hint = Markup('<div style="color:%s;font-size:13px;margin-top:2px">%s</div>') % (muted, hint) if hint else ""
+            return Markup('<div style="margin:28px 0 12px"><div style="font-size:18px;font-weight:600;color:%s">%s</div>%s</div>') % (ink, text, hint)
 
+        def bar(label, value, top, text, color=brand):
+            width = max(2, round(100.0 * value / top)) if top else 0
+            return Markup(
+                '<div style="display:flex;align-items:center;gap:12px;margin:6px 0">'
+                '<div style="flex:0 0 190px;font-size:14px;color:%s">%s</div>'
+                '<div style="flex:1;background:%s;border-radius:6px;height:16px;overflow:hidden">'
+                '<div style="width:%s%%;background:%s;height:100%%"></div></div>'
+                '<div style="flex:0 0 70px;font-size:14px;font-weight:600;color:%s;text-align:end">%s</div></div>'
+            ) % (ink, label, soft, width, color, ink, text)
+
+        def columns(values, labels, height=70):
+            top = max(values) or 1
+            cols = Markup("").join(
+                Markup('<div title="%s" style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:%spx">'
+                       '<div style="height:%spx;background:%s;border-radius:3px 3px 0 0;min-height:%s"></div></div>')
+                % (labels[n], height, round(height * v / top), brand, "2px" if v else "0")
+                for n, v in enumerate(values))
+            return Markup('<div style="display:flex;align-items:flex-end;gap:2px;border-bottom:1px solid %s;padding-bottom:2px">%s</div>') % (line, cols)
+
+        def table(headers, rows):
+            head = Markup("").join(
+                Markup('<th style="text-align:start;padding:8px 10px;font-size:12px;color:%s;font-weight:600;background:%s">%s</th>') % (muted, soft, h)
+                for h in headers)
+            body = Markup("").join(
+                Markup("<tr>%s</tr>") % Markup("").join(
+                    Markup('<td style="padding:8px 10px;border-bottom:1px solid %s;font-size:14px">%s</td>') % (line, c) for c in row)
+                for row in rows)
+            return Markup('<table style="width:100%%;border-collapse:collapse"><thead><tr>%s</tr></thead><tbody>%s</tbody></table>') % (head, body)
+
+        tones = ("#714b67", "#0d9488", "#2563eb", "#d97706", "#7c3aed", "#475569")
+        notes = (T("كل ما اتحلّل في الفترة", "Everything analysed in the period"),
+                 T("معدات منشورة الآن", "Equipment listed now"),
+                 T("بيعرضوا معدات", "Sellers with equipment"),
+                 T("شراء أو إيجار أو عرض سعر", "Buy, rent or quote"),
+                 T("بحث الزوار في المتجر", "Visitors searching the shop"),
+                 T("المتوسط في الفترة", "Average over the period"))
         tiles = Markup("").join(
-            Markup('<div class="col-6 col-md-4 col-lg-2 mb-2"><div class="border rounded p-2 text-center">'
-                   '<div class="fs-3 fw-bold">%s</div><div class="small text-muted">%s</div></div></div>')
-            % (num(value), STAT_LABELS[n][i]) for n, value in enumerate(d["stats"]))
-        parts = [Markup('<h4>%s</h4><div class="row">%s</div>') % (T("الأرقام الرئيسية", "Main figures"), tiles),
-                 Markup("<p class='text-muted'>%s</p>") % T(
-                     "الفترة: %s إلى %s. كل الأرقام من بيانات سبارك فو نفسها." % (self.window_start, self.window_end),
-                     "Period: %s to %s. All the numbers are Spark Fu's own data." % (self.window_start, self.window_end))]
-        parts.append(Markup("<h4>%s</h4>") % T("المصادر", "Sources"))
-        parts.append(table([T("المصدر", "Source"), T("العمليات", "Records"), T("من", "From"), T("إلى", "To"), T("الرئيسي", "Main")],
-                           [(name(g["name"]), num(g["postsRead"]), g["from"], g["to"], "✔" if g["primary"] else "") for g in d["groups"]]))
-        parts.append(Markup("<h4>%s</h4>") % T("أسبوعاً بأسبوع", "Week by week"))
+            Markup('<div style="flex:1 1 128px;min-width:128px;box-sizing:border-box;background:#fff;border:1px solid %s;border-top:4px solid %s;'
+                   'border-radius:10px;padding:14px 16px"><div style="font-size:28px;font-weight:700;color:%s">%s</div>'
+                   '<div style="font-size:14px;color:%s;margin-top:2px">%s</div>'
+                   '<div style="font-size:12px;color:%s;margin-top:2px">%s</div></div>')
+            % (line, tones[n], ink, num(value), ink, STAT_LABELS[n][i], muted, notes[n])
+            for n, value in enumerate(d["stats"]))
+        parts = [Markup('<div style="display:flex;flex-wrap:wrap;gap:12px">%s</div>') % tiles]
+        parts.append(Markup('<div style="margin-top:12px;font-size:13px;color:%s">%s</div>') % (muted, T(
+            "الفترة: من %s إلى %s (%s أسابيع كاملة). كل الأرقام من بيانات سبارك فو نفسها." % (self.window_start, self.window_end, WEEKS),
+            "Period: %s to %s (%s full weeks). All the numbers are Spark Fu's own data." % (self.window_start, self.window_end, WEEKS))))
+
+        daily = d["daily"]
+        started = next((n for n, v in enumerate(daily["totals"]) if v), None)
+        warning = Markup("")
+        if started:
+            warning = Markup('<div style="margin-top:12px;padding:10px 14px;background:#fffbeb;border:1px solid #fde68a;'
+                             'border-radius:8px;font-size:13px;color:#92400e">%s</div>') % T(
+                "ملاحظة: البيانات بدأت في %s، فالأسابيع الأولى فاضية." % daily["days"][started],
+                "Note: the data starts on %s, so the first weeks are empty." % daily["days"][started])
+        parts.append(title(T("النشاط كل يوم", "Activity day by day"),
+                           T("كل عمود يوم، من أقدم يوم لأحدث يوم.", "Each column is a day, from the oldest to the newest.")))
+        parts.append(columns(daily["totals"], ["%s: %s" % (day, v) for day, v in zip(daily["days"], daily["totals"])], 80))
+        parts.append(Markup('<div style="display:flex;justify-content:space-between;font-size:12px;color:%s;margin-top:4px"><span>%s</span><span>%s</span></div>')
+                     % (muted, daily["days"][0], daily["days"][-1]))
+
+        parts.append(title(T("من أين جاءت الأرقام", "Where the numbers come from"),
+                           T("كل مصدر وعدد عملياته في الفترة.", "Each source and how many records it gave in the period.")))
+        top = max((g["postsRead"] for g in d["groups"]), default=0)
+        for g in d["groups"]:
+            parts.append(bar(name(g["name"]) + (Markup(' <span style="color:%s;font-size:12px">★</span>') % brand if g["primary"] else ""),
+                             g["postsRead"], top, num(g["postsRead"])))
+        parts.append(Markup('<div style="font-size:12px;color:%s;margin-top:4px">%s</div>') % (muted, T(
+            "★ المصدر الأكبر. عمليات البحث هي زيارات الموقع، وليست إعلانات أو طلبات.",
+            "★ The largest source. Searches are visits to the shop, not listings or requests.")))
+
+        parts.append(title(T("أسبوعاً بأسبوع", "Week by week")))
         parts.append(table([T("بداية الأسبوع", "Week starting"), T("كل العمليات", "All records"), T("معروض", "Offered"), T("مطلوب", "Requested")],
                            [(w["weekStart"], num(w["posts"]), num(w["offers"]), num(w["requests"])) for w in d["weeks"]]))
+
+        pulse = d["pulse"]
+        parts.append(title(T("نبض السوق", "Market pulse"),
+                           T("متى يكون النشاط (بتوقيت القاهرة).", "When the activity happens (Cairo time).")))
+        top = max((w["value"] for w in pulse["weekdays"]), default=0)
+        for w in pulse["weekdays"]:
+            parts.append(bar(name(w["label"]), w["value"], top, num(w["value"])))
+        parts.append(Markup('<div style="margin-top:14px;font-size:13px;color:%s">%s</div>') % (muted, T("ساعات اليوم", "Hours of the day")))
+        parts.append(columns(pulse["hours"], ["%02d:00 : %s" % (h, v) for h, v in enumerate(pulse["hours"])], 60))
+        parts.append(Markup('<div style="display:flex;justify-content:space-between;font-size:12px;color:%s;margin-top:4px"><span>00:00</span><span>12:00</span><span>23:00</span></div>') % muted)
+
         for card in d["highlights"]:
-            title = escape(card["title"]["ar" if ar else "en"])
-            parts.append(Markup("<h4>%s</h4>") % title)
+            parts.append(title(escape(card["title"]["ar" if ar else "en"]), escape(card["subtitle"]["ar" if ar else "en"])))
             if card["kind"] == "ranges":
                 parts.append(table([T("النوع", "Class"), T("إعلانات بسعر", "Listings with a price"), T("الوسيط (جنيه)", "Median (EGP)"),
                                     T("الأدنى المعتاد", "Usual low"), T("الأعلى المعتاد", "Usual high")],
-                                   [(name(r["label"]), num(r["listings"]), num(r["median"]), num(r["low"]), num(r["high"]))
-                                    for r in card["rows"]]))
+                                   [(name(r["label"]), num(r["listings"]), Markup("<strong>%s</strong>") % num(r["median"]),
+                                     num(r["low"]), num(r["high"])) for r in card["rows"]]))
             else:
                 share = card["unit"] == "share"
-                parts.append(table([T("البند", "Item"), T("النسبة", "Share") if share else T("العدد", "Count")],
-                                   [(name(r["label"]), "%s%%" % round(r["value"] * 100) if share else num(r["value"]))
-                                    for r in card["rows"]]))
-        return Markup("").join(parts)
+                top = max((r["value"] for r in card["rows"]), default=0)
+                for r in card["rows"]:
+                    parts.append(bar(name(r["label"]), r["value"], top, "%s%%" % round(r["value"] * 100) if share else num(r["value"])))
+        # ---- what a person needs first: is it ready, the six figures, what the report says
+        problems = self._problems()
+        if problems:
+            ready = Markup('<div style="padding:12px 16px;background:#fef2f2;border:1px solid #fecaca;border-radius:8px;color:#991b1b">'
+                           '<strong>%s</strong><ul style="margin:6px 0 0">%s</ul></div>') % (
+                T("التقرير غير جاهز للنشر:", "The report is not ready to publish:"),
+                Markup("").join(Markup("<li>%s: %s</li>") % (f, w) for f, w in problems[:6]))
+        elif self.state == "published":
+            ready = Markup('<div style="padding:12px 16px;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:8px;color:#065f46">'
+                           '<strong>%s</strong></div>') % T("هذا التقرير منشور على الموقع.", "This report is live on the website.")
+        else:
+            ready = Markup('<div style="padding:12px 16px;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:8px;color:#065f46">'
+                           '<strong>%s</strong> %s</div>') % (T("جاهز للنشر.", "Ready to publish."),
+                                                              T("اقرأ الأرقام والنتائج ثم اضغط انشر.", "Read the figures and the findings, then press Publish."))
+        simple_tiles = Markup("").join(
+            Markup('<div style="flex:1 1 128px;min-width:128px;box-sizing:border-box;background:#fff;border:1px solid %s;'
+                   'border-radius:10px;padding:14px 16px;text-align:center"><div style="font-size:30px;font-weight:700;color:%s">%s</div>'
+                   '<div style="font-size:13px;color:%s;margin-top:4px">%s</div></div>')
+            % (line, ink, num(value), muted, STAT_LABELS[n][i]) for n, value in enumerate(d["stats"]))
+        findings = Markup("").join(
+            Markup('<li style="margin:6px 0"><strong style="color:%s">%s</strong> &nbsp;%s</li>')
+            % (brand, escape(f.value if ar else f.value_en or ""), escape(f.label if ar else f.label_en or ""))
+            for f in self.insight_ids.sorted("sequence"))
+        head = Markup('<div style="margin-bottom:14px">%s</div><div style="display:flex;flex-wrap:wrap;gap:10px">%s</div>%s'
+                      '<div style="margin:22px 0 6px;font-size:16px;font-weight:600;color:%s">%s</div>'
+                      '<ul style="padding-%s:20px;margin:0;color:%s">%s</ul>') % (
+            ready, simple_tiles, warning, ink, T("ماذا يقول التقرير", "What the report says"),
+            "right" if ar else "left", ink, findings)
+        details = Markup('<details style="margin-top:26px"><summary style="cursor:pointer;color:%s;font-weight:600">%s</summary>%s</details>') % (
+            brand, T("اعرض كل الأرقام بالتفصيل", "Show all the numbers in detail"), Markup("").join(parts[2:]))
+        return Markup('<div style="padding:4px 2px 24px;max-width:900px">%s%s</div>') % (head, details)
 
     # ------------------------------------------------------------------------------------------ building
     @api.model

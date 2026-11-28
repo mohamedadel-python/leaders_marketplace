@@ -164,12 +164,15 @@ class TestAnalytics(HttpCase):
     def test_the_overview_reads_like_a_report_for_a_person(self):
         snap = self.build()
         english = str(snap.with_context(lang="en_US").summary_html)
-        for text in ("Main figures", "Sources", "Week by week", "Marketplace listings", "What sellers ask",
-                     "records analysed", "unique equipment listings"):
+        for text in ("Activity day by day", "Where the numbers come from", "Week by week", "Market pulse",
+                     "Marketplace listings", "What sellers ask", "records analysed", "unique equipment listings"):
             self.assertIn(text, english)
         self.assertNotIn("{", english)  # no raw JSON
+        self.assertIn("Ready to publish", english)  # the first thing a person needs to know
+        self.assertIn("What the report says", english)
+        self.assertIn("<details", english)  # the full numbers are behind a button
         self.env["res.lang"]._activate_lang("ar_001")
         arabic = str(snap.with_context(lang="ar_001").summary_html)
-        self.assertIn("الأرقام الرئيسية", arabic)
-        self.assertIn("المصادر", arabic)
+        self.assertIn("النشاط كل يوم", arabic)
+        self.assertIn("من أين جاءت الأرقام", arabic)
         self.assertIn("إعلانات المتجر", arabic)
