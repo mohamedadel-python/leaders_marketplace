@@ -29822,3 +29822,388 @@ msgstr "https://"
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.vendor_apply_email
 msgid "name@example.com"
 msgstr "name@example.com"
+
+#. module: leaders_marketplace
+#: model_terms:ir.actions.act_window,help:leaders_marketplace.action_analytics_snapshot
+msgid ""
+"A report on the equipment market, built every Monday from Spark Fu's own "
+"data. Reword the sentences if you wish, then publish it: the newest "
+"published one is what the website shows."
+msgstr ""
+"تقرير عن سوق المعدات يُبنى كل اثنين من بيانات سبارك فو نفسها. عدّل الجمل إن "
+"أردت ثم انشره: آخر تقرير منشور هو ما يعرضه الموقع."
+
+#. module: leaders_marketplace
+#: model:ir.model.constraint,message:leaders_marketplace.constraint_leaders_analytics_snapshot_week_unique
+msgid "A snapshot of this week already exists."
+msgstr "يوجد تقرير لهذا الأسبوع بالفعل."
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,help:leaders_marketplace.field_leaders_analytics_insight__value
+msgid "Already formatted, with Latin digits: 21%, 680 ألف جنيه."
+msgstr "مكتوب بصيغته النهائية وبأرقام لاتينية: 21%، 680 ألف جنيه."
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,help:leaders_marketplace.field_leaders_analytics_insight__value_en
+msgid "Already formatted, with Latin digits: 21%, EGP 680K."
+msgstr "مكتوب بصيغته النهائية وبأرقام لاتينية: 21%، EGP 680K."
+
+#. module: leaders_marketplace
+#: model:ir.ui.menu,name:leaders_marketplace.menu_analytics
+msgid "Analytics"
+msgstr "التحليلات"
+
+#. module: leaders_marketplace
+#: model:ir.actions.act_window,name:leaders_marketplace.action_analytics_snapshot
+msgid "Analytics Snapshots"
+msgstr "تقارير التحليلات"
+
+#. module: leaders_marketplace
+#: model:ir.ui.menu,name:leaders_marketplace.menu_analytics_build
+msgid "Build this week's report"
+msgstr "ابنِ تقرير هذا الأسبوع"
+
+#. module: leaders_marketplace
+#: model:ir.actions.server,name:leaders_marketplace.action_analytics_build_now
+msgid "Build this week's report now"
+msgstr "ابنِ تقرير هذا الأسبوع الآن"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_analytics_snapshot__week_start
+msgid "Built on (Monday)"
+msgstr "بُني يوم (الاثنين)"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_analytics_snapshot__highlights_lead
+msgid "Charts (Arabic)"
+msgstr "الرسوم (بالعربية)"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_analytics_snapshot__highlights_lead_en
+msgid "Charts (English)"
+msgstr "الرسوم (بالإنجليزية)"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_analytics_snapshot__daily_lead
+msgid "Daily grid (Arabic)"
+msgstr "الشبكة اليومية (بالعربية)"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_analytics_snapshot__daily_lead_en
+msgid "Daily grid (English)"
+msgstr "الشبكة اليومية (بالإنجليزية)"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields.selection,name:leaders_marketplace.selection__leaders_analytics_insight__tab__demand
+msgid "Demand"
+msgstr "الطلب"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_analytics_insight__value
+msgid "Figure (Arabic)"
+msgstr "الرقم (بالعربية)"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_analytics_insight__value_en
+msgid "Figure (English)"
+msgstr "الرقم (بالإنجليزية)"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_analytics_snapshot__insight_ids
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_analytics_snapshot_form
+msgid "Findings"
+msgstr "النتائج"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_analytics_snapshot__insights_lead
+msgid "Findings (Arabic)"
+msgstr "النتائج (بالعربية)"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_analytics_snapshot__insights_lead_en
+msgid "Findings (English)"
+msgstr "النتائج (بالإنجليزية)"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,field_description:leaders_marketplace.field_res_users__leaders_google_sub
+msgid "Google ID"
+msgstr "معرّف Google"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields.selection,name:leaders_marketplace.selection__leaders_analytics_insight__tab__governorates
+msgid "Governorates"
+msgstr "المحافظات"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_analytics_snapshot__hero_lead
+msgid "Hero (Arabic)"
+msgstr "المقدمة (بالعربية)"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_analytics_snapshot__hero_lead_en
+msgid "Hero (English)"
+msgstr "المقدمة (بالإنجليزية)"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,help:leaders_marketplace.field_leaders_analytics_snapshot__payload
+msgid "JSON: every number and label of the report, computed."
+msgstr "JSON: كل رقم وعنوان في التقرير، محسوب."
+
+#. module: leaders_marketplace
+#: model:ir.model,name:leaders_marketplace.model_leaders_analytics_insight
+msgid "Market Analytics Finding"
+msgstr "نتيجة في تحليلات السوق"
+
+#. module: leaders_marketplace
+#: model:ir.model,name:leaders_marketplace.model_leaders_analytics_snapshot
+msgid "Market Analytics Snapshot"
+msgstr "تقرير تحليلات السوق"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_analytics_snapshot__pulse_lead
+msgid "Market pulse (Arabic)"
+msgstr "نبض السوق (بالعربية)"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_analytics_snapshot__pulse_lead_en
+msgid "Market pulse (English)"
+msgstr "نبض السوق (بالإنجليزية)"
+
+#. module: leaders_marketplace
+#: model:ir.actions.server,name:leaders_marketplace.cron_analytics_weekly_ir_actions_server
+msgid "Marketplace: build the weekly analytics report"
+msgstr "السوق: بناء تقرير التحليلات الأسبوعي"
+
+#. module: leaders_marketplace
+#: code:addons/leaders_marketplace/models/analytics.py:0
+msgid "New report"
+msgstr "تقرير جديد"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_analytics_snapshot__payload
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_analytics_snapshot_form
+msgid "Numbers"
+msgstr "الأرقام"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,help:leaders_marketplace.field_leaders_analytics_snapshot__groups_notes
+#: model:ir.model.fields,help:leaders_marketplace.field_leaders_analytics_snapshot__groups_notes_en
+msgid "One note per line."
+msgstr "ملاحظة واحدة في كل سطر."
+
+#. module: leaders_marketplace
+#: code:addons/leaders_marketplace/models/analytics.py:0
+msgid "Only a draft can be rebuilt."
+msgstr "لا يُعاد بناء إلا المسودة."
+
+#. module: leaders_marketplace
+#: model:ir.model.fields.selection,name:leaders_marketplace.selection__leaders_analytics_insight__tab__prices
+msgid "Prices"
+msgstr "الأسعار"
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_analytics_snapshot_form
+msgid "Publish"
+msgstr "انشر"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_analytics_snapshot__published_at
+msgid "Published At"
+msgstr "تاريخ النشر"
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_analytics_snapshot_form
+msgid "Rebuild from the data"
+msgstr "أعد البناء من البيانات"
+
+#. module: leaders_marketplace
+#: code:addons/leaders_marketplace/models/analytics.py:0
+msgid "Report of %s"
+msgstr "تقرير %s"
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_analytics_snapshot_form
+msgid "Sentences"
+msgstr "الجمل"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_analytics_insight__snapshot_id
+msgid "Snapshot"
+msgstr "التقرير"
+
+#. module: leaders_marketplace
+#: model:ir.ui.menu,name:leaders_marketplace.menu_analytics_snapshots
+msgid "Snapshots"
+msgstr "التقارير"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_analytics_snapshot__groups_notes
+msgid "Source notes (Arabic)"
+msgstr "ملاحظات المصادر (بالعربية)"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_analytics_snapshot__groups_notes_en
+msgid "Source notes (English)"
+msgstr "ملاحظات المصادر (بالإنجليزية)"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_analytics_snapshot__groups_lead
+msgid "Sources (Arabic)"
+msgstr "المصادر (بالعربية)"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_analytics_snapshot__groups_lead_en
+msgid "Sources (English)"
+msgstr "المصادر (بالإنجليزية)"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields.selection,name:leaders_marketplace.selection__leaders_analytics_insight__tab__supply
+msgid "Supply"
+msgstr "المعروض"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_analytics_insight__tab
+msgid "Tab"
+msgstr "التبويب"
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_analytics_snapshot_form
+msgid ""
+"The numbers and all the sentences are made again; what you wrote is lost."
+msgstr "تُعاد صناعة الأرقام وكل الجمل؛ وما كتبته يضيع."
+
+#. module: leaders_marketplace
+#: code:addons/leaders_marketplace/models/analytics.py:0
+msgid ""
+"The report cannot be published:\n"
+"%s"
+msgstr ""
+"لا يمكن نشر التقرير:\n"
+"%s"
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_analytics_snapshot_form
+msgid "The report is checked against the rules and goes live on the website."
+msgstr "يُفحص التقرير على القواعد ثم يظهر على الموقع."
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,help:leaders_marketplace.field_res_users__leaders_google_sub
+msgid ""
+"The stable id (sub) of the Google account linked to this account: the next "
+"Google sign-in finds the account by it, whatever the email of the Google "
+"account becomes."
+msgstr ""
+"المعرّف الثابت (sub) لحساب Google المرتبط بهذا الحساب: يجد به تسجيل Google "
+"التالي الحساب مهما صار إيميل حساب Google."
+
+#. module: leaders_marketplace
+#: model:ir.model.constraint,message:leaders_marketplace.constraint_res_users_leaders_google_sub_unique
+msgid "This Google account is already linked to another account."
+msgstr "حساب Google هذا مرتبط بحساب آخر بالفعل."
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_analytics_snapshot_form
+msgid "Unpublish"
+msgstr "ألغِ النشر"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields.selection,name:leaders_marketplace.selection__leaders_analytics_snapshot__state__unpublished
+msgid "Unpublished"
+msgstr "ملغي النشر"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_analytics_snapshot__weekly_lead
+msgid "Week by week (Arabic)"
+msgstr "أسبوعاً بأسبوع (بالعربية)"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_analytics_snapshot__weekly_lead_en
+msgid "Week by week (English)"
+msgstr "أسبوعاً بأسبوع (بالإنجليزية)"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_analytics_insight__label
+msgid "What it is (Arabic)"
+msgstr "ما هو (بالعربية)"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_analytics_insight__label_en
+msgid "What it is (English)"
+msgstr "ما هو (بالإنجليزية)"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_analytics_snapshot__window_end
+msgid "Window End"
+msgstr "نهاية الفترة"
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_analytics_snapshot_form
+msgid ""
+"<strong>What is this?</strong> A report on the equipment market, built every"
+" Monday from Spark Fu's own data."
+msgstr ""
+"<strong>ما هذا؟</strong> تقرير عن سوق المعدات يُبنى كل اثنين من بيانات سبارك"
+" فو نفسها."
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_analytics_snapshot__summary_html
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_analytics_snapshot_form
+msgid "Overview"
+msgstr "نظرة عامة"
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_analytics_snapshot_form
+msgid ""
+"Press <strong>Publish</strong>: the website shows the newest published "
+"report."
+msgstr "اضغط <strong>انشر</strong>: يعرض الموقع آخر تقرير منشور."
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_analytics_snapshot_form
+msgid "Read the <strong>Overview</strong> to see the numbers."
+msgstr "اقرأ <strong>النظرة العامة</strong> لترى الأرقام."
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_analytics_snapshot_form
+msgid ""
+"Reword the <strong>Sentences</strong> and the <strong>Findings</strong> if "
+"you wish (the numbers cannot be edited)."
+msgstr ""
+"أعد صياغة <strong>الجمل</strong> و<strong>النتائج</strong> إن أردت (الأرقام "
+"لا تُعدَّل)."
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_analytics_snapshot_form
+msgid "Technical data"
+msgstr "بيانات تقنية"
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_analytics_snapshot_form
+msgid ""
+"The cards of \"what the data says\". Click a line to read and reword it in "
+"Arabic and English. The figure must use Latin digits (21%, not ٢١٪)."
+msgstr ""
+"بطاقات \"ما تقوله البيانات\". اضغط على سطر لتقرأه وتعيد صياغته بالعربية "
+"والإنجليزية. يجب أن يكون الرقم بأرقام لاتينية (21%، وليس ٢١٪)."
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,help:leaders_marketplace.field_leaders_analytics_snapshot__summary_html
+msgid "The numbers of the report, as a person reads them."
+msgstr "أرقام التقرير كما يقرؤها الإنسان."
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_analytics_snapshot_form
+msgid ""
+"These sentences appear on the website, in Arabic and in English. They are "
+"written from the numbers: change them if you want a different wording."
+msgstr ""
+"تظهر هذه الجمل على الموقع بالعربية والإنجليزية. كُتبت من الأرقام: غيّرها إن "
+"أردت صياغة مختلفة."
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_analytics_snapshot_form
+msgid ""
+"This report is live on the website. Press <strong>Unpublish</strong> to take"
+" it off."
+msgstr ""
+"هذا التقرير منشور على الموقع. اضغط <strong>ألغِ النشر</strong> لإزالته."

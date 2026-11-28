@@ -48,7 +48,7 @@ STATE_TONES = {
     # equipment requests, rentals and assets, push messages
     "confirming": "info", "awaitingPayment": "warning", "reserved": "info", "with_customer": "primary",
     "rented": "primary", "inspection": "warning", "maintenance": "warning", "out_of_service": "dark",
-    "sent": "success",
+    "sent": "success", "unpublished": "secondary",
 }
 TIMELINE_KEYS = ("ordered", "confirmed", "shipped", "delivered")
 

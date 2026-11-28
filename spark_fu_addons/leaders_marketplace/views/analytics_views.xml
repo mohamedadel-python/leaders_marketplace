@@ -1,0 +1,139 @@
+<odoo>
+    <record id="view_analytics_snapshot_list" model="ir.ui.view">
+        <field name="name">leaders.analytics.snapshot.list</field>
+        <field name="model">leaders.analytics.snapshot</field>
+        <field name="arch" type="xml">
+            <list decoration-success="state == 'published'" decoration-muted="state == 'unpublished'">
+                <field name="name"/>
+                <field name="window_start"/>
+                <field name="window_end"/>
+                <field name="state" widget="badge"/>
+                <field name="published_at"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_analytics_snapshot_form" model="ir.ui.view">
+        <field name="name">leaders.analytics.snapshot.form</field>
+        <field name="model">leaders.analytics.snapshot</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_publish" type="object" string="Publish" class="btn-primary"
+                            invisible="state == 'published'"
+                            confirm="The report is checked against the rules and goes live on the website."/>
+                    <button name="action_unpublish" type="object" string="Unpublish" invisible="state != 'published'"/>
+                    <button name="action_rebuild" type="object" string="Rebuild from the data" invisible="state != 'draft'"
+                            confirm="The numbers and all the sentences are made again; what you wrote is lost."/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,published"/>
+                </header>
+                <sheet>
+                    <div class="alert alert-info" role="alert" invisible="state == 'published'">
+                        <strong>What is this?</strong> A report on the equipment market, built every Monday from Spark Fu's own data.
+                        <ol class="mb-0 mt-1">
+                            <li>Read the <strong>Overview</strong> to see the numbers.</li>
+                            <li>Reword the <strong>Sentences</strong> and the <strong>Findings</strong> if you wish (the numbers cannot be edited).</li>
+                            <li>Press <strong>Publish</strong>: the website shows the newest published report.</li>
+                        </ol>
+                    </div>
+                    <div class="alert alert-success" role="status" invisible="state != 'published'">
+                        This report is live on the website. Press <strong>Unpublish</strong> to take it off.
+                    </div>
+                    <h1><field name="name"/></h1>
+                    <group>
+                        <group>
+                            <field name="week_start"/>
+                            <field name="window_start"/>
+                            <field name="window_end"/>
+                            <field name="published_at"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Overview">
+                            <field name="summary_html" nolabel="1"/>
+                        </page>
+                        <page string="Sentences">
+                            <div class="text-muted mb-2">These sentences appear on the website, in Arabic and in English. They are written from the numbers: change them if you want a different wording.</div>
+                            <group string="Arabic">
+                                <field name="hero_lead"/>
+                                <field name="daily_lead"/>
+                                <field name="insights_lead"/>
+                                <field name="pulse_lead"/>
+                                <field name="highlights_lead"/>
+                                <field name="groups_lead"/>
+                                <field name="weekly_lead"/>
+                                <field name="groups_notes"/>
+                            </group>
+                            <group string="English">
+                                <field name="hero_lead_en"/>
+                                <field name="daily_lead_en"/>
+                                <field name="insights_lead_en"/>
+                                <field name="pulse_lead_en"/>
+                                <field name="highlights_lead_en"/>
+                                <field name="groups_lead_en"/>
+                                <field name="weekly_lead_en"/>
+                                <field name="groups_notes_en"/>
+                            </group>
+                        </page>
+                        <page string="Findings">
+                            <div class="text-muted mb-2">The cards of "what the data says". Click a line to read and reword it in Arabic and English. The figure must use Latin digits (21%, not ٢١٪).</div>
+                            <field name="insight_ids">
+                                <list>
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="tab"/>
+                                    <field name="value"/>
+                                    <field name="label"/>
+                                    <field name="value_en"/>
+                                    <field name="label_en"/>
+                                </list>
+                                <form>
+                                    <group>
+                                        <field name="tab"/>
+                                    </group>
+                                    <group string="Arabic">
+                                        <field name="value"/>
+                                        <field name="label"/>
+                                        <field name="body"/>
+                                    </group>
+                                    <group string="English">
+                                        <field name="value_en"/>
+                                        <field name="label_en"/>
+                                        <field name="body_en"/>
+                                    </group>
+                                </form>
+                            </field>
+                        </page>
+                        <page string="Technical data" groups="base.group_no_one">
+                            <field name="payload" readonly="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="action_analytics_snapshot" model="ir.actions.act_window">
+        <field name="name">Analytics Snapshots</field>
+        <field name="res_model">leaders.analytics.snapshot</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html"><p>A report on the equipment market, built every Monday from Spark Fu's own data. Reword the sentences if you wish, then publish it: the newest published one is what the website shows.</p></field>
+    </record>
+    <record id="action_analytics_build_now" model="ir.actions.server">
+        <field name="name">Build this week's report now</field>
+        <field name="model_id" ref="model_leaders_analytics_snapshot"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_build_now()</field>
+    </record>
+    <menuitem id="menu_analytics" name="Analytics" parent="menu_marketplace_root" sequence="60"/>
+    <menuitem id="menu_analytics_snapshots" name="Snapshots" parent="menu_analytics" action="action_analytics_snapshot" sequence="10"/>
+    <menuitem id="menu_analytics_build" name="Build this week's report" parent="menu_analytics" action="action_analytics_build_now" sequence="20"/>
+    <record id="cron_analytics_weekly" model="ir.cron">
+        <field name="name">Marketplace: build the weekly analytics report</field>
+        <field name="model_id" ref="model_leaders_analytics_snapshot"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_build_weekly()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">weeks</field>
+        <field name="nextcall">2026-11-30 01:00:00</field>
+        <field name="active" eval="True"/>
+    </record>
+</odoo>

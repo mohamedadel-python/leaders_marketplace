@@ -61,3 +61,4 @@ from . import inbox
 from . import push_events
 from . import vendor_service
 from . import service_provider
+from . import analytics

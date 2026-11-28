@@ -69,3 +69,4 @@ from . import test_app_store_readiness
 from . import test_checkout_services
 from . import test_inbox
 from . import test_service_providers
+from . import test_analytics

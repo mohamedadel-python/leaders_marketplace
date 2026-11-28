@@ -24,3 +24,4 @@ from . import storefront_push
 from . import storefront_inbox
 from . import vendor_join
 from . import storefront_item_requests
+from . import storefront_analytics

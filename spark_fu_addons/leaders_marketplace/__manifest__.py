@@ -1,6 +1,6 @@
 {
     "name": "Leaders Marketplace",
-    "version": "18.0.4.0.191",
+    "version": "18.0.4.0.193",
     "summary": "Multi-vendor marketplace core for Odoo 18 Community",
     "category": "Sales/Marketplace",
     "author": "MDARJ",
@@ -79,6 +79,7 @@
         "views/subscription_plan_views.xml",
         "views/vendor_service_views.xml",
         "views/service_provider_views.xml",
+        "views/analytics_views.xml",
         "views/push_views.xml",
         "data/catalog_data.xml",
         "data/catalog_seed_translations.xml",
