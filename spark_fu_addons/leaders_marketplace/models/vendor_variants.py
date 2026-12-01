@@ -273,14 +273,13 @@ class MarketplaceOffer(models.Model):
         for row in rows:
             sku = (row.get("sku") or "").strip()
             product = row["product"]
-            if not sku:
-                raise UserError(_("Seller SKU is required for %s.", product.display_name))
-            if sku.lower() in seen:
-                raise UserError(_("Seller SKU %s is used twice.", sku))
-            seen.add(sku.lower())
-            if Offer.with_context(active_test=False).search_count(
-                    [("vendor_id", "=", vendor.id), ("seller_sku", "=", sku)]):
-                raise UserError(_("Seller SKU %s is already used by another of your offers.", sku))
+            if sku:  # a code only comes from the API or a caller; otherwise the system makes one
+                if sku.lower() in seen:
+                    raise UserError(_("Seller SKU %s is used twice.", sku))
+                seen.add(sku.lower())
+                if Offer.with_context(active_test=False).search_count(
+                        [("vendor_id", "=", vendor.id), ("seller_sku", "=", sku)]):
+                    raise UserError(_("Seller SKU %s is already used by another of your offers.", sku))
             if row.get("price", 0) < 0:
                 raise UserError(_("A valid price is required for %s.", product.display_name))
             if row.get("stock", 0) < 0:
@@ -299,7 +298,7 @@ class MarketplaceOffer(models.Model):
                 "product_tmpl_id": template.id,
                 "product_id": row["product"].id,
                 "vendor_id": vendor.id,
-                "seller_sku": row["sku"],
+                "seller_sku": row["sku"],  # blank: the offer model generates it
                 "price": row["price"],
                 "currency_id": currency.id,
                 "fulfillment_type": fulfillment_type,

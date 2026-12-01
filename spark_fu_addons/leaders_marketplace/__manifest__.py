@@ -1,6 +1,6 @@
 {
     "name": "Leaders Marketplace",
-    "version": "18.0.4.0.194",
+    "version": "18.0.4.0.212",
     "summary": "Multi-vendor marketplace core for Odoo 18 Community",
     "category": "Sales/Marketplace",
     "author": "MDARJ",
@@ -18,7 +18,6 @@
         "data/cron_data.xml",
         "data/delivery_carrier_data.xml",
         "data/mail_template_data.xml",
-        "data/fbl_setting_data.xml",
         "data/vendor_api_data.xml",
         "data/auth_api_data.xml",
         "data/auth_mail_templates.xml",

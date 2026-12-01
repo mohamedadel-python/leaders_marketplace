@@ -156,6 +156,9 @@ class Storefront:
         sources = self._sources(t)
         if sources:
             data["sources"] = sources
+        source = self._source_info(t)
+        if source:  # optional, additive: where a spare part really comes from (the "origin" spec only says original/aftermarket)
+            data["source"] = source
         entries = []
         if t.leaders_kind:  # optional: the services the customer can ask with this product (platform's, then the vendor's own)
             entries = [self.service_option(p) for p in t._leaders_available_services()]
@@ -212,7 +215,7 @@ class Storefront:
 
     def platform_price(self, tmpl):
         t = tmpl.sudo()
-        return t.list_price + (t.leaders_inspection_cost or 0.0)
+        return t.list_price + t._leaders_inspection_surcharge()
 
     def platform_card(self, tmpl):
         """The platform as one more seller card, next to the vendors' offers: when it sells its own products and
@@ -246,12 +249,15 @@ class Storefront:
 
     def offer_card(self, offer):
         vendor = offer.vendor_id.commercial_partner_id
-        # a commission vendor sells under the platform's name (the buyer never sees who they are)
-        seller = self.env.company.name if vendor._leaders_name_hidden() else (vendor.vendor_store_name or vendor.name or "")
+        # who the website shows as the seller: the product's choice, else the vendor's, else the contract (a
+        # commission vendor sells under the platform's name and the buyer never sees who they are)
+        platform = vendor._leaders_publisher_is_platform(offer.product_tmpl_id)
+        seller = self.env.company.name if platform else (vendor.vendor_store_name or vendor.name or "")
         card = {"id": str(offer.id), "seller": seller,
-                "unitPrice": minor(offer.price + offer.product_tmpl_id.sudo().leaders_inspection_cost),
+                "unitPrice": minor(offer.price + offer.product_tmpl_id._leaders_inspection_surcharge()),
                 "available": int(offer.available_qty())}
-        logo = self.seller_logo(None if vendor._leaders_name_hidden() else vendor)  # a hidden vendor shows the platform's
+        # a hidden vendor shows the platform's logo; a vendor the contract hides has no public logo page
+        logo = self.seller_logo(None) if platform else (None if vendor._leaders_name_hidden() else self.seller_logo(vendor))
         if logo:
             card["sellerLogo"] = logo
         return card
@@ -342,6 +348,17 @@ class Storefront:
             return []
         # the project guide: one source per product (the single "Source" field); "sources" stays a list
         return [c for c in t.leaders_source_id.mapped("api_code") if c]
+
+    def _source_info(self, t):
+        """``{"code", "label"}`` of the source of a spare part, in the request language; ``None`` otherwise."""
+        if t.leaders_kind != "part" or not t.leaders_source_id:
+            return None
+        src = t.leaders_source_id
+        code = src.api_code or ("original" if src.is_original else False)
+        info = {"label": src.name or ""}
+        if code:
+            info["code"] = code
+        return info
 
     def _specs(self, t):
         specs = {}

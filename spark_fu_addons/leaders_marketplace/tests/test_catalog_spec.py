@@ -302,6 +302,7 @@ class TestStorefrontApi(HttpCase):
         self.assertEqual((part["kind"], part["sources"], part["specs"]["origin"], part["sku"]),
                          ("part", ["turkish"], "aftermarket", "ZZ1"))
         self.assertIn("ApiBrand API-1", part["specs"]["compatibility"])
+        self.assertNotIn("source", body)  # equipment carries no source block
         self.assertEqual(self.get("/products/nope")[0], 404)
 
     def test_listing_filters_paging_and_validation(self):
@@ -909,6 +910,29 @@ class TestStorefrontBuyListingAndPayment(TestStorefrontApi):
         req._leaders_link_included_maintenance()
         self.assertEqual(req.included_rental_id, rental)
 
+    def test_inspection_cost_can_be_billed_to_the_vendor_instead_of_the_price(self):
+        """BUG-01029: with the setting the price stays the vendor's own and the inspection is billed to the vendor."""
+        self.env.user.groups_id |= self.env.ref("leaders_marketplace.group_marketplace_manager")
+        vendor = self.env["res.partner"].create({"name": "Insp Billed Vendor", "is_marketplace_vendor": True})
+        self.eq.sudo().write({"marketplace_owner_vendor_id": vendor.id})
+        before = self.eq.leaders_display_price
+        self.eq.sudo().leaders_inspection_cost = 1500
+        self.assertEqual(self.eq.leaders_display_price, before + 1500)  # the default: inside the price
+        Settings = self.env["res.config.settings"]
+        Settings.create({"marketplace_inspection_separate": True}).set_values()
+        self.assertEqual(self.eq.leaders_display_price, before)  # recomputed: the price is the vendor's own
+        _s, detail = self.get("/products/%s" % self.eq.leaders_slug)
+        self.assertEqual(detail["price"], int(round(before * 100)))
+        self.eq.action_leaders_inspection_passed()
+        Wallet = self.env["leaders.wallet.transaction"]
+        domain = [("vendor_id", "=", vendor.id), ("type", "=", "inspection_fee")]
+        self.assertEqual(Wallet.search(domain).mapped("amount"), [-1500])
+        self.assertTrue(self.eq.leaders_inspection_billed)
+        self.eq.action_leaders_inspection_passed()
+        self.assertEqual(len(Wallet.search(domain)), 1)  # billed once
+        Settings.create({"marketplace_inspection_separate": False}).set_values()
+        self.assertEqual(self.eq.leaders_display_price, before + 1500)  # back inside the price
+
     def test_category_tiles_carry_name_description_picture_and_icon(self):
         seed = self.env["leaders.catalog.seed"]
         seed._load_demo_categories()
@@ -1315,11 +1339,13 @@ class TestStorefrontFilters(HttpCase):
         second = Tmpl.create(dict(vals, name="Dup B"))
         self.assertEqual(second.leaders_duplicate_ids, first)
         problems = second._leaders_listing_problems()
-        self.assertEqual(len(problems), 2)  # warranty, proof photos
+        self.assertEqual(len(problems), 1)  # proof photos only: a product may have no warranty (BUG-01003)
+        second.leaders_warranty_months = 6  # a warranty needs both its length and who gives it
+        self.assertEqual(len(second._leaders_listing_problems()), 2)
+        second.leaders_warranty_months = 0
         with self.assertRaises(UserError):
             second.action_marketplace_approve()
-        second.write({"leaders_warranty_months": 6, "leaders_warranty_provider": "manufacturer",
-                      "leaders_meter_photo": base64.b64encode(PNG), "leaders_plate_photo": base64.b64encode(PNG),
+        second.write({"leaders_meter_photo": base64.b64encode(PNG), "leaders_plate_photo": base64.b64encode(PNG),
                       "leaders_inspected": True})
         second.action_marketplace_approve()
         self.assertEqual(second.marketplace_state, "published")
@@ -2369,6 +2395,63 @@ class TestDirectVendorOrders(TestStorefrontApi):
         self.assertEqual(r.status_code, 200, body)
         self.assertTrue(body["cancelled"])
         self.assertEqual((sale.vendor_order_ids.state, sale.vendor_order_ids.cancelled_by_type), ("cancelled", "customer"))
+
+    def test_the_publisher_field_is_once_in_the_product_form_and_not_at_the_top(self):
+        from lxml import etree
+        view = self.env.ref("leaders_marketplace.view_product_template_marketplace_base")
+        arch = etree.fromstring(self.env["product.template"].get_view(view.id, "form")["arch"])
+        nodes = arch.xpath("//field[@name='leaders_publisher_mode']")
+        self.assertEqual(len(nodes), 1)
+        self.assertTrue(nodes[0].xpath("ancestor::page"), "it belongs in the Review and offers tab")
+        self.assertFalse(arch.xpath("//group[@name='leaders_seller_info']//field[@name='leaders_publisher_mode']"))
+
+    def test_the_backoffice_form_drops_a_choice_the_category_does_not_allow(self):
+        """BUG-01015: a category for new products only (not rentable) must not keep 'used' or 'for rent'."""
+        categ = self.env.ref("leaders_marketplace.leaders_categ_generators")
+        categ.write({"leaders_accepts_used": False, "leaders_can_rent": False})
+        tmpl = self.env["product.template"].new({
+            "name": "Onchange Gen", "public_categ_ids": [(6, 0, categ.ids)],
+            "leaders_condition": "used", "leaders_listing_type": "rent"})
+        result = tmpl._onchange_leaders_category_allows()
+        self.assertEqual((tmpl.leaders_condition, tmpl.leaders_listing_type), ("new", "sale"))
+        self.assertIn("accepts new products only", result["warning"]["message"])
+        self.assertIn("cannot be rented", result["warning"]["message"])
+        allowed = self.env["product.public.category"].create({
+            "name": "Allows All", "parent_id": categ.id, "leaders_accepts_used": True, "leaders_can_rent": True,
+            "leaders_field_set": "equipment"})
+        again = self.env["product.template"].new({
+            "name": "Onchange Gen 2", "public_categ_ids": [(6, 0, allowed.ids)],
+            "leaders_condition": "used", "leaders_listing_type": "rent"})
+        self.assertFalse(again._onchange_leaders_category_allows())
+        self.assertEqual((again.leaders_condition, again.leaders_listing_type), ("used", "rent"))
+
+    def test_the_publisher_can_be_changed_per_vendor_and_per_product(self):
+        """BUG-01006: the contract decides who the website names as the seller; the admin can override it."""
+        commission, c_offer = self._seller("PubOvCom", "commission")
+        subscription, s_offer = self._seller("PubOvSub", "subscription")
+        platform = self.env.company.name
+
+        def sellers():
+            self.env.flush_all()
+            _s, body = self.get("/products/%s" % self.part.leaders_slug)
+            return {o["id"]: o["seller"] for o in body["offers"]}
+
+        by = sellers()
+        self.assertEqual((by[str(c_offer.id)], by[str(s_offer.id)]), (platform, "PubOvSub"))  # by the contract
+        commission.leaders_publisher_mode = "vendor"      # one vendor: shown under its own name
+        subscription.leaders_publisher_mode = "platform"
+        by = sellers()
+        self.assertEqual((by[str(c_offer.id)], by[str(s_offer.id)]), ("PubOvCom", platform))
+        self.part.leaders_publisher_mode = "platform"      # one product: the product's choice wins
+        self.assertEqual(set(sellers().values()), {platform})
+        self.part.leaders_publisher_mode = "vendor"
+        self.assertEqual({sellers()[str(c_offer.id)], sellers()[str(s_offer.id)]}, {"PubOvCom", "PubOvSub"})
+        self.part.leaders_publisher_mode = "auto"
+        commission.leaders_publisher_mode = "auto"
+        subscription.leaders_publisher_mode = "auto"
+        by = sellers()
+        self.assertEqual((by[str(c_offer.id)], by[str(s_offer.id)]), (platform, "PubOvSub"))
+        self.assertEqual(self.part.leaders_publisher_mode, "auto")
 
     def test_publisher_of_commission_products_is_a_setting(self):
         subscription, _o = self._seller("PubSub", "subscription")

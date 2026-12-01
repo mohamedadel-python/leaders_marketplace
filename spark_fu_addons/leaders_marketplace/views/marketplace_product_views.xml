@@ -51,6 +51,11 @@
         <field name="arch" type="xml">
             <list decoration-warning="marketplace_state == 'pending'" decoration-danger="marketplace_state == 'rejected'"
                   decoration-muted="marketplace_state in ('draft', 'suspended')">
+                <header>
+                    <button name="action_marketplace_publish_selected" type="object" string="Publish selected"
+                            groups="leaders_marketplace.group_marketplace_reviewer,leaders_marketplace.group_marketplace_manager"
+                            confirm="Publish the selected products that wait for review? A product that is not ready is skipped and named."/>
+                </header>
                 <field name="name"/>
                 <field name="public_categ_ids" string="Subcategory" widget="many2many_tags" optional="show"/>
                 <field name="leaders_brand_id" string="Brand" optional="show"/>

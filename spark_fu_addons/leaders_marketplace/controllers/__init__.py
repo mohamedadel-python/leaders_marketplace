@@ -25,3 +25,4 @@ from . import storefront_inbox
 from . import vendor_join
 from . import storefront_item_requests
 from . import storefront_analytics
+from . import vendor_import_admin

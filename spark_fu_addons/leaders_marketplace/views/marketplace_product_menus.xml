@@ -77,8 +77,26 @@
             (0, 0, {'view_mode': 'form', 'view_id': ref('view_product_template_marketplace_base')})]"/>
     </record>
 
+    <record id="action_marketplace_products_to_review" model="ir.actions.act_window">
+        <field name="name">Products to Review</field>
+        <field name="res_model">product.template</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('marketplace_state', '=', 'pending')]</field>
+        <field name="context">{'default_sale_ok': True}</field>
+        <field name="search_view_id" ref="view_product_template_marketplace_section_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Nothing waits for review</p>
+            <p>Every product a vendor sends for review, from any category, appears here.</p>
+        </field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('view_product_template_marketplace_list')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('view_product_template_marketplace_base')})]"/>
+    </record>
+
     <menuitem id="menu_marketplace_products" name="Products" parent="menu_marketplace_root" sequence="5"
               groups="leaders_marketplace.group_marketplace_reviewer,leaders_marketplace.group_marketplace_manager"/>
+    <menuitem id="menu_marketplace_products_to_review" name="Products to Review" parent="menu_marketplace_products"
+              action="action_marketplace_products_to_review" sequence="1"/>
     <menuitem id="menu_marketplace_products_power" name="Power Solutions" parent="menu_marketplace_products"
               action="action_marketplace_products_power" sequence="10"/>
     <menuitem id="menu_marketplace_products_equipment" name="Equipment" parent="menu_marketplace_products"

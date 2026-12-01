@@ -112,8 +112,17 @@
             alertBox.scrollIntoView({block: "center"});
         }
     }
-    // After "load": the other scripts of the page have drawn their parts (specs, variants) by then.
-    window.addEventListener("load", restoreFormState);
+    // This file comes in Odoo's lazy bundle, loaded AFTER the page's "load" event: waiting for "load" would never
+    // fire. So it runs a moment after the script itself (when the page is already there), once the other scripts of
+    // the page (specs, variants) have drawn their parts.
+    function scheduleRestore() {
+        window.setTimeout(restoreFormState, 80);
+    }
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", scheduleRestore);
+    } else {
+        scheduleRestore();
+    }
 
     // Restore buttons when the page comes back from the bfcache (Back button).
     window.addEventListener("pageshow", function (event) {

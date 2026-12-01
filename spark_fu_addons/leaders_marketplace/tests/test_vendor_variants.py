@@ -130,11 +130,18 @@ class TestVendorVariantsModel(VariantsCommon):
         rows[0]["sku"] = self.fbm_offer.seller_sku
         with self.assertRaises(UserError):
             self._create_offers(tmpl, rows)
-        rows = self._rows(tmpl)
-        rows[0]["sku"] = " "
-        with self.assertRaises(UserError):
-            self._create_offers(tmpl, rows)
         self.assertFalse(self.Offer.search([("product_tmpl_id", "=", tmpl.id)]))
+
+    def test_blank_skus_are_made_by_the_system(self):
+        tmpl = self._tmpl()
+        tmpl._leaders_apply_attribute_selection(self._sel(size=("S", "M")))
+        rows = self._rows(tmpl)
+        for row in rows:
+            row["sku"] = " "
+        offers = self._create_offers(tmpl, rows)
+        self.assertEqual(len(offers), 2)
+        self.assertTrue(all(offers.mapped("seller_sku")))
+        self.assertEqual(len(set(offers.mapped("seller_sku"))), 2)
 
     def test_product_limit_counts_one_per_variant_offer(self):
         current = self.Offer.search_count([("vendor_id", "=", self.vendor.id), ("active", "=", True)])
@@ -295,7 +302,7 @@ class TestVendorVariantsPortal(HttpCase, VariantsCommon):
         page = self.url_open("/my/vendor/products/new")
         self.assertNotIn("lm_variants_card", page.text)
         self.assertNotIn("lm_specs_card", page.text)
-        self.assertIn('name="seller_sku"', page.text)
+        self.assertNotIn('name="seller_sku"', page.text)
 
     def test_new_attribute_inputs_need_the_setting(self):
         self.param.set_param(NEW_ATTRS, "True")
@@ -314,7 +321,7 @@ class TestVendorVariantsPortal(HttpCase, VariantsCommon):
         self.assertFalse(tmpl.marketplace_offer_ids)
         self.assertIn("Variants of", response.text)
         self.assertIn("lm_variants_without_offer", response.text)
-        self.assertIn("B3P-1", response.text)  # prefilled from the base SKU
+        self.assertNotIn("sku_", response.text)  # the vendor is never asked for a code
         p1, p2 = tmpl.product_variant_ids
         self._post(self._variants_url(tmpl), self._variants_url(tmpl),
                    fulfillment_type="fbm", currency_id=self.currency,

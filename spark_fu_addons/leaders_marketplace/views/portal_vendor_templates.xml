@@ -153,7 +153,6 @@
                                             <t t-set="qty" t-value="o.available_qty()"/>
                                             <td class="lm-cell-title">
                                                 <a class="fw-semibold" t-att-href="'/my/vendor/products/%s/edit' % o.id" t-esc="o.product_id.display_name"/>
-                                                <div class="small text-muted text-break">SKU: <t t-esc="o.seller_sku"/></div>
                                             </td>
                                             <td t-att-data-label="lb_status"><t t-call="leaders_marketplace.portal_vendor_state_badge"><t t-set="record" t-value="o"/></t></td>
                                             <td t-att-data-label="lb_fulfillment"><span class="badge rounded-pill text-bg-light border" t-esc="o.fulfillment_type.upper()"/></td>
@@ -279,7 +278,6 @@
                 </div>
 
                 <t t-set="lb_select">Select</t>
-                <t t-set="lb_sku">SKU</t>
                 <t t-set="lb_price">Price</t>
                 <t t-set="lb_fulfillment">Fulfillment</t>
                 <t t-set="lb_status">Status</t>
@@ -288,9 +286,9 @@
                 <t t-set="lb_actions">Actions</t>
                 <div t-if="lm_shown" class="lm-table-responsive">
                     <table class="table align-middle lm-table" id="lm_products_table">
-                        <thead><tr><th t-if="discounts_enabled"><span class="visually-hidden">Select</span></th><th>Product</th><th>SKU</th><th>Price</th><th>Fulfillment</th><th>Status</th><th>Buy Box</th><th>Stock</th><th><span class="visually-hidden">Actions</span></th></tr></thead>
+                        <thead><tr><th t-if="discounts_enabled"><span class="visually-hidden">Select</span></th><th>Product</th><th>Price</th><th>Fulfillment</th><th>Status</th><th>Buy Box</th><th>Stock</th><th><span class="visually-hidden">Actions</span></th></tr></thead>
                         <tbody><tr t-foreach="lm_shown" t-as="o">
-                            <td t-if="discounts_enabled" t-att-data-label="lb_select"><input type="checkbox" class="form-check-input" name="offer_ids" t-att-value="o.id" form="lm_bulk_discount_form" t-att-aria-label="o.seller_sku"/></td>
+                            <td t-if="discounts_enabled" t-att-data-label="lb_select"><input type="checkbox" class="form-check-input" name="offer_ids" t-att-value="o.id" form="lm_bulk_discount_form" t-att-aria-label="o.product_id.display_name"/></td>
                             <td class="lm-cell-title">
                                 <span t-esc="o.product_id.display_name"/>
                                 <div class="small text-danger" t-if="o.reject_reason">Offer rejected: <t t-esc="o.reject_reason"/></div>
@@ -301,7 +299,6 @@
                                     and is not on the website yet.
                                 </div>
                             </td>
-                            <td t-att-data-label="lb_sku" class="text-break" t-esc="o.seller_sku"/>
                             <td t-att-data-label="lb_price"><span class="text-nowrap"><span t-esc="o.price"/> <span t-esc="o.currency_id.name"/></span>
                                 <div t-if="o.discount_state != 'none'" class="small">
                                     <span t-if="o.discount_state == 'active'" class="lm-badge lm-badge--danger">-<t t-esc="'%.0f' % o.discount_regular_percent"/>%</span>
@@ -404,8 +401,7 @@
                             <input type="hidden" name="product_id" t-att-value="cp.id"/>
                             <input type="hidden" name="q" t-att-value="catalog_query"/>
                             <div class="col-12 col-md-3"><strong t-esc="cp.display_name"/></div>
-                            <div class="col-12 col-md-2 lm-form-field"><input class="form-control" name="seller_sku" placeholder="Seller SKU" aria-label="Seller SKU" required="required"/><div class="invalid-feedback">Enter your SKU.</div></div>
-                            <div class="col-6 col-md-2 lm-form-field"><input class="form-control" type="number" min="0" step="0.01" name="price" placeholder="Price" aria-label="Price" required="required"/><div class="invalid-feedback">Enter a price.</div></div>
+                                                        <div class="col-6 col-md-2 lm-form-field"><input class="form-control" type="number" min="0" step="0.01" name="price" placeholder="Price" aria-label="Price" required="required"/><div class="invalid-feedback">Enter a price.</div></div>
                             <input type="hidden" name="currency_id" t-att-value="request.env.company.currency_id.id"/>
                             <div t-if="fbl_enabled" class="col-6 col-md-4 lm-form-field"><select class="form-select" name="fulfillment_type" aria-label="Who ships the order"><option value="fbm">I ship it myself</option><option value="fbl">Shipped from the platform warehouse</option></select></div>
                             <input t-else="" type="hidden" name="fulfillment_type" value="fbm"/>
@@ -423,10 +419,9 @@
                     <div class="lm-card lm-form-section" id="lm_details_card">
                         <h2 class="lm-section-title"><i class="fa fa-file-text-o" aria-hidden="true"/> Product details</h2>
                         <div class="row g-3">
-                            <div class="col-12 col-md-8 lm-form-field"><label class="form-label" for="lm_pf_name">Product Name</label><input class="form-control" id="lm_pf_name" name="name" required="required" t-att-value="offer and offer.product_tmpl_id.name or ''" t-att-readonly="'readonly' if not vendor_owns_content else None"/><div class="invalid-feedback">Enter the product name.</div></div>
-                            <div class="col-12 col-md-4 lm-form-field"><label class="form-label" for="lm_pf_sku">Seller SKU</label><input class="form-control text-break" id="lm_pf_sku" name="seller_sku" required="required" t-att-value="offer and offer.seller_sku or ''"/><div class="invalid-feedback">Enter your SKU.</div></div>
-                            <div class="col-12 lm-form-field"><label class="form-label" for="lm_pf_desc">Description</label><textarea class="form-control" id="lm_pf_desc" name="description_sale" rows="4" t-att-readonly="'readonly' if not vendor_owns_content else None"><t t-esc="offer and offer.product_tmpl_id.description_sale or ''"/></textarea></div>
-                            <div class="col-12 col-md-6 lm-form-field"><label class="form-label" for="lm_pf_categ">Website Category</label><select class="form-select" id="lm_pf_categ" name="public_category_id" t-att-disabled="'disabled' if not vendor_owns_content else None"><option value="" disabled="disabled" hidden="hidden" t-att-selected="not (offer and offer.product_tmpl_id.public_categ_ids)">Choose a category</option><option t-foreach="categories" t-as="c" t-att-value="c.id" t-att-data-field-set="c._leaders_effective().leaders_field_set or ''" t-att-selected="offer and c in offer.product_tmpl_id.public_categ_ids" t-esc="c.display_name"/></select></div>
+                            <div class="col-12 lm-form-field"><label class="form-label" for="lm_pf_name">Product Name</label><input class="form-control" id="lm_pf_name" name="name" required="required" t-att-value="offer and offer.product_tmpl_id.name or ''" t-att-readonly="'readonly' if not vendor_owns_content else None"/><div class="invalid-feedback">Enter the product name.</div></div>
+                                                        <div class="col-12 lm-form-field"><label class="form-label" for="lm_pf_desc">Description</label><textarea class="form-control" id="lm_pf_desc" name="description_sale" rows="4" t-att-readonly="'readonly' if not vendor_owns_content else None"><t t-esc="offer and offer.product_tmpl_id.description_sale or ''"/></textarea></div>
+                            <div class="col-12 col-md-6 lm-form-field"><label class="form-label" for="lm_pf_categ">Product Category</label><select class="form-select" id="lm_pf_categ" name="public_category_id" t-att-disabled="'disabled' if not vendor_owns_content else None"><option value="" disabled="disabled" hidden="hidden" t-att-selected="not (offer and offer.product_tmpl_id.public_categ_ids)">Choose a category</option><option t-foreach="categories" t-as="c" t-att-value="c.id" t-att-data-field-set="c._leaders_effective().leaders_field_set or ''" t-att-data-inspection="'1' if c._leaders_effective().leaders_inspection_required else None" t-att-data-can-rent="'1' if c._leaders_effective().leaders_can_rent else '0'" t-att-data-can-buy="'1' if c._leaders_effective().leaders_can_buy else '0'" t-att-data-accepts-used="'1' if c._leaders_effective().leaders_accepts_used else '0'" t-att-selected="offer and c in offer.product_tmpl_id.public_categ_ids" t-esc="c.display_name"/></select></div>
                         </div>
                     </div>
 
@@ -468,9 +463,12 @@
                                 <div class="col-6 col-md-4 lm-form-field" id="lm_sp_rent_wrap"><label class="form-label" for="lm_sp_rent">Rent price per day</label>
                                     <input class="form-control" id="lm_sp_rent" type="number" min="0" step="0.01" name="leaders_rent_price_day" t-att-value="st and st.leaders_rent_price_day or ''"/></div>
                             </div>
-                            <div data-lm-spec="used" class="mt-4">
+                        </div>
+
+                        <!-- shown for any used or refurbished product (machine or part), not only equipment -->
+                        <div data-lm-spec="used" class="mt-4">
                                 <h3 class="h6 fw-bold mb-1"><i class="fa fa-history" aria-hidden="true"/> Used equipment</h3>
-                                <p class="lm-help">Required for used and refurbished machines.</p>
+                                <p class="lm-help">Required for used and refurbished machines. Spare parts may fill them in too.</p>
                                 <div class="row g-3">
                                     <div class="col-6 col-md-4 lm-form-field"><label class="form-label" for="lm_sp_year">Year of manufacture</label>
                                         <input class="form-control" id="lm_sp_year" type="number" min="1950" step="1" name="leaders_year" t-att-value="st and st.leaders_year or ''"/></div>
@@ -485,22 +483,27 @@
                                         <input class="form-control" id="lm_sp_plate" type="file" accept="image/*" name="leaders_plate_photo"/>
                                         <div t-if="st and st.leaders_plate_photo" class="form-text"><i class="fa fa-check text-success" aria-hidden="true"/> A photo is saved. Choose a file only to replace it.</div></div>
                                 </div>
-                            </div>
                         </div>
 
                         <div data-lm-spec="part" class="mt-4">
                             <h3 class="h6 fw-bold mb-3"><i class="fa fa-wrench" aria-hidden="true"/> Spare part</h3>
-                            <div class="lm-form-field"><label class="form-label" for="lm_sp_compatible">Compatible equipment</label>
-                                <select class="form-select" id="lm_sp_compatible" name="leaders_compatible_model_ids" multiple="multiple" size="6"><option t-foreach="spec_models" t-as="mo" t-att-value="mo.id" t-att-selected="st and mo in st.leaders_compatible_model_ids" t-esc="mo.display_name"/></select>
-                                <div class="form-text">Hold Ctrl (or Cmd) to choose more than one model.</div></div>
+                            <div class="lm-form-field"><label class="form-label" for="lm_sp_compat_search">Model</label>
+                                <input class="form-control form-control-sm mb-2" type="search" id="lm_sp_compat_search" placeholder="Search models" aria-label="Search models" autocomplete="off"/>
+                                <div class="border rounded p-2 overflow-auto" id="lm_sp_compatible" style="max-height: 240px;" role="group" aria-label="Model">
+                                    <div class="form-check" t-foreach="spec_models" t-as="mo" data-lm-compat="1">
+                                        <input class="form-check-input" type="checkbox" t-att-id="'lm_sp_compat_%s' % mo.id" name="leaders_compatible_model_ids" t-att-value="mo.id" t-att-checked="'checked' if st and mo in st.leaders_compatible_model_ids else None"/>
+                                        <label class="form-check-label" t-att-for="'lm_sp_compat_%s' % mo.id" t-esc="mo.display_name"/>
+                                    </div>
+                                </div>
+                                <div class="form-text">Tick every model this part fits.</div></div>
                         </div>
                     </div>
 
                     <div class="lm-card lm-form-section" id="lm_offer_card">
                         <h2 class="lm-section-title"><i class="fa fa-tag" aria-hidden="true"/> Offer</h2>
                         <div class="row g-3">
-                            <div class="col-6 col-md-3 lm-form-field"><label class="form-label" for="lm_pf_price">Price (<t t-esc="company_currency.symbol or company_currency.name"/>)</label><input class="form-control" id="lm_pf_price" type="number" min="0" step="0.01" name="price" required="required" t-att-value="offer and offer.price or 0"/><div class="invalid-feedback">Enter a valid price (0 or more).</div>
-                                <div t-if="offer and offer.product_tmpl_id.sudo().leaders_inspection_cost" class="form-text" id="lm_pf_price_note">On the website: your price plus the inspection cost (<t t-esc="offer.product_tmpl_id.sudo().leaders_inspection_cost"/>).</div></div>
+                            <div class="col-6 col-md-3 lm-form-field" id="lm_pf_price_col" t-att-data-rent-single="'1' if rent_single_price else None"><label class="form-label" for="lm_pf_price">Price (<t t-esc="company_currency.symbol or company_currency.name"/>)</label><input class="form-control" id="lm_pf_price" type="number" min="0" step="0.01" name="price" required="required" t-att-value="offer and offer.price or 0"/><div class="invalid-feedback">Enter a valid price (0 or more).</div>
+                                <div t-if="offer and offer.product_tmpl_id.sudo()._leaders_inspection_surcharge()" class="form-text" id="lm_pf_price_note">On the website: your price plus the inspection cost (<t t-esc="offer.product_tmpl_id.sudo().leaders_inspection_cost"/>).</div></div>
                             <input type="hidden" name="currency_id" t-att-value="company_currency.id"/>
                             <div class="col-6 col-md-3 lm-form-field" id="lm_pf_qty_wrap" t-if="not offer or offer.fulfillment_type == 'fbm'"><label class="form-label" for="lm_pf_qty">Quantity in stock</label>
                                 <input class="form-control" id="lm_pf_qty" type="number" min="0" step="1" name="lm_stock_qty" t-att-value="stock_on_hand if offer else ''"/>
@@ -544,7 +547,7 @@
                         <input type="hidden" name="lm_variants_form" value="1"/>
                         <div id="lm_variants_card" class="lm-card lm-form-section">
                             <h2 class="lm-section-title"><i class="fa fa-sitemap" aria-hidden="true"/> Options and Variants</h2>
-                            <p class="lm-help">Tick the values this product comes in. Every combination becomes a variant with its own seller SKU, price, stock and offer, which you fill in on the next page. Options marked "Specification" only describe the product.</p>
+                            <p class="lm-help">Tick the values this product comes in. Every combination becomes a variant with its own price, stock and offer, which you fill in on the next page. Options marked "Specification" only describe the product.</p>
                             <div t-if="offer and variant_count &gt; 1" class="alert alert-info py-2">
                                 This product has <t t-esc="variant_count"/> variants.
                                 <a t-att-href="'/my/vendor/templates/%s/variants' % variant_tmpl.id">Manage the offers of the variants</a>
@@ -642,16 +645,15 @@
                 <div class="lm-page-header">
                     <div>
                         <h1 class="lm-page-title">Variants of <t t-esc="tmpl.name"/></h1>
-                        <p class="lm-page-subtitle">Set the seller SKU, price and stock of each variant.</p>
+                        <p class="lm-page-subtitle">Set the price and stock of each variant.</p>
                     </div>
                     <div class="lm-page-actions"><a href="/my/vendor/products" class="btn btn-outline-secondary"><i class="fa fa-angle-left lm-flip" aria-hidden="true"/> Back</a></div>
                 </div>
                 <div t-if="error" class="alert alert-danger" role="alert" id="lm_form_error" t-esc="error"/>
                 <div t-if="notice" class="alert alert-success" role="status" t-esc="notice"/>
-                <div t-if="request.params.get('created')" class="alert alert-success" role="status">Product created with its variants. Now set the seller SKU, price and stock of each variant.</div>
+                <div t-if="request.params.get('created')" class="alert alert-success" role="status">Product created with its variants. Now set the price and stock of each variant.</div>
 
                 <t t-set="lb_variant">Variant</t>
-                <t t-set="lb_sku">Seller SKU</t>
                 <t t-set="lb_price">Price</t>
                 <t t-set="lb_status">Status</t>
                 <t t-set="lb_stock">Stock (FBM)</t>
@@ -661,10 +663,9 @@
                     <div class="lm-panel-header"><h2 class="lm-panel-title"><i class="fa fa-tags" aria-hidden="true"/> Offers</h2></div>
                     <div class="lm-table-responsive">
                         <table class="table align-middle lm-table">
-                            <thead><tr><th>Variant</th><th>Seller SKU</th><th class="text-end">Price</th><th>Status</th><th><span class="visually-hidden">Actions</span></th></tr></thead>
+                            <thead><tr><th>Variant</th><th class="text-end">Price</th><th>Status</th><th><span class="visually-hidden">Actions</span></th></tr></thead>
                             <tbody><tr t-foreach="offers" t-as="o">
                                 <td class="lm-cell-title" t-esc="o.product_id.display_name"/>
-                                <td t-att-data-label="lb_sku" class="text-break" t-esc="o.seller_sku"/>
                                 <td t-att-data-label="lb_price" class="text-end text-nowrap"><span t-esc="o.price"/> <span t-esc="o.currency_id.name"/></td>
                                 <td t-att-data-label="lb_status"><t t-call="leaders_marketplace.portal_vendor_state_badge"><t t-set="record" t-value="o"/></t></td>
                                 <td class="lm-cell-actions text-end"><a t-att-href="'/my/vendor/products/%s/edit' % o.id" class="btn btn-sm btn-outline-primary">Edit</a></td>
@@ -692,11 +693,10 @@
                         </div>
                         <div class="lm-table-responsive">
                             <table class="table align-middle lm-table">
-                                <thead><tr><th><span class="visually-hidden">Create</span></th><th>Variant</th><th>Seller SKU</th><th>Price</th><th>Stock (FBM)</th><th t-if="discounts_enabled">Discount %</th></tr></thead>
+                                <thead><tr><th><span class="visually-hidden">Create</span></th><th>Variant</th><th>Price</th><th>Stock (FBM)</th><th t-if="discounts_enabled">Discount %</th></tr></thead>
                                 <tbody><tr t-foreach="missing" t-as="p">
                                     <td t-att-data-label="lb_create"><input type="checkbox" class="form-check-input" t-att-name="'create_%s' % p.id" value="1" checked="checked" t-att-aria-label="p.display_name"/></td>
                                     <td class="lm-cell-title" t-esc="p.display_name"/>
-                                    <td t-att-data-label="lb_sku"><input class="form-control" t-att-name="'sku_%s' % p.id" t-att-value="'%s-%s' % (form['sku'], p_index + 1) if form['sku'] else ''" t-att-aria-label="lb_sku"/></td>
                                     <td t-att-data-label="lb_price"><input class="form-control" type="number" min="0" step="0.01" t-att-name="'price_%s' % p.id" t-att-value="form['price'] or 0" t-att-aria-label="lb_price"/></td>
                                     <td t-att-data-label="lb_stock"><input class="form-control" type="number" min="0" step="1" t-att-name="'stock_%s' % p.id" value="0" t-att-aria-label="lb_stock"/></td>
                                     <td t-if="discounts_enabled" t-att-data-label="lb_discount"><input class="form-control" type="number" min="0.01" max="99.99" step="0.01" t-att-name="'discount_%s' % p.id" t-att-aria-label="lb_discount"/></td>

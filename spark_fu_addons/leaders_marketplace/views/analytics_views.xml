@@ -51,6 +51,9 @@
                         <page string="Overview">
                             <field name="summary_html" nolabel="1"/>
                         </page>
+                        <page string="Full numbers">
+                            <field name="details_html" nolabel="1"/>
+                        </page>
                         <page string="Sentences">
                             <div class="text-muted mb-2">These sentences appear on the website, in Arabic and in English. They are written from the numbers: change them if you want a different wording.</div>
                             <group string="Arabic">

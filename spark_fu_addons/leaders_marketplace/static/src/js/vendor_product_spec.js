@@ -2,7 +2,9 @@
  *
  * The category option carries its field set (data-field-set: "equipment" or "part"); the
  * equipment block shows for equipment, the spare-part block for parts, and the used-equipment
- * block only when the condition is used or refurbished. Without this file every block shows.
+ * block only when the condition is used or refurbished; the choices "for rent", "for sale", "used" and
+ * "refurbished" are offered only when the chosen category accepts them; the inspection notice only when the category
+ * also asks for an inspection (data-inspection). Without this file every block shows.
  *
  * Also: "Other" in the brand and model lists opens a text box; the models follow the chosen
  * brand; a used item is one piece and is inspected before it is published; the rent price
@@ -39,18 +41,49 @@
         }
     }
 
+    // Offer only the options of ``select`` that ``allowed`` ({value: bool}) accepts; when the chosen one is no
+    // longer offered, move to ``fallback`` (or the first option that is).
+    function restrict(select, allowed, fallback) {
+        if (!select) {
+            return;
+        }
+        Array.prototype.forEach.call(select.options, function (option) {
+            var ok = allowed[option.value] !== false;
+            option.hidden = !ok;
+            option.disabled = !ok;
+        });
+        var current = select.options[select.selectedIndex];
+        if (current && current.disabled) {
+            var target = fallback && Array.prototype.some.call(select.options, function (o) {
+                return o.value === fallback && !o.disabled;
+            }) ? fallback : null;
+            if (target === null) {
+                var first = Array.prototype.find.call(select.options, function (o) { return !o.disabled && o.value; });
+                target = first ? first.value : "";
+            }
+            select.value = target;
+        }
+    }
+
     function update(form) {
         var category = form.querySelector("#lm_pf_categ");
         var condition = form.querySelector("#lm_sp_condition");
         var option = category && category.options[category.selectedIndex];
         var fieldSet = option ? option.getAttribute("data-field-set") || "" : "";
+        // what the chosen category allows: only the choices it accepts are offered (the same rules the
+        // review applies later: rent, buy, used). No category chosen yet: everything is offered.
+        var allows = function (name) { return !option || option.getAttribute(name) !== "0"; };
+        restrict(form.querySelector("#lm_sp_listing"), {rent: allows("data-can-rent"), sale: allows("data-can-buy")}, null);
+        restrict(condition, {used: allows("data-accepts-used"), refurbished: allows("data-accepts-used")}, "new");
         var used = condition && (condition.value === "used" || condition.value === "refurbished");
         form.querySelectorAll("[data-lm-spec]").forEach(function (block) {
             var kind = block.getAttribute("data-lm-spec");
             var visible = kind === "used" ? used : kind === fieldSet;
             block.classList.toggle("d-none", !visible);
         });
-        toggle(form.querySelector("#lm_used_notice"), used);
+        // the notice only shows when the chosen category asks for an inspection before publishing
+        var inspected = option && option.getAttribute("data-inspection") === "1";
+        toggle(form.querySelector("#lm_used_notice"), used && inspected);
 
         var brand = form.querySelector("#lm_sp_brand");
         toggle(form.querySelector("#lm_sp_brand_other"), brand && brand.value === "__other__");
@@ -59,6 +92,16 @@
 
         var listing = form.querySelector("#lm_sp_listing");
         toggle(form.querySelector("#lm_sp_rent_wrap"), listing && listing.value === "rent");
+        // setting "one price for rental products": a rent-only product has no sale price on the form
+        var priceCol = form.querySelector("#lm_pf_price_col");
+        if (priceCol && priceCol.getAttribute("data-rent-single") === "1") {
+            var rentOnly = !!listing && listing.value === "rent";
+            toggle(priceCol, !rentOnly);
+            var priceInput = priceCol.querySelector("input[name='price']");
+            if (priceInput) {
+                priceInput.disabled = rentOnly;
+            }
+        }
 
         // a used item is one piece
         var qty = form.querySelector("#lm_pf_qty");
@@ -87,6 +130,17 @@
         });
         filterModels(form);
         update(form);
+        // the spare part's model list: the search box only hides rows (ticked ones are still sent)
+        var search = form.querySelector("#lm_sp_compat_search");
+        if (search) {
+            search.addEventListener("input", function () {
+                var needle = search.value.trim().toLowerCase();
+                form.querySelectorAll("[data-lm-compat]").forEach(function (row) {
+                    var text = (row.textContent || "").toLowerCase();
+                    row.classList.toggle("d-none", !!needle && text.indexOf(needle) === -1);
+                });
+            });
+        }
     }
 
     if (document.readyState === "loading") {

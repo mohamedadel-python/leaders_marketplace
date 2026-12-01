@@ -99,7 +99,7 @@ class StorefrontOrders(http.Controller):
     def _unit_price(self, template, options, index, offer=None):
         """The server price in minor units of one unit, or a validation error for unpriced products."""
         if offer:
-            return minor(offer.price + template.sudo().leaders_inspection_cost)
+            return minor(offer.price + template.sudo()._leaders_inspection_surcharge())
         if options.get("offerId") == "platform" and options.get("listing", "buy") == "buy":
             return minor(Storefront(request.env).platform_price(template))
         if options.get("listing") == "rent":

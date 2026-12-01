@@ -23,12 +23,18 @@
                         </setting>
                     </block>
                     <block title="Vendor Finance &amp; Returns">
+                        <setting string="One price for rental products" help="Off (default): the vendor form asks for a sale price and a rent price. On: a product offered for rent only asks the rent price per day and has no sale price. Turn it on when the storefront shows the rent price on the cards.">
+                            <field name="marketplace_rent_single_price"/>
+                        </setting>
                         <setting string="Rent margin" help="The platform rents the vendor's machine and re-rents it in its own name: the customer pays the vendor's daily price plus this margin. A subcategory or a machine can override it.">
                             <field name="marketplace_rent_margin_percent"/>
                             <div class="mt-2">
                                 <label for="marketplace_rent_margin_min" class="o_light_label"/>
                                 <field name="marketplace_rent_margin_min"/>
                             </div>
+                        </setting>
+                        <setting string="Inspection cost billed to the vendor" help="Off (default): the inspection cost is added to the price the buyer sees. On: the price stays the vendor's own and the inspection cost is billed to the vendor when the inspection matches the listing.">
+                            <field name="marketplace_inspection_separate"/>
                         </setting>
                         <setting string="Inspection that does not match" help="The vendor pays the inspection when it shows the product does not match its listing: deducted from the next settlement, or billed on its own invoice. The reviewer can change the amount and the way for one case.">
                             <field name="marketplace_inspection_fee_mode" widget="radio"/>

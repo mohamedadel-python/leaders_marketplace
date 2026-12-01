@@ -100,8 +100,8 @@ class ResPartner(models.Model):
     def _leaders_fbl_enabled(self):
         """FBL (fulfilment from the platform's own warehouse) is available.
 
-        On by default; off means the platform has no warehouse and every vendor
-        ships their own goods (FBM only). Only "True/true/1" counts as on.
+        Off by default (a new marketplace has no warehouse): every vendor ships their own goods (FBM only).
+        On when the platform opens a warehouse. Only "True/true/1" counts as on.
         """
         return self.env["ir.config_parameter"].sudo().get_param(
             "leaders_marketplace.fbl_enabled") in ("True", "true", "1")

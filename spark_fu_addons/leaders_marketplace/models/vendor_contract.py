@@ -26,6 +26,11 @@ class ResPartnerContract(models.Model):
 
     leaders_contract_model = fields.Selection(CONTRACT_MODELS, string="Contract model", tracking=True,
                                               help="Chosen by the vendor near the end of the free period.")
+    leaders_publisher_mode = fields.Selection(
+        [("auto", "According to the contract"), ("platform", "Spark Fu"), ("vendor", "The vendor")],
+        string="Publisher on the website", default="auto", tracking=True,
+        help="Who the website shows as the seller of this vendor's products. According to the contract: a commission "
+             "vendor sells under the platform's name and a subscription vendor under its own. A product can override this.")
     leaders_free_until = fields.Date("Free period until", help="Starts when the vendor is activated.")
     leaders_contract_chosen_on = fields.Date("Contract chosen on", readonly=True)
     leaders_contract_reminded = fields.Boolean(copy=False)
@@ -198,6 +203,17 @@ class ResPartnerContract(models.Model):
     def _leaders_sells_direct(self):
         """Subscription (and free-period) vendors get their orders directly, without the admin in between."""
         return self._leaders_effective_contract() == "subscription"
+
+    def _leaders_publisher_is_platform(self, product=None):
+        """Does the website show the platform (not this vendor) as the seller? The product's own choice wins,
+        then the vendor's, then the contract (commission: the platform, subscription: the vendor)."""
+        vendor = self.commercial_partner_id
+        mode = (product.sudo().leaders_publisher_mode if product else False) or "auto"
+        if mode == "auto":
+            mode = vendor.leaders_publisher_mode or "auto"
+        if mode == "auto":
+            return vendor._leaders_name_hidden()
+        return mode == "platform"
 
     def _leaders_name_hidden(self):
         """Commission vendors sell under the platform's name (the default; the marketplace settings can show the

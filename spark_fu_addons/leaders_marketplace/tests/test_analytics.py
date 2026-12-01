@@ -161,18 +161,20 @@ class TestAnalytics(HttpCase):
         self.Snapshot._cron_build_weekly()
         self.assertEqual(snap.hero_lead, "كلمات مكتوبة بيد إنسان")
 
-    def test_the_overview_reads_like_a_report_for_a_person(self):
+    def test_the_overview_is_short_and_the_full_numbers_are_in_their_own_tab(self):
         snap = self.build()
-        english = str(snap.with_context(lang="en_US").summary_html)
-        for text in ("Activity day by day", "Where the numbers come from", "Week by week", "Market pulse",
-                     "Marketplace listings", "What sellers ask", "records analysed", "unique equipment listings"):
-            self.assertIn(text, english)
-        self.assertNotIn("{", english)  # no raw JSON
-        self.assertIn("Ready to publish", english)  # the first thing a person needs to know
-        self.assertIn("What the report says", english)
-        self.assertIn("<details", english)  # the full numbers are behind a button
+        head = str(snap.with_context(lang="en_US").summary_html)
+        self.assertIn("Ready to publish", head)  # the first thing a person needs to know
+        self.assertIn("What the report says", head)
+        self.assertIn("records analysed", head)
+        self.assertNotIn('"stats"', head)  # no raw JSON
+        self.assertNotIn("Where the numbers come from", head)  # that is in the other tab
+        details = str(snap.with_context(lang="en_US").details_html)
+        for text in ("Where the numbers come from", "Week by week", "When the activity happens", "Marketplace listings",
+                     "What sellers ask", "Median (EGP)"):
+            self.assertIn(text, details)
         self.env["res.lang"]._activate_lang("ar_001")
-        arabic = str(snap.with_context(lang="ar_001").summary_html)
-        self.assertIn("النشاط كل يوم", arabic)
+        arabic = str(snap.with_context(lang="ar_001").details_html)
         self.assertIn("من أين جاءت الأرقام", arabic)
         self.assertIn("إعلانات المتجر", arabic)
+        self.assertIn("جاهز للنشر", str(snap.with_context(lang="ar_001").summary_html))

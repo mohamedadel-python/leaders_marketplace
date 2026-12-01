@@ -21,14 +21,21 @@ class FblModeCommon(MarketplacePortalUserCommon):
 @tagged("post_install", "-at_install")
 class TestFblDisabledModels(FblModeCommon):
 
-    def test_default_is_on_and_seeded(self):
-        param = self.env.ref("leaders_marketplace.param_fbl_enabled")
-        self.assertEqual(param.value, "True")
+    def test_a_new_marketplace_starts_with_fbl_off(self):
+        """BUG-01017: the platform has no warehouse, so FBL is off until the admin ticks it. "Off" is the standard
+        state of a settings checkbox: no parameter at all (a stored "False" would show ticked on the settings screen).
+        The fixtures of these tests switch it on (FblModeCommon)."""
+        Settings = self.env["res.config.settings"]
+        self.assertFalse(Settings._fields["marketplace_fbl_enabled"].default(Settings))
+        Param = self.env["ir.config_parameter"].sudo()
+        Param.set_param("leaders_marketplace.fbl_enabled", False)   # the state of a new install: no parameter
+        self.assertFalse(Param.search_count([("key", "=", "leaders_marketplace.fbl_enabled")]))
+        self.assertFalse(self.env["res.partner"]._leaders_fbl_enabled())
+        self.assertFalse(self.env["leaders.marketplace.offer"]._leaders_fbl_allowed())
+        self.assertFalse(self.env["res.config.settings"].create({}).marketplace_fbl_enabled)
+        self._fbl(True)   # what the fixtures do: everything FBL is offered
         self.assertTrue(self.env["res.partner"]._leaders_fbl_enabled())
-        self.assertTrue(self.env["leaders.marketplace.offer"]._leaders_fbl_allowed())
-        self.assertTrue(self.fbl_offer.fbl_enabled)
-        settings = self.env["res.config.settings"].create({})
-        self.assertTrue(settings.marketplace_fbl_enabled)
+        self.assertTrue(self.env["res.config.settings"].create({}).marketplace_fbl_enabled)
 
     def test_missing_or_garbage_param_is_off_only_when_not_true(self):
         for value, expected in (("True", True), ("true", True), ("1", True), ("False", False), ("", False)):

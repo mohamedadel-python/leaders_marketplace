@@ -463,6 +463,25 @@ class ProductTemplate(models.Model):
             found.discard(None)
             tmpl.leaders_kind = next(iter(found)) if len(found) == 1 else False
 
+    @api.onchange("public_categ_ids", "leaders_condition", "leaders_listing_type")
+    def _onchange_leaders_category_allows(self):
+        """The back-office form follows what the chosen subcategory accepts, like the vendor's form: a category
+        that takes new products only does not keep 'used'; one that cannot be rented does not keep 'for rent'."""
+        for tmpl in self:
+            categs = tmpl.public_categ_ids.filtered(lambda c: c.leaders_slug or c.parent_id) or tmpl.public_categ_ids
+            effective = categs[:1]._leaders_effective() if categs else False
+            if not effective:
+                continue
+            fixed = []
+            if tmpl.leaders_condition in USED_LIKE and not effective.leaders_accepts_used:
+                tmpl.leaders_condition = "new"
+                fixed.append(_("The category %s accepts new products only: the condition is set to New.", effective.name))
+            if tmpl.leaders_listing_type == "rent" and not effective.leaders_can_rent:
+                tmpl.leaders_listing_type = "sale"
+                fixed.append(_("The category %s cannot be rented: the product is set for sale.", effective.name))
+            if fixed:
+                return {"warning": {"title": _("The category does not allow this"), "message": "\n".join(fixed)}}
+
     @api.depends("leaders_capacity", "leaders_capacity_unit")
     def _compute_leaders_kva(self):
         for tmpl in self:
@@ -479,7 +498,7 @@ class ProductTemplate(models.Model):
             else:        # admin-defined product: its own list price
                 price = tmpl.list_price or 0.0
             # the pre-listing inspection the vendor paid is recovered from the buyer inside the price
-            tmpl.leaders_display_price = price + tmpl.sudo().leaders_inspection_cost if price else 0.0
+            tmpl.leaders_display_price = price + tmpl._leaders_inspection_surcharge() if price else 0.0
 
     @api.depends("leaders_rentable")
     def _compute_leaders_listing_type(self):
@@ -687,7 +706,7 @@ class ProductTemplate(models.Model):
             # the project guide's unified form: the model (family) links the part to its equipment; the part
             # number (written in the name) and the tags are optional
             if not self.leaders_compatible_model_ids:
-                problems.append(_("Compatible equipment is required."))
+                problems.append(_("Choose at least one model."))
         return problems
 
     def action_marketplace_submit(self):

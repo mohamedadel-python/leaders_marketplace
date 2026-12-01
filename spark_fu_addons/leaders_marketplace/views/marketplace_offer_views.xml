@@ -6,7 +6,7 @@
             <list>
                 <field name="product_id"/>
                 <field name="vendor_id"/>
-                <field name="seller_sku"/>
+                <field name="seller_sku" readonly="1"/>
                 <field name="price"/>
                 <field name="effective_price" optional="hide"/>
                 <field name="discount_state" optional="hide"/>
@@ -54,7 +54,7 @@
                         <field name="product_tmpl_id"/>
                         <field name="product_id"/>
                         <field name="vendor_id"/>
-                        <field name="seller_sku"/>
+                        <field name="seller_sku" readonly="1" invisible="not id"/>
                         <field name="price"/>
                         <field name="currency_id"/>
                         <field name="fbl_enabled" invisible="1"/>
@@ -90,7 +90,7 @@
             <search>
                 <field name="product_id"/>
                 <field name="vendor_id"/>
-                <field name="seller_sku"/>
+                <field name="seller_sku" readonly="1"/>
                 <filter name="offer_pending" string="Pending" domain="[('state', '=', 'pending')]"/>
                 <filter name="offer_active" string="Active" domain="[('state', '=', 'active')]"/>
                 <filter name="offer_discount_pending" string="Discount to Review" domain="[('discount_state', '=', 'pending_approval')]"/>

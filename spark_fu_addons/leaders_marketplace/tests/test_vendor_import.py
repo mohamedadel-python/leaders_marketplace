@@ -5,6 +5,7 @@ import io
 from unittest.mock import patch
 
 from odoo import Command
+from odoo.exceptions import UserError
 from odoo.addons.leaders_marketplace.tools.safe_fetch import SafeFetchError
 from odoo.tests import tagged
 from odoo.tests.common import HttpCase
@@ -114,7 +115,7 @@ class TestVendorImportValidation(ImportCommon):
         self.assertEqual([c.value for c in ws[2]][:3], [2, "name", "error"])
 
     def test_missing_required_column_fails_the_file(self):
-        job = self._job(["name", "price"], [["A", "1"]])
+        job = self._job(["name", "sku"], [["A", "X-1"]])
         self.assertEqual(job.state, "failed")
         self.assertIn("Missing column", job.log)
         self.assertEqual(len(self._errors(job)), 1)
@@ -134,6 +135,17 @@ class TestVendorImportValidation(ImportCommon):
                                   "file": base64.b64encode(content), "filename": "t.xlsx"})
         job.action_validate()
         self.assertEqual((job.state, job.total_rows), ("validated", 0))
+
+    def test_new_products_without_a_sku_column_get_generated_codes(self):
+        headers = [h for h in NEW_HEADERS if h != "sku"]
+        job = self._job(headers, [["Gen One", "", "", "5", "fbm", "", "", "", "", "", "", ""],
+                                  ["Gen Two", "", "", "6", "fbm", "", "", "", "", "", "", ""]])
+        self.assertEqual((job.valid_rows, job.invalid_rows), (2, 0))
+        self._run(job)
+        offers = self.Offer.search([("vendor_id", "=", self.vendor.id), ("product_tmpl_id.name", "in", ["Gen One", "Gen Two"])])
+        self.assertEqual(len(offers), 2)
+        self.assertTrue(all(offers.mapped("seller_sku")))
+        self.assertEqual(len(set(offers.mapped("seller_sku"))), 2)
 
     def test_fbl_row_refused_when_fbl_is_off(self):
         self.param.set_param("leaders_marketplace.fbl_enabled", "False")
@@ -465,3 +477,133 @@ class TestVendorImportPortal(HttpCase, MarketplacePortalUserCommon):
     def test_frozen_vendor_cannot_import(self):
         self.vendor.vendor_state = "frozen"
         self.assertIn(self.url_open("/my/vendor/import").status_code, (401, 403))
+
+
+@tagged("post_install", "-at_install")
+class TestVendorImportForTheVendor(ImportCommon):
+    """BUG-01006: the team uploads the sheet a vendor sent by e-mail, on the vendor's behalf."""
+
+    def test_the_team_uploads_a_sheet_for_a_vendor_and_confirms_it(self):
+        sheet = make_csv(NEW_HEADERS, [new_row(name="Sent By Mail", sku="", price="12", initial_qty="3")])
+        wizard = self.env["leaders.vendor.import.wizard"].create({
+            "vendor_id": self.vendor.id, "kind": "new_products",
+            "file": base64.b64encode(sheet), "filename": "vendor_sheet.csv"})
+        action = wizard.action_upload()
+        job = self.Import.browse(action["res_id"])
+        self.assertEqual((job.vendor_id, job.user_id, job.state, job.valid_rows), (self.vendor, self.env.user, "validated", 1))
+        job.action_confirm()
+        while job.state in ("confirmed", "processing"):
+            self.Import.cron_process_imports()
+        offer = self.Offer.search([("vendor_id", "=", self.vendor.id), ("product_tmpl_id.name", "=", "Sent By Mail")])
+        self.assertEqual((len(offer), offer.price, offer.available_qty()), (1, 12.0, 3.0))
+        self.assertTrue(offer.seller_sku)
+
+    def test_reviewers_are_told_when_a_vendor_sends_a_product_for_review(self):
+        """BUG-01019: a vendor's product waiting for review reaches the reviewers' inbox, from any category."""
+        reviewer = self.env["res.users"].create({
+            "name": "Sheet Reviewer", "login": "sheet.reviewer@example.com",
+            "groups_id": [Command.set([self.env.ref("base.group_user").id,
+                                       self.env.ref("leaders_marketplace.group_marketplace_reviewer").id])]})
+        Tmpl = self.env["product.template"]
+        mine = Tmpl.create({"name": "Waits For Review", "marketplace_owner_vendor_id": self.vendor.id,
+                            "marketplace_state": "draft"})
+        theirs = Tmpl.create({"name": "Admin Made", "marketplace_state": "draft"})
+        Message = self.env["mail.message"]
+
+        def told(tmpl):
+            return Message.search_count([("model", "=", "product.template"), ("res_id", "=", tmpl.id),
+                                         ("message_type", "=", "user_notification"),
+                                         ("partner_ids", "in", reviewer.partner_id.ids)])
+        mine.write({"marketplace_state": "pending"})
+        theirs.write({"marketplace_state": "pending"})
+        self.assertEqual((told(mine), told(theirs)), (1, 0))  # only a vendor's product is announced
+        mine.write({"marketplace_state": "pending", "name": "Waits For Review 2"})
+        self.assertEqual(told(mine), 1)  # already waiting: no second notice
+        mine.write({"marketplace_state": "draft"})
+        mine.write({"marketplace_state": "pending"})
+        self.assertEqual(told(mine), 2)
+        # the menu lists every product waiting, whatever its category
+        menu = self.env.ref("leaders_marketplace.menu_marketplace_products_to_review")
+        self.assertIn(menu.id, self.env["ir.ui.menu"].with_user(reviewer)._visible_menu_ids())
+        domain = self.env.ref("leaders_marketplace.action_marketplace_products_to_review").domain
+        self.assertIn(mine, Tmpl.search(eval(domain)))
+
+    def test_the_reviewer_publishes_the_selected_products_in_one_go(self):
+        reviewer = self.env["res.users"].create({
+            "name": "Bulk Reviewer", "login": "bulk.reviewer@example.com",
+            "groups_id": [Command.set([self.env.ref("base.group_user").id,
+                                       self.env.ref("leaders_marketplace.group_marketplace_reviewer").id])]})
+        Tmpl = self.env["product.template"]
+        ready = Tmpl.create({"name": "Bulk Ready", "marketplace_owner_vendor_id": self.vendor.id,
+                             "marketplace_state": "pending"})
+        also = Tmpl.create({"name": "Bulk Ready 2", "marketplace_owner_vendor_id": self.vendor.id,
+                            "marketplace_state": "pending"})
+        draft = Tmpl.create({"name": "Bulk Draft", "marketplace_owner_vendor_id": self.vendor.id,
+                             "marketplace_state": "draft"})
+        result = (ready | also | draft).with_user(reviewer).action_marketplace_publish_selected()
+        self.assertEqual((ready.marketplace_state, also.marketplace_state, draft.marketplace_state),
+                         ("published", "published", "draft"))
+        self.assertTrue(ready.is_published and also.is_published and not draft.is_published)
+        self.assertEqual(result["params"]["type"], "warning")
+        self.assertIn("Bulk Draft", result["params"]["message"])
+        self.assertIn("2 product(s) published.", result["params"]["message"])
+        # a user without the reviewer role cannot publish
+        plain = self.env["res.users"].create({"name": "No Role", "login": "no.role@example.com",
+                                              "groups_id": [Command.set([self.env.ref("base.group_user").id])]})
+        waiting = Tmpl.create({"name": "Bulk Waits", "marketplace_owner_vendor_id": self.vendor.id,
+                               "marketplace_state": "pending"})
+        with self.assertRaises(Exception):
+            waiting.with_user(plain).action_marketplace_publish_selected()
+        self.assertEqual(waiting.marketplace_state, "pending")
+
+    def test_the_menu_is_visible_to_a_marketplace_manager(self):
+        """The first live release hid it: a menu is shown only when its action's model grants read access."""
+        manager = self.env["res.users"].create({
+            "name": "Sheet Manager", "login": "sheet.manager@example.com",
+            "groups_id": [Command.set([self.env.ref("base.group_user").id,
+                                       self.env.ref("leaders_marketplace.group_marketplace_manager").id])]})
+        menu = self.env.ref("leaders_marketplace.menu_vendor_import_wizard")
+        self.assertIn(menu.id, self.env["ir.ui.menu"].with_user(manager)._visible_menu_ids())
+        self.assertIn(self.env.ref("leaders_marketplace.menu_vendor_imports").id,
+                      self.env["ir.ui.menu"].with_user(manager)._visible_menu_ids())
+        # the wizard really opens and uploads for that manager
+        wizard = self.env["leaders.vendor.import.wizard"].with_user(manager).create({
+            "vendor_id": self.vendor.id, "kind": "new_products",
+            "file": base64.b64encode(make_csv(NEW_HEADERS, [new_row(name="By Manager", price="7")])),
+            "filename": "m.csv"})
+        job = self.Import.browse(wizard.action_upload()["res_id"])
+        self.assertEqual((job.state, job.user_id), ("validated", manager))
+
+    def test_the_wizard_refuses_a_missing_or_wrong_file(self):
+        wizard = self.env["leaders.vendor.import.wizard"].create({"vendor_id": self.vendor.id, "kind": "update"})
+        with self.assertRaises(UserError):
+            wizard.action_upload()
+        wizard.write({"file": base64.b64encode(b"x"), "filename": "sheet.pdf"})
+        with self.assertRaises(UserError):
+            wizard.action_upload()
+
+
+@tagged("post_install", "-at_install")
+class TestVendorImportTemplateForTheTeam(HttpCase, MarketplacePortalUserCommon):
+
+    def test_the_template_download_is_for_the_team_only(self):
+        url = "/leaders/admin/import/template/new_products.csv"
+        self.authenticate(self.owner_user.login, PORTAL_PASSWORD)
+        self.assertEqual(self.url_open(url).status_code, 404)  # the vendor (portal user) is signed in
+        self.authenticate("admin", "admin")
+        response = self.url_open(url)
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("name,description,category", response.text)
+        self.assertNotIn(",sku,", response.text)
+
+    def test_a_new_vendor_must_choose_how_to_sell_before_any_vendor_page(self):
+        """BUG-01013: the welcome page gated the dashboard only; every vendor page now sends the owner there."""
+        self.vendor.leaders_contract_onboarded = False
+        self.authenticate(self.owner_user.login, PORTAL_PASSWORD)
+        for path in ("/my/vendor", "/my/vendor/products", "/my/vendor/orders", "/my/vendor/products/new"):
+            response = self.url_open(path, allow_redirects=False)
+            self.assertEqual(response.status_code, 303, path)
+            self.assertTrue(response.headers["Location"].endswith("/my/vendor/welcome"), path)
+        self.assertEqual(self.url_open("/my/vendor/welcome", allow_redirects=False).status_code, 200)
+        self.vendor.leaders_contract_onboarded = True
+        self.assertEqual(self.url_open("/my/vendor/products", allow_redirects=False).status_code, 200)

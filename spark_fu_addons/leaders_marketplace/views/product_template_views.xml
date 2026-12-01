@@ -34,6 +34,9 @@
                     <group>
                         <field name="marketplace_owner_vendor_id" help="The vendor who created this product from their portal and owns its content. Empty: the platform created it."/>
                         <field name="marketplace_publish_date" help="When the product was approved and published on the website."/>
+                        <field name="marketplace_vendor_id" invisible="1"/>
+                        <field name="leaders_publisher_mode" invisible="not marketplace_vendor_id"/>
+                        <field name="leaders_publisher_name" invisible="not marketplace_vendor_id"/>
                         <field name="leaders_specs" placeholder="Material: Cotton&#10;Weight: 2 kg" help="Extra specifications, one &#x27;name: value&#x27; per line. Shown as a table on the website product page."/>
                         <field name="marketplace_reject_reason"
                                placeholder="Required to reject the product; the vendor sees this on their portal." help="Why the product is rejected. Required to reject it; the vendor sees it in their portal and can fix the product and send it again."/>
@@ -41,7 +44,7 @@
                     <field name="marketplace_offer_ids" help="The vendors who sell this product, with their price, fulfillment and state. The Buy Box winner is the offer the website shows first.">
                         <list>
                             <field name="vendor_id"/>
-                            <field name="seller_sku"/>
+                            <field name="seller_sku" readonly="1"/>
                             <field name="price"/>
                             <field name="fulfillment_type"/>
                             <field name="state"/>

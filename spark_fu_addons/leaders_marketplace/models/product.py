@@ -27,12 +27,30 @@ class ProductTemplate(models.Model):
              "sells on the same template.",
     )
 
+    leaders_publisher_mode = fields.Selection(
+        [("auto", "According to the vendor"), ("platform", "Spark Fu"), ("vendor", "The vendor")],
+        string="Publisher on the website", default="auto", tracking=True,
+        help="Who the website shows as the seller of this product. According to the vendor: the vendor's own setting, "
+             "else its contract (commission: the platform, subscription: the vendor). Set it here to change it for "
+             "this product only.")
+    leaders_publisher_name = fields.Char(compute="_compute_leaders_publisher_name", string="Shown on the website as")
+
     marketplace_offer_count = fields.Integer(
         compute="_compute_marketplace_offer_count", string="Offers")
     marketplace_vendor_id = fields.Many2one(
         "res.partner", compute="_compute_marketplace_vendor_id", string="Marketplace Vendor",
         help="Who to talk to about this product: its portal owner, or the "
              "vendor of its first offer for a catalogue product.")
+
+    @api.depends("leaders_publisher_mode", "marketplace_vendor_id.leaders_publisher_mode",
+                 "marketplace_vendor_id.leaders_contract_model")
+    def _compute_leaders_publisher_name(self):
+        for template in self:
+            vendor = template.marketplace_vendor_id
+            if vendor and not vendor._leaders_publisher_is_platform(template):
+                template.leaders_publisher_name = vendor.vendor_store_name or vendor.name or ""
+            else:
+                template.leaders_publisher_name = self.env.company.name or ""
 
     @api.depends("marketplace_offer_ids")
     def _compute_marketplace_offer_count(self):
@@ -65,6 +83,54 @@ class ProductTemplate(models.Model):
 
     def action_marketplace_submit(self):
         self.write({"marketplace_state":"pending"})
+
+    def write(self, vals):
+        waiting = self.browse()
+        if vals.get("marketplace_state") == "pending":
+            waiting = self.filtered(lambda t: t.marketplace_state != "pending" and t.marketplace_owner_vendor_id)
+        res = super().write(vals)
+        if waiting:
+            waiting._leaders_notify_reviewers_pending()
+        return res
+
+    def action_marketplace_publish_selected(self):
+        """Publish the selected products that wait for review, in one go. A product that cannot be published yet
+        (missing data, not waiting for review) is skipped and named, and the others are still published."""
+        self._leaders_check_backoffice("reviewer")
+        published, skipped = self.browse(), []
+        for tmpl in self:
+            if tmpl.marketplace_state != "pending":
+                skipped.append("%s: %s" % (tmpl.display_name, _("it is not waiting for review")))
+                continue
+            try:
+                with self.env.cr.savepoint():
+                    tmpl.action_marketplace_approve()
+                published |= tmpl
+            except UserError as exc:
+                skipped.append(" ".join(str(exc).split("\n")[1:] or [str(exc)]).strip("- ") or tmpl.display_name)
+        message = _("%s product(s) published.", len(published))
+        if skipped:
+            message += "\n" + _("Not published:") + "\n" + "\n".join(skipped)
+        return {"type": "ir.actions.client", "tag": "display_notification",
+                "params": {"title": _("Publish selected"), "message": message,
+                           "type": "warning" if skipped else "success", "sticky": bool(skipped),
+                           "next": {"type": "ir.actions.client", "tag": "soft_reload"}}}
+
+    def _leaders_notify_reviewers_pending(self):
+        """Tell the reviewers (and managers) in their Odoo inbox that a vendor sent a product for review, so they
+        do not have to open each category to find it. The 'Products to Review' menu lists them all."""
+        users = (self.env.ref("leaders_marketplace.group_marketplace_reviewer").users
+                 | self.env.ref("leaders_marketplace.group_marketplace_manager").users).filtered(
+                     lambda u: u.active and not u.share)
+        for tmpl in self.sudo():
+            for user in users:
+                lang_env = tmpl.with_context(lang=user.lang or "en_US").env
+                tmpl.message_notify(
+                    partner_ids=user.partner_id.ids,
+                    subject=lang_env._("A product waits for your review"),
+                    body=lang_env._("%(vendor)s sent the product %(product)s for review.",
+                                    vendor=tmpl.marketplace_owner_vendor_id.display_name, product=tmpl.display_name),
+                    subtype_xmlid="mail.mt_note")
 
     def action_marketplace_approve(self):
         self._leaders_check_backoffice("reviewer")
@@ -373,8 +439,29 @@ class MarketplaceOffer(models.Model):
             })
         return True
 
+    @api.model
+    def _leaders_generate_sku(self, vendor, also_taken=()):
+        """The seller code of a new offer, made by the system: ``<vendor code>-<number>``, never used by another offer
+        of the same vendor. The vendor does not type it (it was a cause of mistakes); an import or the API may still
+        send its own, and it is kept. ``also_taken``: codes already given out in the same call."""
+        vendor = vendor.sudo()
+        code = vendor.vendor_warehouse_id.code or "V%s" % vendor.id
+        taken = set(self.sudo().with_context(active_test=False).search([("vendor_id", "=", vendor.id)]).mapped("seller_sku"))
+        taken |= set(also_taken)
+        number = len(taken) + 1
+        while "%s-%05d" % (code, number) in taken:
+            number += 1
+        return "%s-%05d" % (code, number)
+
     @api.model_create_multi
     def create(self, vals_list):
+        given = {}  # vendor id -> codes given out in this call
+        for vals in vals_list:
+            if not (vals.get("seller_sku") or "").strip() and vals.get("vendor_id"):
+                sku = self._leaders_generate_sku(self.env["res.partner"].browse(vals["vendor_id"]),
+                                                 given.setdefault(vals["vendor_id"], set()))
+                given[vals["vendor_id"]].add(sku)
+                vals["seller_sku"] = sku
         records = super().create(vals_list)
         records._apply_fulfillment_policy()
         records._recompute_buybox_winner()

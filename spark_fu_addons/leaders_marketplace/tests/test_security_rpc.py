@@ -296,21 +296,49 @@ class TestVendorPortalRoutesStillWork(HttpCase, MarketplacePortalUserCommon):
         page = self._post(edit_url, edit_url, seller_sku="DUP-1", **data)
         self.assertNotIn("is already used by another of your offers.", page.text)
 
+    def test_the_seller_sku_is_made_by_the_system_and_never_shown(self):
+        """The vendor neither types nor sees the SKU; two products saved without one never collide."""
+        Offer = self.env["leaders.marketplace.offer"]
+        data = dict(price="30", fulfillment_type="fbm", currency_id=str(self.env.company.currency_id.id))
+        page = self._post("/my/vendor/products/new", "/my/vendor/products/new", name="Auto SKU One", **data)
+        self.assertEqual(page.status_code, 200)
+        self.assertNotIn('name="seller_sku"', self.url_open("/my/vendor/products/new").text)
+        before = set(Offer.search([("vendor_id", "=", self.vendor.id)]).ids)
+        self._post("/my/vendor/products/new", "/my/vendor/products/new", name="Auto SKU Two", **data)
+        self._post("/my/vendor/products/new", "/my/vendor/products/new", name="Auto SKU Three", **data)
+        made = Offer.search([("vendor_id", "=", self.vendor.id), ("id", "not in", list(before))])
+        self.assertEqual(len(made), 2)
+        self.assertEqual(len(set(made.mapped("seller_sku"))), 2)
+        self.assertTrue(all(made.mapped("seller_sku")))
+        products_page = self.url_open("/my/vendor/products")
+        self.assertNotIn(made[0].seller_sku, products_page.text)
+        # editing without a code keeps the one the system made
+        edit_url = "/my/vendor/products/%s/edit" % made[0].id
+        sku = made[0].seller_sku
+        self.assertNotIn('name="seller_sku"', self.url_open(edit_url).text)
+        self._post(edit_url, edit_url, name="Auto SKU Renamed", **data)
+        self.assertEqual(made[0].seller_sku, sku)
+
+    def test_the_sku_generator_gives_distinct_codes_in_one_create_call(self):
+        Offer = self.env["leaders.marketplace.offer"].sudo()
+        first = Offer._leaders_generate_sku(self.vendor)
+        again = Offer._leaders_generate_sku(self.vendor, {first})
+        self.assertNotEqual(first, again)
+
     def test_a_refused_save_gives_back_what_the_vendor_typed(self):
         """The page with the error carries the typed values, so the form is filled back in (not emptied)."""
         import json
         from html import unescape
         import re
         page = self._post("/my/vendor/products/new", "/my/vendor/products/new",
-                          name="", seller_sku="KEEP-ME", price="42.5", fulfillment_type="fbm",
+                          name="", price="42.5", fulfillment_type="fbm",
                           description_sale="A long description the vendor wrote",
                           currency_id=str(self.env.company.currency_id.id))
         self.assertEqual(page.status_code, 200)
-        self.assertIn("Product name, seller SKU and a valid price are required.", page.text)
+        self.assertIn("Product name and a valid price are required.", page.text)
         match = re.search(r'id="lm_form_state"[^>]*data-state="([^"]*)"', page.text)
         self.assertTrue(match, "the refused page does not carry what was typed")
         state = json.loads(unescape(match.group(1)))
-        self.assertEqual(state["seller_sku"], ["KEEP-ME"])
         self.assertEqual(state["price"], ["42.5"])
         self.assertEqual(state["description_sale"], ["A long description the vendor wrote"])
         self.assertNotIn("csrf_token", state)

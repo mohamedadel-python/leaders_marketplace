@@ -43,7 +43,7 @@ class MarketplacePortal(CustomerPortal):
     def _is_vendor_owner(self):
         return request.env.user.has_group("leaders_marketplace.group_vendor_owner")
 
-    def _require_vendor(self, allow_frozen=False, check_terms=True):
+    def _require_vendor(self, allow_frozen=False, check_terms=True, check_onboarding=True):
         """The vendor behind the current user, or an AccessError.
 
         A frozen vendor still has obligations -- orders to ship, returns to
@@ -58,6 +58,10 @@ class MarketplacePortal(CustomerPortal):
         are held to the terms as well: accepting is one click, and the terms
         page itself is reachable. ``check_terms=False`` is for that page only.
         With no active terms record nothing is checked.
+
+        A newly approved vendor owner who has not chosen how to sell yet (free period, commission or
+        subscription) is sent to the welcome page from *every* vendor page, not only from the dashboard.
+        ``check_onboarding=False`` is for the welcome and terms pages themselves.
         """
         if not self._is_vendor_user(allow_frozen=allow_frozen):
             vendor = self._vendor_partner()
@@ -71,6 +75,8 @@ class MarketplacePortal(CustomerPortal):
             terms = request.env["leaders.vendor.terms"]._pending_for(vendor)
             if terms:
                 self._raise_terms_required(terms, vendor)
+        if check_onboarding and not vendor.leaders_contract_onboarded and self._is_vendor_owner():
+            raise HTTPException(response=request.redirect("/my/vendor/welcome"))
         return vendor
 
     def _raise_terms_required(self, terms, vendor):
@@ -93,13 +99,13 @@ class MarketplacePortal(CustomerPortal):
 
     @http.route("/my/vendor/terms", type="http", auth="user", website=True)
     def vendor_terms(self, **kw):
-        vendor = self._require_vendor(allow_frozen=True, check_terms=False)
+        vendor = self._require_vendor(allow_frozen=True, check_terms=False, check_onboarding=False)
         return request.render("leaders_marketplace.portal_vendor_terms", self._terms_page_values(vendor))
 
     @http.route("/my/vendor/terms/accept", type="http", auth="user", website=True,
                 methods=["POST"], csrf=True)
     def vendor_terms_accept(self, **post):
-        vendor = self._require_vendor(allow_frozen=True, check_terms=False)
+        vendor = self._require_vendor(allow_frozen=True, check_terms=False, check_onboarding=False)
         if not self._is_vendor_owner():
             raise AccessError(_("Only the vendor owner can accept the terms."))
         terms = request.env["leaders.vendor.terms"]._active_terms()
@@ -143,6 +149,11 @@ class MarketplacePortal(CustomerPortal):
             categories |= offer.product_tmpl_id.sudo().public_categ_ids
         return categories.sorted(lambda c: c.display_name or "")
 
+    @staticmethod
+    def _rent_single_price():
+        """Setting: a product offered for rent only asks the rent price (no sale price)."""
+        return request.env["ir.config_parameter"].sudo().get_param("leaders_marketplace.rent_single_price") in ("True", "1")
+
     def _vendor_form_values(self, vendor, offer=None, error=None):
         # A new product is always the vendor's own content; an existing one only
         # while no other seller shares its template.
@@ -173,6 +184,7 @@ class MarketplacePortal(CustomerPortal):
             "websites": request.env["website"].sudo().search([]),
             "currencies": request.env["res.currency"].sudo().search([("active", "=", True)], order="name"),
             "error": error,
+            "rent_single_price": self._rent_single_price(),
         }
         values.update(self._vendor_variants_form_values(offer))
         values.update(self._vendor_spec_form_values(offer.product_tmpl_id if offer else None))
@@ -724,6 +736,8 @@ class MarketplacePortal(CustomerPortal):
         name = (post.get("name") or "").strip()
         seller_sku = (post.get("seller_sku") or "").strip()
         price = self._to_float(post.get("price"))
+        if self._rent_single_price() and post.get("leaders_listing_type") == "rent":
+            price = 0.0  # rent only: the one price is the rent price per day
         fulfillment_type = post.get("fulfillment_type") or "fbm"
         category_id = int(post.get("public_category_id") or 0)
         currency_id = int(post.get("currency_id") or request.env.company.currency_id.id)
@@ -738,12 +752,12 @@ class MarketplacePortal(CustomerPortal):
                 "leaders_marketplace.portal_vendor_product_form",
                 self._vendor_form_values(vendor, error=request.env["res.partner"]._leaders_fbl_disabled_message()),
             )
-        if not name or not seller_sku or price < 0:
+        if not name or price < 0:
             return self._vendor_render(
                 "leaders_marketplace.portal_vendor_product_form",
-                self._vendor_form_values(vendor, error=_("Product name, seller SKU and a valid price are required.")),
+                self._vendor_form_values(vendor, error=_("Product name and a valid price are required.")),
             )
-        if self._seller_sku_taken(vendor, seller_sku):  # said here, in the vendor's language, not by the database
+        if seller_sku and self._seller_sku_taken(vendor, seller_sku):  # only a code sent by the import or the API
             return self._vendor_render(
                 "leaders_marketplace.portal_vendor_product_form",
                 self._vendor_form_values(vendor, error=_("Seller SKU %s is already used by another of your offers.", seller_sku)),
@@ -857,13 +871,13 @@ class MarketplacePortal(CustomerPortal):
             error = request.env["res.partner"]._leaders_fbl_disabled_message()
         elif not product or product.product_tmpl_id.marketplace_state != "published" or not product.sale_ok:
             error = _("Choose a published product from the catalog.")
-        elif not seller_sku or price < 0:
-            error = _("Seller SKU and a valid price are required.")
+        elif price < 0:
+            error = _("A valid price is required.")
         elif Offer.with_context(active_test=False).search_count([
                 ("vendor_id", "=", vendor.id), ("product_id", "=", product.id),
                 ("fulfillment_type", "=", fulfillment_type)]):
             error = _("You already have an offer for this product with the same fulfillment.")
-        elif Offer.with_context(active_test=False).search_count([
+        elif seller_sku and Offer.with_context(active_test=False).search_count([
                 ("vendor_id", "=", vendor.id), ("seller_sku", "=", seller_sku)]):
             error = _("Seller SKU %s is already used by another of your offers.", seller_sku)
         elif self._vendor_over_offer_limit(vendor):
@@ -901,6 +915,8 @@ class MarketplacePortal(CustomerPortal):
         name = (post.get("name") or "").strip()
         seller_sku = (post.get("seller_sku") or "").strip()
         price = self._to_float(post.get("price"))
+        if self._rent_single_price() and post.get("leaders_listing_type") == "rent":
+            price = offer.price  # rent only: the form has no sale price, the stored one stays
         fulfillment_type = post.get("fulfillment_type") or offer.fulfillment_type
         category_id = int(post.get("public_category_id") or 0)
         currency_id = int(post.get("currency_id") or offer.currency_id.id)
@@ -914,12 +930,13 @@ class MarketplacePortal(CustomerPortal):
                 "leaders_marketplace.portal_vendor_product_form",
                 self._vendor_form_values(vendor, offer=offer, error=request.env["res.partner"]._leaders_fbl_disabled_message()),
             )
-        if not name or not seller_sku or price < 0:
+        seller_sku = seller_sku or offer.seller_sku  # the code is made by the system: the form does not carry it
+        if not name or price < 0:
             return self._vendor_render(
                 "leaders_marketplace.portal_vendor_product_form",
-                self._vendor_form_values(vendor, offer=offer, error=_("Product name, seller SKU and a valid price are required.")),
+                self._vendor_form_values(vendor, offer=offer, error=_("Product name and a valid price are required.")),
             )
-        if self._seller_sku_taken(vendor, seller_sku, exclude=offer):
+        if seller_sku != offer.seller_sku and self._seller_sku_taken(vendor, seller_sku, exclude=offer):
             return self._vendor_render(
                 "leaders_marketplace.portal_vendor_product_form",
                 self._vendor_form_values(vendor, offer=offer,
@@ -2064,7 +2081,7 @@ class MarketplacePortal(CustomerPortal):
     def vendor_welcome(self, **post):
         """The page a newly approved vendor sees before the dashboard: the free period, a commission or a
         subscription."""
-        vendor = self._require_vendor(allow_frozen=True)
+        vendor = self._require_vendor(allow_frozen=True, check_onboarding=False)
         if vendor.leaders_contract_onboarded or not self._is_vendor_owner():
             return request.redirect("/my/vendor")
         error = False

@@ -38,7 +38,7 @@ class CartService:
         if line.platform_seller:  # the platform's own stock, at the platform's price
             return minor(self.store.platform_price(t))
         if line.offer_id:  # the seller the customer picked sells at its own price
-            return minor(line.offer_id.price + t.sudo().leaders_inspection_cost) if line.offer_id.price > 0 else None
+            return minor(line.offer_id.price + t.sudo()._leaders_inspection_surcharge()) if line.offer_id.price > 0 else None
         return minor(t.leaders_display_price) if t.leaders_display_price > 0 else None
 
     def service_lines(self, line):

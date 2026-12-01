@@ -178,7 +178,7 @@ class StorefrontEquipment(http.Controller):
                 raise validation_error({"offerId": "This seller does not sell this product any more."})
         if not offer and not platform:
             store.refuse_unsold(tmpl)  # a priced machine that no vendor sells cannot be bought
-        price = (offer.price + tmpl.sudo().leaders_inspection_cost) if offer else (
+        price = (offer.price + tmpl.sudo()._leaders_inspection_surcharge()) if offer else (
             store.platform_price(tmpl) if platform else tmpl.leaders_display_price)
         if price <= 0:  # no price: a quote request
             rec = Request.create(dict(common, kind="quote", offer_id=offer.id or False))  # the seller to price it

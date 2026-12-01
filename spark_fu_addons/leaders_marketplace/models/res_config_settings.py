@@ -153,9 +153,9 @@ class ResConfigSettings(models.TransientModel):
     marketplace_fbl_enabled = fields.Boolean(
         string="Marketplace Has Its Own Warehouse (FBL)",
         config_parameter="leaders_marketplace.fbl_enabled",
-        default=True,
-        help="On (default): vendors may use Fulfilled by Leaders (FBL) from the "
-             "marketplace warehouse. Off: every vendor ships their own goods (FBM only); "
+        default=False,
+        help="On: vendors may use Fulfilled by Leaders (FBL) from the marketplace warehouse. "
+             "Off (default): every vendor ships their own goods (FBM only); "
              "no FBL location is created and FBL is hidden and refused everywhere. "
              "It cannot be turned off while active FBL offers or FBL stock exist.",
     )
@@ -180,6 +180,17 @@ class ResConfigSettings(models.TransientModel):
     marketplace_rent_margin_min = fields.Float(
         string="Minimum rent margin per day", config_parameter="leaders_marketplace.rent_margin_min", default=0.0,
         help="The margin is never below this amount, so short rentals still cover transport and inspection.")
+    marketplace_rent_single_price = fields.Boolean(
+        string="One price for rental products", config_parameter="leaders_marketplace.rent_single_price", default=False,
+        help="Off (default): the vendor form asks for a sale price and a rent price. On: a product offered for rent "
+             "only asks the rent price per day, and carries no sale price (the storefront sends rentPrice, not price).")
+    marketplace_inspection_separate = fields.Boolean(
+        string="Inspection cost billed to the vendor", config_parameter="leaders_marketplace.inspection_separate",
+        default=False,
+        help="Off (default): the inspection cost is added to the price the buyer sees, so the vendor gets it back "
+             "when the product sells. On: the price stays the vendor's own, and the inspection cost is billed to "
+             "the vendor when the inspection matches the listing (deducted from the settlement or on an invoice, "
+             "as chosen below).")
     marketplace_inspection_fee_mode = fields.Selection(
         [("deduct", "Deduct from the vendor's next settlement"), ("invoice", "Separate invoice to the vendor")],
         string="Inspection fee charged by", config_parameter="leaders_marketplace.inspection_fee_mode", default="deduct",
@@ -602,7 +613,13 @@ class ResConfigSettings(models.TransientModel):
                 raise UserError(_(
                     "FBL cannot be turned off while it is in use:\n%s",
                     "\n".join("- %s" % line for line in blockers)))
+        was_separate = self.env["product.template"]._leaders_inspection_separate()
         super().set_values()
+        if self.env["product.template"]._leaders_inspection_separate() != was_separate:
+            # the price the website shows follows the setting: recompute the stored display prices
+            costed = self.env["product.template"].sudo().with_context(active_test=False).search(
+                [("leaders_inspection_cost", ">", 0)])
+            costed.modified(["leaders_inspection_cost"])
         icp = self.env["ir.config_parameter"].sudo()
         icp.set_param(PARAM_WEBHOOK_IP, str(max(self.marketplace_shipping_webhook_rate_limit, 0)))
         icp.set_param("leaders_marketplace.vendor_instant_activation",

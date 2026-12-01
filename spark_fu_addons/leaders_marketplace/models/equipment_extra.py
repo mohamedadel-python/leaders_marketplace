@@ -50,8 +50,9 @@ class ProductTemplateEquipment(models.Model):
         problems = []
         if self.leaders_field_set != "equipment":
             return problems
-        if not self.leaders_warranty_months or not self.leaders_warranty_provider:
-            problems.append(_("Warranty: its length and who provides it are required for equipment."))
+        if self.leaders_warranty_months and not self.leaders_warranty_provider:
+            # no warranty is allowed; a warranty with a length needs to say who gives it
+            problems.append(_("Warranty: say who provides it, or leave the warranty empty."))
         if self.leaders_condition in USED_LIKE and not (self.leaders_meter_photo and self.leaders_plate_photo):
             problems.append(_("Used equipment needs a photo of the hour meter and of the data plate."))
         return problems

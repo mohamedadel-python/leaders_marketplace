@@ -39,6 +39,7 @@ from . import auth_api
 from . import vendor_apply_ticket
 from . import catalog_spec
 from . import vendor_import_catalog
+from . import vendor_import_wizard
 from . import storefront
 from . import catalog_seed
 from . import service_page

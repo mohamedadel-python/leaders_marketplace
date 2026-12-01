@@ -39,6 +39,8 @@ class MarketplaceVendorCommon(TransactionCase):
         for key in ("escrow_account_id", "commission_income_account_id", "fee_income_account_id",
                     "vendor_payable_account_id", "journal_id", "cod_cash_journal_id"):
             Param.set_param("leaders_marketplace.%s" % key, False)
+        # The scenarios below use the platform's own warehouse (FBL); a new marketplace ships with it off.
+        Param.set_param("leaders_marketplace.fbl_enabled", "True")
         # Optional features are off unless a test switches them on (a demo database may have them on).
         for key in ("catalog_offers_enabled", "customer_can_cancel_orders", "vendor_can_cancel_orders",
                     "vendor_only_presentation", "vendor_apply_enabled", "vendor_discounts_enabled",

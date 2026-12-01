@@ -129,11 +129,39 @@ class TestVendorProductFormReview(TestVendorProductSpec):
         for present in ('name="leaders_brand_other"', 'name="leaders_model_other"', 'value="__other__"',
                         'data-brand="%s"' % self.brand.id, 'name="leaders_serial"', 'name="leaders_listing_type"',
                         'name="leaders_rent_price_day"', 'name="lm_stock_qty"', 'name="gallery_images"',
-                        'id="lm_used_notice"', 'Choose a brand'):
+                        'id="lm_used_notice"', 'Choose a brand', 'id="lm_sp_compat_search"',
+                        'data-lm-compat="1"', 'name="leaders_compatible_model_ids"'):
             self.assertIn(present, page)
+        self.assertNotIn('multiple="multiple" size="6"', page)  # the models are ticked, not Ctrl-clicked
         for gone in ('name="leaders_warranty_provider"', 'name="market_ids"', 'id="lm_pf_currency"', ">Select<"):
             self.assertNotIn(gone, page)
         self.assertIn('name="currency_id" value="%s"' % self.env.company.currency_id.id, page)
+
+    def test_the_category_carries_what_it_allows_so_the_form_offers_only_that(self):
+        """BUG-01016: a category that is not for rent (or new only) must not offer rent (or used) to the vendor."""
+        self.gen.write({"leaders_can_rent": False, "leaders_can_buy": True, "leaders_accepts_used": False})
+        page = self.url_open(URL).text
+        start = page.index('<option value="%s"' % self.gen.id)
+        tag = page[start:page.index(">", start)]
+        for attr in ('data-can-rent="0"', 'data-can-buy="1"', 'data-accepts-used="0"'):
+            self.assertIn(attr, tag)
+        self.gen.write({"leaders_can_rent": True, "leaders_can_buy": False, "leaders_accepts_used": True})
+        page = self.url_open(URL).text
+        start = page.index('<option value="%s"' % self.gen.id)
+        tag = page[start:page.index(">", start)]
+        for attr in ('data-can-rent="1"', 'data-can-buy="0"', 'data-accepts-used="1"'):
+            self.assertIn(attr, tag)
+
+    def test_the_inspection_notice_follows_the_category_setting(self):
+        """BUG-01027: only a category that asks for an inspection is flagged on the form."""
+        self.gen.leaders_inspection_required = True
+        page = self.url_open(URL).text
+        start = page.index('<option value="%s"' % self.gen.id)
+        self.assertIn('data-inspection="1"', page[start:page.index(">", start)])
+        self.gen.leaders_inspection_required = False
+        page = self.url_open(URL).text
+        start = page.index('<option value="%s"' % self.gen.id)
+        self.assertNotIn("data-inspection", page[start:page.index(">", start)])
 
     def test_other_brand_and_model_are_created_from_the_typed_names(self):
         self._post(URL, URL, files=self._photos(), **self._form(
@@ -163,6 +191,31 @@ class TestVendorProductFormReview(TestVendorProductSpec):
         self._post(url, url, **data)
         tmpl.invalidate_recordset()
         self.assertEqual(tmpl.leaders_warranty_provider, "manufacturer")
+
+    def test_one_price_for_rental_products_is_off_until_the_setting_is_on(self):
+        """BUG-01023: with the setting a rent-only product has no sale price; without it nothing changes."""
+        param = self.env["ir.config_parameter"].sudo()
+        page = self.url_open(URL).text
+        self.assertNotIn('data-rent-single="1"', page)  # dormant by default
+        self._post(URL, URL, **self._form("SPEC-RENT-OFF", leaders_condition="new",
+                                          leaders_listing_type="rent", leaders_rent_price_day="750"))
+        self.assertEqual(self._offer("SPEC-RENT-OFF").price, 5000.0)  # the posted price still counts
+        param.set_param("leaders_marketplace.rent_single_price", "True")
+        self.assertIn('data-rent-single="1"', self.url_open(URL).text)
+        data = self._form("SPEC-RENT-ONE", leaders_condition="new",
+                          leaders_listing_type="rent", leaders_rent_price_day="750")
+        data.pop("price")  # the form disables the sale price of a rent-only product
+        self._post(URL, URL, **data)
+        offer = self._offer("SPEC-RENT-ONE")
+        self.assertEqual((offer.price, offer.product_tmpl_id.leaders_rent_price_day), (0.0, 750.0))
+        # a product for sale keeps its sale price
+        self._post(URL, URL, **self._form("SPEC-SALE-ONE", leaders_condition="new", leaders_listing_type="sale"))
+        self.assertEqual(self._offer("SPEC-SALE-ONE").price, 5000.0)
+        # the edit keeps the stored price when the form carries none
+        url = "/my/vendor/products/%s/edit" % offer.id
+        self._post(url, url, **dict(data, seller_sku=offer.seller_sku))
+        self.assertEqual(offer.price, 0.0)
+        param.set_param("leaders_marketplace.rent_single_price", "False")
 
     def test_serial_rent_and_quantity(self):
         data = self._form("SPEC-RENT", leaders_condition="new", leaders_serial=" SN-0001 ",

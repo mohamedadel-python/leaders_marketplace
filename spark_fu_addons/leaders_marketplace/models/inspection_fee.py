@@ -15,14 +15,49 @@ class ProductTemplateInspection(models.Model):
         groups="leaders_marketplace.group_marketplace_reviewer,leaders_marketplace.group_marketplace_manager",
         help="The pre-listing inspection the vendor paid. It is added to the price the buyer sees (never shown as an "
              "inspection fee), so the vendor gets it back when the machine sells. Only the platform sees it.")
+    leaders_inspection_billed = fields.Boolean(
+        "Inspection billed to the vendor", copy=False, readonly=True,
+        help="The inspection cost was already billed to the vendor (when the marketplace bills it separately).")
     leaders_inspection_result = fields.Selection(
         [("passed", "Matches the listing"), ("mismatch", "Does not match the listing")],
         string="Inspection result", copy=False, readonly=True, tracking=True)
+
+    @api.model
+    def _leaders_inspection_separate(self):
+        """Setting: the inspection cost is billed to the vendor instead of being added to the price."""
+        return self.env["ir.config_parameter"].sudo().get_param("leaders_marketplace.inspection_separate") in (
+            "True", "true", "1")
+
+    def _leaders_inspection_surcharge(self):
+        """What the inspection adds to the price the buyer sees: its cost, or nothing when it is billed separately."""
+        self.ensure_one()
+        if self._leaders_inspection_separate():
+            return 0.0
+        return self.sudo().leaders_inspection_cost or 0.0
 
     def action_leaders_inspection_passed(self):
         self._leaders_check_backoffice("reviewer")
         self.sudo().write({"leaders_inspected": True, "leaders_inspection_result": "passed"})
         self._leaders_log_inspection(_("Inspection: matches the listing"))
+        if self._leaders_inspection_separate():
+            self._leaders_bill_inspection()
+
+    def _leaders_bill_inspection(self):
+        """Bill the inspection cost to the vendor, once per product, the way the settings say."""
+        Wizard = self.env["leaders.inspection.mismatch.wizard"].sudo()
+        for tmpl in self.sudo().filtered(lambda t: t.leaders_inspection_cost > 0 and not t.leaders_inspection_billed):
+            vendor = tmpl.marketplace_vendor_id.commercial_partner_id
+            if not vendor:
+                continue
+            wizard = Wizard.create({
+                "product_tmpl_id": tmpl.id, "amount": tmpl.leaders_inspection_cost,
+                "reason": _("Inspection of the listing")})
+            charge = wizard._charge_invoice(vendor, matches=True) if wizard.mode == "invoice" \
+                else wizard._charge_wallet(vendor, matches=True)
+            tmpl.write({"leaders_inspection_billed": True})
+            tmpl.message_post(body=_("Inspection cost %(amount)s billed to %(vendor)s (%(ref)s).",
+                                     amount=tmpl.leaders_inspection_cost, vendor=vendor.display_name,
+                                     ref=charge.display_name))
 
     def _leaders_log_inspection(self, note):
         """The asset log of a rental machine keeps the result of its last inspection."""
@@ -94,7 +129,7 @@ class InspectionMismatchWizard(models.TransientModel):
         tmpl._leaders_log_inspection(_("Inspection: does not match (%s)", self.reason))
         return {"type": "ir.actions.act_window_close"}
 
-    def _charge_wallet(self, vendor):
+    def _charge_wallet(self, vendor, matches=False):
         return self.env["leaders.wallet.transaction"].sudo().create({
             "vendor_id": vendor.id, "type": "inspection_fee", "amount": -self.amount,
             "currency_id": self.currency_id.id, "state": "available", "available_date": fields.Date.today(),
@@ -102,11 +137,12 @@ class InspectionMismatchWizard(models.TransientModel):
             "note": _("Inspection of %(product)s: %(reason)s", product=self.product_tmpl_id.display_name, reason=self.reason),
         })
 
-    def _charge_invoice(self, vendor):
+    def _charge_invoice(self, vendor, matches=False):
         accounts = self.env["leaders.marketplace.accounting"]._get_accounts()
         line = {
             "product_id": self.env.ref("leaders_marketplace.product_inspection_fee").id,
-            "name": _("Inspection of %s (does not match the listing)", self.product_tmpl_id.display_name),
+            "name": (_("Inspection of %s", self.product_tmpl_id.display_name) if matches
+                     else _("Inspection of %s (does not match the listing)", self.product_tmpl_id.display_name)),
             "quantity": 1, "price_unit": self.amount,
             "tax_ids": [(6, 0, self.env["leaders.marketplace.accounting"]._commission_tax_ids().ids)],
         }

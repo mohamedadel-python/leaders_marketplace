@@ -70,8 +70,8 @@ msgstr "%(column)s: القيمة '%(value)s' ليست من القيم المسم
 #. odoo-python
 #: code:addons/leaders_marketplace/models/sale.py:0
 msgid ""
-"%(customer)s reports that %(group)s was never received. A dispute was opened"
-" for the marketplace to review."
+"%(customer)s reports that %(group)s was never received. A dispute was opened "
+"for the marketplace to review."
 msgstr ""
 "أبلغ %(customer)s بأن %(group)s لم يُستلم مطلقاً. تم فتح نزاع ليراجعه السوق."
 
@@ -100,8 +100,7 @@ msgstr ""
 msgid ""
 "%(order)s already has a delivered shipment; handle this refusal as a return."
 msgstr ""
-"يحتوي %(order)s بالفعل على شحنة تم تسليمها؛ تعامل مع هذا الرفض على أنه "
-"مرتجع."
+"يحتوي %(order)s بالفعل على شحنة تم تسليمها؛ تعامل مع هذا الرفض على أنه مرتجع."
 
 #. module: leaders_marketplace
 #. odoo-python
@@ -126,8 +125,8 @@ msgstr "%(vendor)s لا يوصّل إلى %(state)s."
 #. odoo-python
 #: code:addons/leaders_marketplace/models/settlement.py:0
 msgid ""
-"%(vendor)s has a payout account change waiting for review. Approve or reject"
-" it before paying %(name)s."
+"%(vendor)s has a payout account change waiting for review. Approve or reject "
+"it before paying %(name)s."
 msgstr ""
 "لدى %(vendor)s طلب تغيير لحساب صرف المستحقات قيد المراجعة. اعتمده أو ارفضه "
 "قبل الدفع إلى %(name)s."
@@ -983,8 +982,8 @@ msgid ""
 "<i class=\"fa fa-angle-left lm-flip\" aria-hidden=\"true\"/> Returns &amp; "
 "disputes"
 msgstr ""
-"<i class=\"fa fa-angle-left lm-flip\" aria-hidden=\"true\"/> المرتجعات &amp;"
-" النزاعات"
+"<i class=\"fa fa-angle-left lm-flip\" aria-hidden=\"true\"/> المرتجعات &amp; "
+"النزاعات"
 
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_dashboard
@@ -1105,9 +1104,7 @@ msgstr ""
 
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_customer_marketplace_order_detail
-msgid ""
-"<i class=\"fa fa-exclamation-triangle\" aria-hidden=\"true\"/> Report a "
-"problem"
+msgid "<i class=\"fa fa-exclamation-triangle\" aria-hidden=\"true\"/> Report a problem"
 msgstr ""
 "<i class=\"fa fa-exclamation-triangle\" aria-hidden=\"true\"/> الإبلاغ عن "
 "مشكلة"
@@ -1164,9 +1161,7 @@ msgstr "<i class=\"fa fa-history\" aria-hidden=\"true\"/> السجل"
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_order_detail
 msgid "<i class=\"fa fa-hourglass-half\" aria-hidden=\"true\"/> Delivery reported"
-msgstr ""
-"<i class=\"fa fa-hourglass-half\" aria-hidden=\"true\"/> تم الإبلاغ عن "
-"التسليم"
+msgstr "<i class=\"fa fa-hourglass-half\" aria-hidden=\"true\"/> تم الإبلاغ عن التسليم"
 
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_return_detail
@@ -1281,8 +1276,8 @@ msgstr "<i class=\"fa fa-paper-plane\" aria-hidden=\"true\"/> إرسال الر�
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_variants
 msgid ""
-"<i class=\"fa fa-paper-plane\" aria-hidden=\"true\"/> Submit all draft "
-"offers for review"
+"<i class=\"fa fa-paper-plane\" aria-hidden=\"true\"/> Submit all draft offers"
+" for review"
 msgstr ""
 "<i class=\"fa fa-paper-plane\" aria-hidden=\"true\"/> إرسال جميع العروض "
 "المسودة للمراجعة"
@@ -1320,9 +1315,7 @@ msgstr "<i class=\"fa fa-plus-circle\" aria-hidden=\"true\"/> إضافة سعر 
 
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_variants
-msgid ""
-"<i class=\"fa fa-plus-circle\" aria-hidden=\"true\"/> Variants without an "
-"offer"
+msgid "<i class=\"fa fa-plus-circle\" aria-hidden=\"true\"/> Variants without an offer"
 msgstr "<i class=\"fa fa-plus-circle\" aria-hidden=\"true\"/> متغيرات بدون عرض"
 
 #. module: leaders_marketplace
@@ -1623,8 +1616,8 @@ msgstr "<small>المستهدف</small>"
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_terms
 msgid ""
-"<span class=\"form-check-label\">I have read and accept the vendor terms and"
-" conditions</span>"
+"<span class=\"form-check-label\">I have read and accept the vendor terms and "
+"conditions</span>"
 msgstr ""
 "<span class=\"form-check-label\">لقد قرأت الشروط والأحكام الخاصة بالبائع "
 "وأوافق عليها</span>"
@@ -1873,8 +1866,8 @@ msgstr ""
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_products
 msgid ""
-"<span id=\"lm_confirm_bulk_clear\" class=\"d-none\">Remove the discount from"
-" the selected offers?</span>"
+"<span id=\"lm_confirm_bulk_clear\" class=\"d-none\">Remove the discount from "
+"the selected offers?</span>"
 msgstr ""
 "<span id=\"lm_confirm_bulk_clear\" class=\"d-none\">هل تريد إزالة الخصم من "
 "العروض المحددة؟</span>"
@@ -1903,8 +1896,8 @@ msgid ""
 "<span id=\"lm_confirm_checkout_cancel\" class=\"d-none\">Cancel the whole "
 "order? This cannot be undone.</span>"
 msgstr ""
-"<span id=\"lm_confirm_checkout_cancel\" class=\"d-none\">إلغاء الطلب "
-"بالكامل؟ لا يمكن التراجع عن ذلك.</span>"
+"<span id=\"lm_confirm_checkout_cancel\" class=\"d-none\">إلغاء الطلب بالكامل؟"
+" لا يمكن التراجع عن ذلك.</span>"
 
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_product_form
@@ -1918,8 +1911,8 @@ msgstr ""
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_customer_marketplace_return_detail
 msgid ""
-"<span id=\"lm_confirm_escalate_detail\" class=\"d-none\">Ask the marketplace"
-" to review this request now?</span>"
+"<span id=\"lm_confirm_escalate_detail\" class=\"d-none\">Ask the marketplace "
+"to review this request now?</span>"
 msgstr ""
 "<span id=\"lm_confirm_escalate_detail\" class=\"d-none\">هل تريد أن تطلب من "
 "السوق مراجعة هذا الطلب الآن؟</span>"
@@ -1927,17 +1920,17 @@ msgstr ""
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_customer_marketplace_order_detail
 msgid ""
-"<span id=\"lm_confirm_escalate_dispute\" class=\"d-none\">Ask the "
-"marketplace to decide on this problem?</span>"
+"<span id=\"lm_confirm_escalate_dispute\" class=\"d-none\">Ask the marketplace"
+" to decide on this problem?</span>"
 msgstr ""
-"<span id=\"lm_confirm_escalate_dispute\" class=\"d-none\">هل تريد أن تطلب من"
-" السوق البت في هذه المشكلة؟</span>"
+"<span id=\"lm_confirm_escalate_dispute\" class=\"d-none\">هل تريد أن تطلب من "
+"السوق البت في هذه المشكلة؟</span>"
 
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_customer_marketplace_order_detail
 msgid ""
-"<span id=\"lm_confirm_escalate_return\" class=\"d-none\">Ask the marketplace"
-" to review the vendor's decision?</span>"
+"<span id=\"lm_confirm_escalate_return\" class=\"d-none\">Ask the marketplace "
+"to review the vendor's decision?</span>"
 msgstr ""
 "<span id=\"lm_confirm_escalate_return\" class=\"d-none\">هل تريد أن تطلب من "
 "السوق مراجعة قرار البائع؟</span>"
@@ -1963,20 +1956,20 @@ msgstr ""
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_return_detail
 msgid ""
-"<span id=\"lm_confirm_receive_return\" class=\"d-none\">Confirm the goods "
-"are back? The customer is refunded right away.</span>"
+"<span id=\"lm_confirm_receive_return\" class=\"d-none\">Confirm the goods are"
+" back? The customer is refunded right away.</span>"
 msgstr ""
-"<span id=\"lm_confirm_receive_return\" class=\"d-none\">هل تؤكد عودة "
-"البضاعة؟ سيتم استرداد مبلغ العميل فورًا.</span>"
+"<span id=\"lm_confirm_receive_return\" class=\"d-none\">هل تؤكد عودة البضاعة؟"
+" سيتم استرداد مبلغ العميل فورًا.</span>"
 
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_order_detail
 msgid ""
-"<span id=\"lm_confirm_refused\" class=\"d-none\">Cancel this order as "
-"refused by the customer? The goods return to your stock.</span>"
+"<span id=\"lm_confirm_refused\" class=\"d-none\">Cancel this order as refused"
+" by the customer? The goods return to your stock.</span>"
 msgstr ""
-"<span id=\"lm_confirm_refused\" class=\"d-none\">هل تريد إلغاء هذا الطلب لأن"
-" العميل رفضه؟ ستعود البضاعة إلى مخزونك.</span>"
+"<span id=\"lm_confirm_refused\" class=\"d-none\">هل تريد إلغاء هذا الطلب لأن "
+"العميل رفضه؟ ستعود البضاعة إلى مخزونك.</span>"
 
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_return_detail
@@ -2008,8 +2001,8 @@ msgstr ""
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_order_detail
 msgid ""
-"<span id=\"lm_confirm_vendor_cancel\" class=\"d-none\">Cancel this order? "
-"The customer is refunded and this cannot be undone.</span>"
+"<span id=\"lm_confirm_vendor_cancel\" class=\"d-none\">Cancel this order? The"
+" customer is refunded and this cannot be undone.</span>"
 msgstr ""
 "<span id=\"lm_confirm_vendor_cancel\" class=\"d-none\">هل تريد إلغاء هذا "
 "الطلب؟ سيتم استرداد مبلغ العميل ولا يمكن التراجع عن هذا الإجراء.</span>"
@@ -2066,8 +2059,8 @@ msgstr ""
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_dashboard
 msgid ""
-"<span><i class=\"fa fa-truck text-primary\" aria-hidden=\"true\"/> Orders to"
-" process</span>"
+"<span><i class=\"fa fa-truck text-primary\" aria-hidden=\"true\"/> Orders to "
+"process</span>"
 msgstr ""
 "<span><i class=\"fa fa-truck text-primary\" aria-hidden=\"true\"/> طلبات "
 "بانتظار المعالجة</span>"
@@ -2094,8 +2087,8 @@ msgstr "<span>رسوم التنفيذ</span>"
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.vendor_apply_form
 msgid ""
-"<span>I confirm that all the data and documents I provided are correct <span"
-" class=\"lm-af-req\">*</span></span>"
+"<span>I confirm that all the data and documents I provided are correct <span "
+"class=\"lm-af-req\">*</span></span>"
 msgstr ""
 "<span>أقرّ بأن جميع البيانات والمستندات المقدّمة صحيحة <span class=\"lm-af-"
 "req\">*</span></span>"
@@ -2181,11 +2174,11 @@ msgstr ""
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_customer_notifications
 msgid ""
-"<strong>Questions</strong><br/><span class=\"text-muted small\">When a "
-"seller answers your product question.</span>"
+"<strong>Questions</strong><br/><span class=\"text-muted small\">When a seller"
+" answers your product question.</span>"
 msgstr ""
-"<strong>الأسئلة</strong><br/><span class=\"text-muted small\">عندما يجيب "
-"بائع عن سؤالك حول المنتج.</span>"
+"<strong>الأسئلة</strong><br/><span class=\"text-muted small\">عندما يجيب بائع"
+" عن سؤالك حول المنتج.</span>"
 
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_return_detail
@@ -2198,8 +2191,8 @@ msgid ""
 "<strong>Returns</strong><br/><span class=\"text-muted small\">When a return "
 "request is approved or rejected.</span>"
 msgstr ""
-"<strong>المرتجعات</strong><br/><span class=\"text-muted small\">عند الموافقة"
-" على طلب الإرجاع أو رفضه.</span>"
+"<strong>المرتجعات</strong><br/><span class=\"text-muted small\">عند الموافقة "
+"على طلب الإرجاع أو رفضه.</span>"
 
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.report_vendor_invoice_document
@@ -2255,8 +2248,7 @@ msgstr "لا يمكن حذف فئة عليها منتجات؛ أخفها بدل�
 msgid ""
 "A category that has products is hidden instead of deleted so its archived "
 "links keep working."
-msgstr ""
-"الفئة التي عليها منتجات تُخفى ولا تُحذف حتى تظل روابطها المؤرشفة تعمل."
+msgstr "الفئة التي عليها منتجات تُخفى ولا تُحذف حتى تظل روابطها المؤرشفة تعمل."
 
 #. module: leaders_marketplace
 #: model:ir.model.fields,help:leaders_marketplace.field_leaders_marketplace_offer__discount_approved
@@ -2288,8 +2280,7 @@ msgstr "لا يمكن حذف عنصر مستخدم في منتجات؛ أرشف�
 msgid ""
 "A load bank test on site by a technician from our network, ending with a "
 "written test report."
-msgstr ""
-"اختبار أحمال في الموقع ينفذه فني من شبكتنا وينتهي بتقرير اختبار مكتوب."
+msgstr "اختبار أحمال في الموقع ينفذه فني من شبكتنا وينتهي بتقرير اختبار مكتوب."
 
 #. module: leaders_marketplace
 #: model:product.template,leaders_service_lead:leaders_marketplace.leaders_service_maintenance
@@ -2411,12 +2402,11 @@ msgstr "توجد تسوية بالفعل لفترة متداخلة."
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.res_config_settings_view_form_marketplace
 msgid ""
 "A settlement cannot be marked paid while its vendor has a payout account "
-"change waiting for review. Registering money received from a vendor is never"
-" blocked."
+"change waiting for review. Registering money received from a vendor is never "
+"blocked."
 msgstr ""
 "لا يمكن وضع علامة مدفوعة على تسوية بينما لدى بائعها طلب تغيير لحساب صرف "
-"المستحقات قيد المراجعة. أما تسجيل الأموال المستلمة من البائع فلا يُحظر "
-"أبدًا."
+"المستحقات قيد المراجعة. أما تسجيل الأموال المستلمة من البائع فلا يُحظر أبدًا."
 
 #. module: leaders_marketplace
 #. odoo-python
@@ -2457,8 +2447,8 @@ msgid ""
 "A sub-category of Services gives the service a tile on the home page; the "
 "Services category itself lists it without a tile."
 msgstr ""
-"الفئة الفرعية تحت الخدمات تعطي الخدمة بطاقة في الصفحة الرئيسية؛ وفئة الخدمات"
-" نفسها تعرضها بدون بطاقة."
+"الفئة الفرعية تحت الخدمات تعطي الخدمة بطاقة في الصفحة الرئيسية؛ وفئة الخدمات "
+"نفسها تعرضها بدون بطاقة."
 
 #. module: leaders_marketplace
 #: model:ir.model.constraint,message:leaders_marketplace.constraint_leaders_cart_user_unique
@@ -2486,18 +2476,17 @@ msgstr "لدى البائع لقطة مؤشرات أداء لهذا الشهر �
 #: model:ir.model.fields,help:leaders_marketplace.field_res_config_settings__marketplace_max_vendor_discount_without_approval
 msgid ""
 "A vendor discount above this percentage of the regular price waits for a "
-"reviewer (Discounts to Review) before it takes effect. Use a small value "
-"such as 0.01 to review every discount."
+"reviewer (Discounts to Review) before it takes effect. Use a small value such"
+" as 0.01 to review every discount."
 msgstr ""
 "الخصم الذي يضعه البائع ويتجاوز هذه النسبة من السعر الأصلي ينتظر المراجع "
-"(خصومات قيد المراجعة) قبل أن يسري. استخدم قيمة صغيرة مثل 0.01 لمراجعة كل "
-"خصم."
+"(خصومات قيد المراجعة) قبل أن يسري. استخدم قيمة صغيرة مثل 0.01 لمراجعة كل خصم."
 
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.res_config_settings_view_form_marketplace
 msgid ""
-"A vendor discount above this percentage waits for a reviewer in Discounts to"
-" Review."
+"A vendor discount above this percentage waits for a reviewer in Discounts to "
+"Review."
 msgstr ""
 "الخصم الذي يضعه البائع ويتجاوز هذه النسبة ينتظر المراجع في خصومات قيد "
 "المراجعة."
@@ -2506,8 +2495,8 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.res_config_settings_view_form_marketplace
 msgid ""
 "A vendor not covered by any commission plan pays nothing by default. Switch "
-"to the tier rate to deduct their vendor-tier percentage from each settlement"
-" instead."
+"to the tier rate to deduct their vendor-tier percentage from each settlement "
+"instead."
 msgstr ""
 "البائع غير المشمول بأي خطة عمولة لا يدفع شيئاً افتراضياً. بدّل إلى نسبة "
 "المستوى ليتم خصم نسبة مستوى البائع من كل تسوية بدلاً من ذلك."
@@ -2901,8 +2890,8 @@ msgstr "الكل"
 #. odoo-python
 #: code:addons/leaders_marketplace/models/sale.py:0
 msgid ""
-"All products of this checkout belong to marketplace vendors. They were moved"
-" to the vendor orders: %s"
+"All products of this checkout belong to marketplace vendors. They were moved "
+"to the vendor orders: %s"
 msgstr ""
 "جميع منتجات عملية الدفع هذه تخص بائعي السوق. تم نقلها إلى طلبات البائعين: %s"
 
@@ -3026,8 +3015,8 @@ msgstr "يجب ألا تتجاوز الإجابة %(n)s حرفًا."
 #. module: leaders_marketplace
 #: model:product.template,leaders_service_lead:leaders_marketplace.leaders_service_inspection
 msgid ""
-"An independent technical inspection of any equipment before you buy, carried"
-" out by a technician from our network and ending with a written report you "
+"An independent technical inspection of any equipment before you buy, carried "
+"out by a technician from our network and ending with a written report you "
 "receive."
 msgstr ""
 "فحص فني مستقل لأي معدة قبل الشراء، ينفذه فني من شبكتنا وينتهي بتقرير مكتوب "
@@ -3155,8 +3144,7 @@ msgstr "تطبيق الخصم"
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_vendor_penalty_form
 msgid ""
-"Apply this penalty? A freeze or ban suspends the vendor's offers "
-"immediately."
+"Apply this penalty? A freeze or ban suspends the vendor's offers immediately."
 msgstr "هل تريد تطبيق هذه العقوبة؟ التجميد أو الحظر يوقف عروض البائع فوراً."
 
 #. module: leaders_marketplace
@@ -3215,8 +3203,8 @@ msgstr "هل تريد اعتماد هذا التغيير؟ سيتم دفع ال�
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_vendor_application_form
 msgid ""
-"Approve this vendor? The vendor company, its warehouse and the owner's "
-"portal user will be created."
+"Approve this vendor? The vendor company, its warehouse and the owner's portal"
+" user will be created."
 msgstr ""
 "هل تريد اعتماد هذا البائع؟ سيتم إنشاء شركة البائع ومستودعه ومستخدم البوابة "
 "للمالك."
@@ -3931,8 +3919,8 @@ msgid ""
 "Calls a single vendor API key may make per minute (429 with Retry-After "
 "beyond). 0 = no limit."
 msgstr ""
-"عدد الاستدعاءات التي يمكن لمفتاح API واحد للبائع تنفيذها في الدقيقة (يرجع "
-"429 مع Retry-After عند التجاوز). 0 = بلا حد."
+"عدد الاستدعاءات التي يمكن لمفتاح API واحد للبائع تنفيذها في الدقيقة (يرجع 429"
+" مع Retry-After عند التجاوز). 0 = بلا حد."
 
 #. module: leaders_marketplace
 #: model:ir.model.fields,field_description:leaders_marketplace.field_product_public_category__leaders_can_buy
@@ -4002,8 +3990,8 @@ msgstr "إلغاء تحصيل السوق %s"
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_vendor_order_form
 msgid ""
-"Cancel the part of this shipment that was not shipped? The customer will "
-"only receive what already left."
+"Cancel the part of this shipment that was not shipped? The customer will only"
+" receive what already left."
 msgstr ""
 "هل تريد إلغاء الجزء غير المشحون من هذه الشحنة؟ لن يستلم العميل سوى ما غادر "
 "بالفعل."
@@ -4011,8 +3999,8 @@ msgstr ""
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_vendor_order_form
 msgid ""
-"Cancel this order as refused by the customer at the door? The goods return "
-"to the source location and no earning is created."
+"Cancel this order as refused by the customer at the door? The goods return to"
+" the source location and no earning is created."
 msgstr ""
 "هل تريد إلغاء هذا الطلب باعتبار أن العميل رفض استلامه عند الباب؟ ستعود "
 "البضائع إلى موقع المصدر ولن يتم إنشاء أي أرباح."
@@ -4029,14 +4017,14 @@ msgid ""
 "Cancel this settlement? Its transactions are released and any commission it "
 "charged is credited back."
 msgstr ""
-"هل تريد إلغاء هذه التسوية؟ سيتم تحرير حركاتها وإعادة أي عمولة تم احتسابها "
-"إلى الرصيد الدائن."
+"هل تريد إلغاء هذه التسوية؟ سيتم تحرير حركاتها وإعادة أي عمولة تم احتسابها إلى"
+" الرصيد الدائن."
 
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_vendor_order_form
 msgid ""
-"Cancel this vendor order? Deliveries are cancelled and the escrow collection"
-" is reversed."
+"Cancel this vendor order? Deliveries are cancelled and the escrow collection "
+"is reversed."
 msgstr ""
 "هل تريد إلغاء طلب البائع هذا؟ سيتم إلغاء عمليات التسليم وعكس تحصيل الأمانة."
 
@@ -4271,11 +4259,11 @@ msgstr ""
 #. module: leaders_marketplace
 #: model:ir.model.fields,help:leaders_marketplace.field_leaders_shipping_provider__credentials
 msgid ""
-"Carrier credentials (JSON text). Only marketplace managers can read it; "
-"never exposed to portal or API users."
+"Carrier credentials (JSON text). Only marketplace managers can read it; never"
+" exposed to portal or API users."
 msgstr ""
-"بيانات اعتماد شركة الشحن (نص JSON). يمكن لمديري السوق فقط قراءتها؛ ولا تُعرض"
-" أبدًا لمستخدمي البوابة أو API."
+"بيانات اعتماد شركة الشحن (نص JSON). يمكن لمديري السوق فقط قراءتها؛ ولا تُعرض "
+"أبدًا لمستخدمي البوابة أو API."
 
 #. module: leaders_marketplace
 #: model:ir.model.fields,help:leaders_marketplace.field_res_config_settings__marketplace_shipping_webhook_provider_rate_limit
@@ -4289,11 +4277,11 @@ msgstr ""
 #. module: leaders_marketplace
 #: model:ir.model.fields,help:leaders_marketplace.field_res_config_settings__marketplace_shipping_webhook_rate_limit
 msgid ""
-"Carrier webhook calls one source IP may make per minute for one provider "
-"(429 with Retry-After beyond). 0 = no limit."
+"Carrier webhook calls one source IP may make per minute for one provider (429"
+" with Retry-After beyond). 0 = no limit."
 msgstr ""
-"عدد استدعاءات webhook الخاصة بشركة الشحن التي يمكن لعنوان IP واحد إجراؤها في"
-" الدقيقة لمزوّد واحد (يرجع 429 مع Retry-After عند التجاوز). 0 = بلا حد."
+"عدد استدعاءات webhook الخاصة بشركة الشحن التي يمكن لعنوان IP واحد إجراؤها في "
+"الدقيقة لمزوّد واحد (يرجع 429 مع Retry-After عند التجاوز). 0 = بلا حد."
 
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.res_config_settings_view_form_marketplace
@@ -4380,8 +4368,8 @@ msgid ""
 "Cash on Delivery is hidden and refused for orders above this total (company "
 "currency). 0 means no limit."
 msgstr ""
-"يُخفى الدفع عند الاستلام ويُرفض للطلبات التي يتجاوز إجماليها هذا الحد (بعملة"
-" الشركة). القيمة 0 تعني بلا حد."
+"يُخفى الدفع عند الاستلام ويُرفض للطلبات التي يتجاوز إجماليها هذا الحد (بعملة "
+"الشركة). القيمة 0 تعني بلا حد."
 
 #. module: leaders_marketplace
 #: model:ir.model.fields,help:leaders_marketplace.field_res_config_settings__marketplace_cod_refusal_block_count
@@ -4391,8 +4379,8 @@ msgid ""
 "customer."
 msgstr ""
 "يُخفى الدفع عند الاستلام عن العميل الذي رفض هذا العدد من طرود الدفع عند "
-"الاستلام عند الباب. القيمة 0 توقف الحظر. يمكن للمديرين إعادة تعيين العداد "
-"لدى العميل."
+"الاستلام عند الباب. القيمة 0 توقف الحظر. يمكن للمديرين إعادة تعيين العداد لدى"
+" العميل."
 
 #. module: leaders_marketplace
 #. odoo-python
@@ -4511,13 +4499,13 @@ msgstr "عدم احتساب أي رسوم"
 #. module: leaders_marketplace
 #: model:ir.model.fields,help:leaders_marketplace.field_res_config_settings__marketplace_no_plan_commission_mode
 msgid ""
-"Charge nothing: a vendor not covered by a commission plan pays no "
-"marketplace commission at settlement. Charge the vendor tier rate: their "
-"tier percentage (or the default rate below) is deducted from the settled "
-"sales of the period."
+"Charge nothing: a vendor not covered by a commission plan pays no marketplace"
+" commission at settlement. Charge the vendor tier rate: their tier percentage"
+" (or the default rate below) is deducted from the settled sales of the "
+"period."
 msgstr ""
-"عدم احتساب أي رسوم: البائع غير المشمول بخطة عمولة لا يدفع أي عمولة للسوق عند"
-" التسوية. احتساب معدل مستوى البائع: تُخصم نسبة مستواه (أو المعدل الافتراضي "
+"عدم احتساب أي رسوم: البائع غير المشمول بخطة عمولة لا يدفع أي عمولة للسوق عند "
+"التسوية. احتساب معدل مستوى البائع: تُخصم نسبة مستواه (أو المعدل الافتراضي "
 "أدناه) من المبيعات المسواة للفترة."
 
 #. module: leaders_marketplace
@@ -4966,8 +4954,8 @@ msgid ""
 "Commission already taken for the same plan target period in earlier "
 "settlements; subtracted so a tier is only charged once."
 msgstr ""
-"تم أخذ العمولة مسبقًا لنفس فترة مستهدف الخطة في تسويات سابقة؛ وتُخصم بحيث لا"
-" يُحتسب المستوى إلا مرة واحدة."
+"تم أخذ العمولة مسبقًا لنفس فترة مستهدف الخطة في تسويات سابقة؛ وتُخصم بحيث لا "
+"يُحتسب المستوى إلا مرة واحدة."
 
 #. module: leaders_marketplace
 #. odoo-python
@@ -5045,11 +5033,11 @@ msgstr "اسم الشركة"
 #: model:ir.model.fields,help:leaders_marketplace.field_res_config_settings__marketplace_return_shipping_fee
 msgid ""
 "Company currency. Deducted from the refund when the return reason says the "
-"customer pays shipping (needs the Returns & Disputes Center). The "
-"marketplace keeps it."
+"customer pays shipping (needs the Returns & Disputes Center). The marketplace"
+" keeps it."
 msgstr ""
-"عملة الشركة. تُخصم من الاسترداد عندما يحدد سبب الإرجاع أن العميل يتحمل الشحن"
-" (يتطلب مركز المرتجعات والنزاعات). يحتفظ بها السوق."
+"عملة الشركة. تُخصم من الاسترداد عندما يحدد سبب الإرجاع أن العميل يتحمل الشحن "
+"(يتطلب مركز المرتجعات والنزاعات). يحتفظ بها السوق."
 
 #. module: leaders_marketplace
 #: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_site_settings__story_video_kind
@@ -5103,8 +5091,8 @@ msgstr "المعدات المتوافقة"
 #. module: leaders_marketplace
 #. odoo-python
 #: code:addons/leaders_marketplace/models/catalog_spec.py:0
-msgid "Compatible equipment is required."
-msgstr "المعدات المتوافقة مطلوبة."
+msgid "Choose at least one model."
+msgstr "اختر موديلًا واحدًا على الأقل."
 
 #. module: leaders_marketplace
 #: model:ir.model.fields.selection,name:leaders_marketplace.selection__leaders_customer_request__state__completed
@@ -5626,9 +5614,9 @@ msgstr "العميل"
 #. module: leaders_marketplace
 #: model:ir.model.fields,help:leaders_marketplace.field_res_config_settings__marketplace_portal_show_standard_entries
 msgid ""
-"Customer /my home: Odoo's own entries (Quotations, Sales Orders, Invoices "
-"and other installed apps). Only when the customer has documents of that type"
-" (default), always, or never. Marketplace entries are never hidden and the "
+"Customer /my home: Odoo's own entries (Quotations, Sales Orders, Invoices and"
+" other installed apps). Only when the customer has documents of that type "
+"(default), always, or never. Marketplace entries are never hidden and the "
 "pages themselves keep working."
 msgstr ""
 "الصفحة الرئيسية /my للعميل: عناصر أودو الخاصة (عروض الأسعار وأوامر البيع "
@@ -5715,8 +5703,7 @@ msgid ""
 "Customer questions about the products you sell. Your answer is shown on the "
 "product page once it is published."
 msgstr ""
-"أسئلة العملاء حول المنتجات التي تبيعها. تظهر إجابتك في صفحة المنتج بعد "
-"نشرها."
+"أسئلة العملاء حول المنتجات التي تبيعها. تظهر إجابتك في صفحة المنتج بعد نشرها."
 
 #. module: leaders_marketplace
 #. odoo-python
@@ -5729,8 +5716,8 @@ msgstr "تم تجهيز دفعة استرداد العميل %s؛ قم بترح�
 #: code:addons/leaders_marketplace/models/accounting.py:0
 #: code:addons/leaders_marketplace/models/customer_cancel.py:0
 msgid ""
-"Customer refund payment of %(amount)s prepared for the cancelled order; post"
-" it once the money is sent."
+"Customer refund payment of %(amount)s prepared for the cancelled order; post "
+"it once the money is sent."
 msgstr ""
 "تم تجهيز دفعة استرداد للعميل بمبلغ %(amount)s للطلب الملغى؛ قم بترحيلها بعد "
 "إرسال المبلغ."
@@ -5742,8 +5729,8 @@ msgid ""
 "Customer refund payment of %(amount)s prepared for the cancelled quantity; "
 "post it once the money is sent."
 msgstr ""
-"تم تجهيز دفعة استرداد للعميل بقيمة %(amount)s للكمية الملغاة؛ قم بترحيلها "
-"بعد إرسال المبلغ."
+"تم تجهيز دفعة استرداد للعميل بقيمة %(amount)s للكمية الملغاة؛ قم بترحيلها بعد"
+" إرسال المبلغ."
 
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_vendor_order_form
@@ -5924,15 +5911,15 @@ msgid ""
 "Days after a vendor order is confirmed by which it must ship. A vendor tier "
 "can override it (tier value 0 = use this one)."
 msgstr ""
-"عدد الأيام بعد تأكيد طلب البائع التي يجب أن يُشحن خلالها. يمكن لمستوى البائع"
-" تجاوزها (القيمة 0 في المستوى = استخدام هذه القيمة)."
+"عدد الأيام بعد تأكيد طلب البائع التي يجب أن يُشحن خلالها. يمكن لمستوى البائع "
+"تجاوزها (القيمة 0 في المستوى = استخدام هذه القيمة)."
 
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.res_config_settings_view_form_marketplace
 msgid ""
 "Days after confirmation by which a vendor must ship. Orders past it are "
-"flagged Late, reviewers get an activity and the vendor an email "
-"(notification switch). A vendor tier can override the value."
+"flagged Late, reviewers get an activity and the vendor an email (notification"
+" switch). A vendor tier can override the value."
 msgstr ""
 "عدد الأيام بعد التأكيد التي يجب على البائع الشحن خلالها. تُوسم الطلبات "
 "المتجاوزة لها بأنها متأخرة، ويحصل المراجعون على نشاط ويحصل البائع على بريد "
@@ -6360,8 +6347,8 @@ msgid ""
 "Discount dates: YYYY-MM-DD or YYYY-MM-DD HH:MM, in your account time zone. "
 "Use either discount_percent or discount_price."
 msgstr ""
-"تواريخ الخصم: YYYY-MM-DD أو YYYY-MM-DD HH:MM، بالمنطقة الزمنية لحسابك. "
-"استخدم إما discount_percent أو discount_price."
+"تواريخ الخصم: YYYY-MM-DD أو YYYY-MM-DD HH:MM، بالمنطقة الزمنية لحسابك. استخدم"
+" إما discount_percent أو discount_price."
 
 #. module: leaders_marketplace
 #. odoo-python
@@ -6641,11 +6628,11 @@ msgstr "تم إعداد إشعار دائن مسودة: قم بترحيله قب
 #. module: leaders_marketplace
 #: model:ir.model.fields,help:leaders_marketplace.field_leaders_vendor_order__refund_payment_id
 msgid ""
-"Draft refund prepared when a paid order was cancelled. Finance posts it once"
-" the money has actually been sent back."
+"Draft refund prepared when a paid order was cancelled. Finance posts it once "
+"the money has actually been sent back."
 msgstr ""
-"مسودة استرداد تم تجهيزها عند إلغاء طلب مدفوع. تقوم المالية بترحيلها بعد "
-"إعادة المبلغ فعليًا."
+"مسودة استرداد تم تجهيزها عند إلغاء طلب مدفوع. تقوم المالية بترحيلها بعد إعادة"
+" المبلغ فعليًا."
 
 #. module: leaders_marketplace
 #: model:ir.model.fields,help:leaders_marketplace.field_sale_order__leaders_refund_payment_id
@@ -6653,8 +6640,8 @@ msgid ""
 "Draft refund prepared when the company part of a checkout paid online was "
 "cancelled by the customer. Finance posts it once the money is sent."
 msgstr ""
-"تم إعداد استرداد مسودة عند إلغاء العميل لجزء الشركة من عملية شراء مدفوعة عبر"
-" الإنترنت. تقوم المالية بترحيله بعد إرسال الأموال."
+"تم إعداد استرداد مسودة عند إلغاء العميل لجزء الشركة من عملية شراء مدفوعة عبر "
+"الإنترنت. تقوم المالية بترحيله بعد إرسال الأموال."
 
 #. module: leaders_marketplace
 #: model:ir.model.fields.selection,name:leaders_marketplace.selection__leaders_shipping_provider__provider_type__dummy
@@ -7247,8 +7234,8 @@ msgid ""
 "Every product of this checkout belongs to marketplace vendors, so the order "
 "was cancelled after the split and lives on as vendor orders."
 msgstr ""
-"جميع منتجات عملية الشراء هذه تخص بائعي السوق، لذا تم إلغاء الطلب بعد التقسيم"
-" ويستمر كطلبات بائعين."
+"جميع منتجات عملية الشراء هذه تخص بائعي السوق، لذا تم إلغاء الطلب بعد التقسيم "
+"ويستمر كطلبات بائعين."
 
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_customer_checkouts
@@ -7277,8 +7264,8 @@ msgid ""
 "Every row is checked first. You download the error file, then confirm to "
 "import only the valid rows."
 msgstr ""
-"يتم فحص كل صف أولًا. تقوم بتحميل ملف الأخطاء، ثم تؤكد لاستيراد الصفوف "
-"الصالحة فقط."
+"يتم فحص كل صف أولًا. تقوم بتحميل ملف الأخطاء، ثم تؤكد لاستيراد الصفوف الصالحة"
+" فقط."
 
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_import
@@ -7304,8 +7291,8 @@ msgstr "استبدال بالمنتج نفسه (دون رسوم، وفق مخز�
 #. module: leaders_marketplace
 #: model:ir.model.fields,help:leaders_marketplace.field_leaders_vendor_return__resolution
 msgid ""
-"Exchange: once the goods are back the vendor sends the same product again at"
-" no charge; nothing is refunded."
+"Exchange: once the goods are back the vendor sends the same product again at "
+"no charge; nothing is refunded."
 msgstr ""
 "الاستبدال: بعد عودة البضائع يرسل البائع المنتج نفسه مرة أخرى دون رسوم، ولا "
 "يُسترد أي مبلغ."
@@ -7438,9 +7425,9 @@ msgstr ""
 #: model:ir.model.fields,help:leaders_marketplace.field_res_config_settings__marketplace_fbl_delivery_income
 msgid ""
 "FBL orders ship from the marketplace warehouse. Pay it to the vendor: the "
-"delivery charge goes into the vendor order, as it always has. Keep it for "
-"the marketplace: a vendor order made only of FBL lines gets no delivery line"
-" and the charge stays with the platform."
+"delivery charge goes into the vendor order, as it always has. Keep it for the"
+" marketplace: a vendor order made only of FBL lines gets no delivery line and"
+" the charge stays with the platform."
 msgstr ""
 "تُشحن طلبات FBL من مستودع السوق. الدفع للبائع: تدخل رسوم التوصيل في طلب "
 "البائع كما كانت دائمًا. الاحتفاظ للسوق: طلب البائع المكوَّن من بنود FBL فقط "
@@ -7493,11 +7480,11 @@ msgstr "تأكيد التسليم لـ FBM"
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_products
 msgid ""
-"FBM stock can be updated here. FBL stock is updated through warehouse "
-"inbound receipts."
+"FBM stock can be updated here. FBL stock is updated through warehouse inbound"
+" receipts."
 msgstr ""
-"يمكن تحديث مخزون FBM هنا. يتم تحديث مخزون FBL من خلال إيصالات استلام "
-"المستودع الواردة."
+"يمكن تحديث مخزون FBM هنا. يتم تحديث مخزون FBL من خلال إيصالات استلام المستودع"
+" الواردة."
 
 #. module: leaders_marketplace
 #: model:ir.model.fields,help:leaders_marketplace.field_product_product__leaders_service_deliverable
@@ -7600,8 +7587,8 @@ msgstr "اسم الملف"
 #. odoo-python
 #: code:addons/leaders_marketplace/models/vendor_import.py:0
 msgid ""
-"Fill one row per line. Delete the example row (its SKU starts with EXAMPLE-)"
-" or leave it: it is skipped."
+"Fill one row per line. Delete the example row (its SKU starts with EXAMPLE-) "
+"or leave it: it is skipped."
 msgstr ""
 "املأ صفًا واحدًا لكل سطر. احذف صف المثال (يبدأ SKU الخاص به بـ EXAMPLE-) أو "
 "اتركه: سيتم تخطيه."
@@ -7730,8 +7717,8 @@ msgstr "أيقونة Font Awesome مثل fa-tasks"
 #. module: leaders_marketplace
 #: model:ir.model.fields,help:leaders_marketplace.field_leaders_vendor_order__cod_cash_confirmed
 msgid ""
-"For FBM + Cash on Delivery: the vendor has confirmed they collected the cash"
-" from the customer. Their commission debt is only recorded once this is "
+"For FBM + Cash on Delivery: the vendor has confirmed they collected the cash "
+"from the customer. Their commission debt is only recorded once this is "
 "confirmed, not automatically at delivery."
 msgstr ""
 "لطلبات FBM مع الدفع عند الاستلام: أكد البائع أنه استلم المبلغ نقدًا من "
@@ -7848,8 +7835,8 @@ msgstr "شحن بواسطة ليدرز"
 #. odoo-python
 #: code:addons/leaders_marketplace/models/res_partner.py:0
 msgid ""
-"Fulfilled by Leaders (FBL) is not available: the marketplace has no "
-"warehouse of its own."
+"Fulfilled by Leaders (FBL) is not available: the marketplace has no warehouse"
+" of its own."
 msgstr "الشحن بواسطة ليدرز (FBL) غير متاح: لا يملك السوق مستودعًا خاصًا به."
 
 #. module: leaders_marketplace
@@ -8247,8 +8234,8 @@ msgid ""
 "total on the confirmation page and send one Marketplace order confirmation "
 "email."
 msgstr ""
-"إخفاء عمليات الدفع الخاصة بالبائعين فقط من قائمة طلبات العميل، وعرض الإجمالي"
-" الفعلي في صفحة التأكيد، وإرسال بريد إلكتروني واحد لتأكيد طلب السوق."
+"إخفاء عمليات الدفع الخاصة بالبائعين فقط من قائمة طلبات العميل، وعرض الإجمالي "
+"الفعلي في صفحة التأكيد، وإرسال بريد إلكتروني واحد لتأكيد طلب السوق."
 
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_vendor_kpi_search
@@ -8316,8 +8303,8 @@ msgstr "الساعات والقدرة وسعر الإيجار والضمان ل�
 #. module: leaders_marketplace
 #: model:ir.model.fields,help:leaders_marketplace.field_res_config_settings__marketplace_return_pickup_max_days
 msgid ""
-"How many days ahead a customer can schedule the pickup of goods stored in "
-"the marketplace warehouse."
+"How many days ahead a customer can schedule the pickup of goods stored in the"
+" marketplace warehouse."
 msgstr ""
 "عدد الأيام المسموح للعميل بجدولة استلام البضائع المخزّنة في مستودع السوق "
 "مسبقًا."
@@ -8629,9 +8616,9 @@ msgstr "مستورد / موزّع"
 #. module: leaders_marketplace
 #: model:ir.model.fields,help:leaders_marketplace.field_res_config_settings__marketplace_fbm_auto_confirm_days
 msgid ""
-"In 'Customer confirms delivery' mode, a reported delivery the customer never"
-" answered is confirmed automatically after this many days. Zero waits for "
-"the customer forever."
+"In 'Customer confirms delivery' mode, a reported delivery the customer never "
+"answered is confirmed automatically after this many days. Zero waits for the "
+"customer forever."
 msgstr ""
 "في وضع 'العميل يؤكد التسليم'، يُؤكَّد التسليم المبلَّغ عنه تلقائيًا إذا لم "
 "يرد العميل بعد هذا العدد من الأيام. القيمة صفر تعني الانتظار دون حد لرد "
@@ -8673,8 +8660,7 @@ msgstr "فرد"
 msgid ""
 "Initial stock applies to FBM only; FBL stock comes from inbound receipts."
 msgstr ""
-"المخزون الأولي ينطبق على FBM فقط؛ مخزون FBL يأتي من إيصالات الاستلام "
-"الواردة."
+"المخزون الأولي ينطبق على FBM فقط؛ مخزون FBL يأتي من إيصالات الاستلام الواردة."
 
 #. module: leaders_marketplace
 #: model:product.template,leaders_service_summary:leaders_marketplace.leaders_service_inspection
@@ -8682,8 +8668,8 @@ msgid ""
 "Inspect equipment and verify its technical condition before buying or "
 "renting, with the results clearly documented."
 msgstr ""
-"فحص المعدات والتحقق من حالتها الفنية قبل الشراء أو التأجير، مع توثيق النتائج"
-" بوضوح."
+"فحص المعدات والتحقق من حالتها الفنية قبل الشراء أو التأجير، مع توثيق النتائج "
+"بوضوح."
 
 #. module: leaders_marketplace
 #: model:ir.model.fields,field_description:leaders_marketplace.field_product_product__leaders_inspected
@@ -8892,8 +8878,8 @@ msgid ""
 "Its category is under the services group: shown on the storefront services "
 "pages and requested through a service request, not the cart."
 msgstr ""
-"فئته تحت مجموعة الخدمات: يظهر في صفحات الخدمات بالمتجر ويُطلب بطلب خدمة وليس"
-" من السلة."
+"فئته تحت مجموعة الخدمات: يظهر في صفحات الخدمات بالمتجر ويُطلب بطلب خدمة وليس "
+"من السلة."
 
 #. module: leaders_marketplace
 #: model:ir.model.fields,help:leaders_marketplace.field_leaders_vendor_import_line__messages
@@ -8946,14 +8932,14 @@ msgstr ""
 #: model:ir.model.fields,help:leaders_marketplace.field_res_config_settings__marketplace_cod_cash_journal_id
 msgid ""
 "Journal the courier or warehouse pays the collected Cash on Delivery money "
-"into. Left empty, completing a platform-delivered COD order only notes in "
-"the chatter that the cash was not booked, which is how the marketplace "
-"behaved before this setting."
+"into. Left empty, completing a platform-delivered COD order only notes in the"
+" chatter that the cash was not booked, which is how the marketplace behaved "
+"before this setting."
 msgstr ""
 "اليومية التي يورد فيها مندوب الشحن أو المخزن مبالغ الدفع عند الاستلام "
 "المحصلة. إذا تُركت فارغة، فإن إتمام طلب دفع عند الاستلام تم توصيله بواسطة "
-"المنصة يكتفي بتسجيل ملاحظة في المحادثة بأن المبلغ لم يُقيَّد، وهو سلوك السوق"
-" قبل هذا الإعداد."
+"المنصة يكتفي بتسجيل ملاحظة في المحادثة بأن المبلغ لم يُقيَّد، وهو سلوك السوق "
+"قبل هذا الإعداد."
 
 #. module: leaders_marketplace
 #: model:ir.model.fields,help:leaders_marketplace.field_leaders_settlement__payout_journal_id
@@ -8961,8 +8947,8 @@ msgid ""
 "Journal used to pay this settlement. Left empty, the first bank or cash "
 "journal of the company is used, as before."
 msgstr ""
-"اليومية المستخدمة لصرف هذه التسوية. إذا تُركت فارغة، تُستخدم أول يومية بنك "
-"أو نقدية للشركة كما في السابق."
+"اليومية المستخدمة لصرف هذه التسوية. إذا تُركت فارغة، تُستخدم أول يومية بنك أو"
+" نقدية للشركة كما في السابق."
 
 #. module: leaders_marketplace
 #: model:ir.model.fields,help:leaders_marketplace.field_res_config_settings__marketplace_commission_invoicing
@@ -9000,8 +8986,8 @@ msgstr "الاحتفاظ به للسوق"
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_api
 msgid ""
 "Keep keys secret. Errors are JSON: <code class=\"lm-ltr\">{\"error\": "
-"\"code\", \"message\": \"...\", \"details\": []}</code>. Calls per minute "
-"are limited per key (429 with Retry-After)."
+"\"code\", \"message\": \"...\", \"details\": []}</code>. Calls per minute are"
+" limited per key (429 with Retry-After)."
 msgstr ""
 "حافظ على سرية المفاتيح. الأخطاء بصيغة JSON: <code class=\"lm-"
 "ltr\">{\"error\": \"code\", \"message\": \"...\", \"details\": []}</code>. "
@@ -9062,8 +9048,8 @@ msgstr ""
 #. module: leaders_marketplace
 #: model:ir.model.fields,help:leaders_marketplace.field_res_config_settings__marketplace_vendor_image_max_mb
 msgid ""
-"Largest product image a vendor may upload from the portal. Uploads above "
-"this size, or files that are not images, are refused with a form error."
+"Largest product image a vendor may upload from the portal. Uploads above this"
+" size, or files that are not images, are refused with a form error."
 msgstr ""
 "أكبر حجم لصورة منتج يمكن للبائع رفعها من البوابة. تُرفض الملفات التي تتجاوز "
 "هذا الحجم أو التي ليست صورًا مع ظهور خطأ في النموذج."
@@ -9462,37 +9448,37 @@ msgid ""
 "Let customers cancel a whole checkout or one seller's part from their order "
 "page while nothing has shipped. 0 hours = no time limit."
 msgstr ""
-"اسمح للعملاء بإلغاء عملية شراء كاملة أو جزء بائع واحد من صفحة طلبهم ما دام "
-"لم يتم شحن شيء. 0 ساعة = بلا حد زمني."
+"اسمح للعملاء بإلغاء عملية شراء كاملة أو جزء بائع واحد من صفحة طلبهم ما دام لم"
+" يتم شحن شيء. 0 ساعة = بلا حد زمني."
 
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.res_config_settings_view_form_marketplace
 msgid ""
-"Let logged-in customers ask questions on the product page and sellers with "
-"an active offer on that product answer them from the vendor portal. Off: "
+"Let logged-in customers ask questions on the product page and sellers with an"
+" active offer on that product answer them from the vendor portal. Off: "
 "nothing is shown and the pages return 404."
 msgstr ""
 "السماح للعملاء المسجلين بطرح الأسئلة في صفحة المنتج، وللبائعين أصحاب العرض "
-"النشط على ذلك المنتج بالإجابة عنها من بوابة البائع. عند الإيقاف: لا يظهر شيء"
-" وتعرض الصفحات الخطأ 404."
+"النشط على ذلك المنتج بالإجابة عنها من بوابة البائع. عند الإيقاف: لا يظهر شيء "
+"وتعرض الصفحات الخطأ 404."
 
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.res_config_settings_view_form_marketplace
 msgid ""
 "Let vendor owners create API keys (portal page /my/vendor/api) and manage "
-"offers, orders, returns and read finance through /api/v1/vendor with a "
-"bearer key. Documentation: /api/v1/openapi.json."
+"offers, orders, returns and read finance through /api/v1/vendor with a bearer"
+" key. Documentation: /api/v1/openapi.json."
 msgstr ""
-"السماح لمالكي البائعين بإنشاء مفاتيح API (صفحة البوابة /my/vendor/api) "
-"وإدارة العروض والطلبات والمرتجعات وقراءة البيانات المالية عبر /api/v1/vendor"
-" باستخدام مفتاح Bearer. التوثيق: /api/v1/openapi.json."
+"السماح لمالكي البائعين بإنشاء مفاتيح API (صفحة البوابة /my/vendor/api) وإدارة"
+" العروض والطلبات والمرتجعات وقراءة البيانات المالية عبر /api/v1/vendor "
+"باستخدام مفتاح Bearer. التوثيق: /api/v1/openapi.json."
 
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.res_config_settings_view_form_marketplace
 msgid ""
-"Let vendors build variants from existing attributes (one offer per variant),"
-" add extra images and write specifications on products they own. Off keeps "
-"the single-variant product form."
+"Let vendors build variants from existing attributes (one offer per variant), "
+"add extra images and write specifications on products they own. Off keeps the"
+" single-variant product form."
 msgstr ""
 "السماح للبائعين بإنشاء متغيرات من الخصائص الموجودة (عرض لكل متغير)، وإضافة "
 "صور إضافية وكتابة المواصفات للمنتجات التي يملكونها. عند الإيقاف يبقى نموذج "
@@ -9505,9 +9491,9 @@ msgid ""
 "(Marketplace > Configuration > Shipping Providers) and let carriers report "
 "pickup, delivery and refusal through a signed webhook."
 msgstr ""
-"السماح للبائعين بإنشاء الشحنات وملصقات الشحنة عبر مزوّدي الشحن النشطين "
-"(السوق > الإعدادات > مزوّدو الشحن) والسماح لشركات الشحن بالإبلاغ عن الاستلام"
-" والتسليم والرفض عبر Webhook موقّع."
+"السماح للبائعين بإنشاء الشحنات وملصقات الشحنة عبر مزوّدي الشحن النشطين (السوق"
+" > الإعدادات > مزوّدو الشحن) والسماح لشركات الشحن بالإبلاغ عن الاستلام "
+"والتسليم والرفض عبر Webhook موقّع."
 
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.res_config_settings_view_form_marketplace
@@ -9515,15 +9501,15 @@ msgid ""
 "Let vendors discount their own offers (percentage or sale price, optional "
 "dates). Off keeps every price as it is; running discounts are not touched."
 msgstr ""
-"السماح للبائعين بخصم عروضهم (نسبة مئوية أو سعر بيع، مع تواريخ اختيارية). عند"
-" الإيقاف تبقى كل الأسعار كما هي؛ ولا تتأثر الخصومات الجارية."
+"السماح للبائعين بخصم عروضهم (نسبة مئوية أو سعر بيع، مع تواريخ اختيارية). عند "
+"الإيقاف تبقى كل الأسعار كما هي؛ ولا تتأثر الخصومات الجارية."
 
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.res_config_settings_view_form_marketplace
 msgid ""
 "Let vendors upload xlsx/csv files to create products, sell catalog products "
-"and update price, stock and discounts. Every row is validated first and only"
-" valid rows are applied after the vendor confirms."
+"and update price, stock and discounts. Every row is validated first and only "
+"valid rows are applied after the vendor confirms."
 msgstr ""
 "السماح للبائعين برفع ملفات xlsx/csv لإنشاء المنتجات وبيع منتجات الكتالوج "
 "وتحديث السعر والمخزون والخصومات. يتم التحقق من كل صف أولًا ولا تُطبق إلا "
@@ -9610,8 +9596,7 @@ msgstr "أيام العرض"
 #. odoo-python
 #: code:addons/leaders_marketplace/models/commission.py:0
 msgid "Listing Days cannot use target tiers; it only supports a flat rate."
-msgstr ""
-"لا يمكن لأيام العرض استخدام مستويات المستهدف؛ فهي تدعم نسبة ثابتة فقط."
+msgstr "لا يمكن لأيام العرض استخدام مستويات المستهدف؛ فهي تدعم نسبة ثابتة فقط."
 
 #. module: leaders_marketplace
 #: model:product.public.category,name:leaders_marketplace.leaders_categ_load_banks
@@ -10130,8 +10115,8 @@ msgid ""
 "Marketplace invoice %(invoice)s posted for %(amount)s (netted against the "
 "vendor payable)."
 msgstr ""
-"تم ترحيل فاتورة السوق %(invoice)s بمبلغ %(amount)s (تمت تسويتها مقابل "
-"المستحق للبائع)."
+"تم ترحيل فاتورة السوق %(invoice)s بمبلغ %(amount)s (تمت تسويتها مقابل المستحق"
+" للبائع)."
 
 #. module: leaders_marketplace
 #. odoo-python
@@ -10495,8 +10480,8 @@ msgid ""
 "Maximum public applications accepted per IP address or owner email in 24 "
 "hours. 0 disables the limit."
 msgstr ""
-"الحد الأقصى لطلبات الانضمام العامة المقبولة لكل عنوان IP أو بريد مالك خلال "
-"24 ساعة. القيمة 0 تعطل الحد."
+"الحد الأقصى لطلبات الانضمام العامة المقبولة لكل عنوان IP أو بريد مالك خلال 24"
+" ساعة. القيمة 0 تعطل الحد."
 
 #. module: leaders_marketplace
 #: model:ir.model,name:leaders_marketplace.model_ir_ui_menu
@@ -10570,16 +10555,15 @@ msgstr "المؤشر"
 #. module: leaders_marketplace
 #: model:ir.model.fields,help:leaders_marketplace.field_leaders_commission_achievement__cumulative_sales
 msgid ""
-"Metric accumulated from the start of the target period up to the end of this"
-" settlement -- what the tier is judged on."
+"Metric accumulated from the start of the target period up to the end of this "
+"settlement -- what the tier is judged on."
 msgstr ""
-"المؤشر المتراكم من بداية فترة المستهدف حتى نهاية هذه التسوية -- وهو ما يُحكم"
-" به على المستوى."
+"المؤشر المتراكم من بداية فترة المستهدف حتى نهاية هذه التسوية -- وهو ما يُحكم "
+"به على المستوى."
 
 #. module: leaders_marketplace
 #: model:ir.model.fields,help:leaders_marketplace.field_leaders_commission_rule__achieve_type
-msgid ""
-"Metric this plan pays or deducts on. Used when Based on = Achievements."
+msgid "Metric this plan pays or deducts on. Used when Based on = Achievements."
 msgstr ""
 "المؤشر الذي تصرف أو تخصم هذه الخطة على أساسه. يُستخدم عندما يكون الأساس = "
 "الإنجازات."
@@ -11229,21 +11213,20 @@ msgstr "لم يتم العثور على يومية بنك/نقدية لتسجي�
 msgid ""
 "No commission plan - tier rate %(percent).2f%% on period sales of %(sales)s."
 msgstr ""
-"لا توجد خطة عمولة - معدل المستوى %(percent).2f%% على مبيعات الفترة "
-"%(sales)s."
+"لا توجد خطة عمولة - معدل المستوى %(percent).2f%% على مبيعات الفترة %(sales)s."
 
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_finance
 msgid ""
-"No commission plan assigned. No marketplace commission is deducted from your"
-" settlements."
+"No commission plan assigned. No marketplace commission is deducted from your "
+"settlements."
 msgstr "لم يتم تعيين خطة عمولة. لا يتم خصم أي عمولة للسوق من تسوياتك."
 
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_finance
 msgid ""
-"No commission plan assigned. The marketplace commission on your settled "
-"sales is"
+"No commission plan assigned. The marketplace commission on your settled sales"
+" is"
 msgstr "لم يتم تعيين خطة عمولة. عمولة السوق على مبيعاتك المسوّاة هي"
 
 #. module: leaders_marketplace
@@ -11268,10 +11251,8 @@ msgstr "لا يوجد قيد تحصيل أمانة لطلب البائع هذا�
 #. odoo-python
 #: code:addons/leaders_marketplace/models/accounting.py:0
 msgid ""
-"No escrow collection entry on the vendor order; skipped refund journal "
-"entry."
-msgstr ""
-"لا يوجد قيد تحصيل أمانة على طلب البائع؛ تم تخطي قيد اليومية للاسترداد."
+"No escrow collection entry on the vendor order; skipped refund journal entry."
+msgstr "لا يوجد قيد تحصيل أمانة على طلب البائع؛ تم تخطي قيد اليومية للاسترداد."
 
 #. module: leaders_marketplace
 #. odoo-python
@@ -11486,8 +11467,8 @@ msgid ""
 "Not shipped yet and past its ship-by date. Time passing cannot trigger a "
 "stored compute, so the hourly cron refreshes it."
 msgstr ""
-"لم يُشحن بعد وتجاوز موعد الشحن. لا يمكن للوقت أن يفعّل حقلًا محسوبًا "
-"مخزّنًا، لذلك تقوم المهمة المجدولة كل ساعة بتحديثه."
+"لم يُشحن بعد وتجاوز موعد الشحن. لا يمكن للوقت أن يفعّل حقلًا محسوبًا مخزّنًا،"
+" لذلك تقوم المهمة المجدولة كل ساعة بتحديثه."
 
 #. module: leaders_marketplace
 #: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_customer_request__note
@@ -11658,8 +11639,8 @@ msgstr ""
 #: model:ir.model.fields,help:leaders_marketplace.field_res_config_settings__marketplace_vendor_import_allow_image_urls
 msgid ""
 "Off (default): image_url cells of bulk imports are ignored with a row "
-"warning. On: the server downloads them, only from public http/https "
-"addresses on ports 80/443, without following redirects."
+"warning. On: the server downloads them, only from public http/https addresses"
+" on ports 80/443, without following redirects."
 msgstr ""
 "معطّل (الافتراضي): يتم تجاهل خلايا image_url في الاستيراد الجماعي مع تحذير "
 "للصف. مفعّل: يقوم الخادم بتنزيلها فقط من عناوين http/https العامة على "
@@ -11684,13 +11665,13 @@ msgstr "إيقافه يقصر الفئة الفرعية على المنتجات 
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.res_config_settings_view_form_marketplace
 msgid ""
-"Off when the marketplace has no warehouse of its own: vendors then ship "
-"their own goods (FBM only) and FBL is hidden and refused everywhere. Cannot "
-"be turned off while active FBL offers or FBL stock exist."
+"Off when the marketplace has no warehouse of its own: vendors then ship their"
+" own goods (FBM only) and FBL is hidden and refused everywhere. Cannot be "
+"turned off while active FBL offers or FBL stock exist."
 msgstr ""
 "يكون معطّلًا عندما لا يملك السوق مستودعًا خاصًا به: يشحن البائعون حينها "
-"بضائعهم بأنفسهم (FBM فقط) ويُخفى FBL ويُرفض في كل مكان. لا يمكن إيقافه أثناء"
-" وجود عروض FBL نشطة أو مخزون FBL."
+"بضائعهم بأنفسهم (FBM فقط) ويُخفى FBL ويُرفض في كل مكان. لا يمكن إيقافه أثناء "
+"وجود عروض FBL نشطة أو مخزون FBL."
 
 #. module: leaders_marketplace
 #: model:ir.model.fields,help:leaders_marketplace.field_res_config_settings__marketplace_vendor_only_presentation
@@ -11698,8 +11679,8 @@ msgid ""
 "Off: a checkout made only of vendor products is shown as today. On: it is "
 "kept out of the customer's Orders list (it lives under Marketplace Orders), "
 "the confirmation page shows the checkout total instead of an empty summary, "
-"and the customer receives a Marketplace order confirmation email listing the"
-" vendor orders."
+"and the customer receives a Marketplace order confirmation email listing the "
+"vendor orders."
 msgstr ""
 "إيقاف: يُعرض الدفع المكوّن من منتجات البائعين فقط كما هو اليوم. تشغيل: يتم "
 "إخفاؤه من قائمة طلبات العميل (ويوجد ضمن طلبات السوق)، وتعرض صفحة التأكيد "
@@ -11712,45 +11693,44 @@ msgid ""
 "Off: an answered question is public straight away (reviewers can still hide "
 "it). On: an answer also needs a reviewer's approval before it is shown."
 msgstr ""
-"عند الإيقاف: تصبح الإجابة عن السؤال عامة فورًا (ويمكن للمراجعين إخفاؤها). "
-"عند التشغيل: تحتاج الإجابة أيضًا إلى موافقة المراجع قبل ظهورها."
+"عند الإيقاف: تصبح الإجابة عن السؤال عامة فورًا (ويمكن للمراجعين إخفاؤها). عند"
+" التشغيل: تحتاج الإجابة أيضًا إلى موافقة المراجع قبل ظهورها."
 
 #. module: leaders_marketplace
 #: model:ir.model.fields,help:leaders_marketplace.field_res_config_settings__marketplace_customer_can_cancel_orders
 msgid ""
 "Off: customers cannot cancel. On: a customer can cancel a whole checkout or "
-"one seller's part from the order page, with a reason, while nothing in it "
-"has shipped. Online payments get a draft refund for finance to post."
+"one seller's part from the order page, with a reason, while nothing in it has"
+" shipped. Online payments get a draft refund for finance to post."
 msgstr ""
-"معطّل: لا يمكن للعملاء الإلغاء. مفعّل: يمكن للعميل إلغاء عملية شراء كاملة أو"
-" جزء بائع واحد من صفحة الطلب، مع ذكر السبب، ما دام لم يُشحن شيء منها. تحصل "
+"معطّل: لا يمكن للعملاء الإلغاء. مفعّل: يمكن للعميل إلغاء عملية شراء كاملة أو "
+"جزء بائع واحد من صفحة الطلب، مع ذكر السبب، ما دام لم يُشحن شيء منها. تحصل "
 "المدفوعات عبر الإنترنت على استرداد مسودة لترحيله من قبل المالية."
 
 #. module: leaders_marketplace
 #: model:ir.model.fields,help:leaders_marketplace.field_res_config_settings__marketplace_catalog_offers_enabled
 msgid ""
 "Off: every portal product is a new product and the product page shows no "
-"seller. On: vendors can sell an existing product, the product page shows the"
-" seller and other offers, /seller/<slug> storefronts open, and customers can"
-" rate completed orders."
+"seller. On: vendors can sell an existing product, the product page shows the "
+"seller and other offers, /seller/<slug> storefronts open, and customers can "
+"rate completed orders."
 msgstr ""
 "إيقاف: كل منتج في البوابة يُعد منتجاً جديداً ولا تعرض صفحة المنتج أي بائع. "
-"تشغيل: يمكن للبائعين بيع منتج موجود، وتعرض صفحة المنتج البائع والعروض "
-"الأخرى، وتُفتح واجهات المتاجر /seller/<slug>، ويمكن للعملاء تقييم الطلبات "
-"المكتملة."
+"تشغيل: يمكن للبائعين بيع منتج موجود، وتعرض صفحة المنتج البائع والعروض الأخرى،"
+" وتُفتح واجهات المتاجر /seller/<slug>، ويمكن للعملاء تقييم الطلبات المكتملة."
 
 #. module: leaders_marketplace
 #: model:ir.model.fields,help:leaders_marketplace.field_res_config_settings__marketplace_product_questions_enabled
 msgid ""
 "Off: no question section on product pages, no vendor Questions page. On: "
 "logged-in customers ask questions on the product page and sellers with an "
-"active offer on the product answer them from the vendor portal. A question "
-"is public once answered."
+"active offer on the product answer them from the vendor portal. A question is"
+" public once answered."
 msgstr ""
 "عند الإيقاف: لا يوجد قسم أسئلة في صفحات المنتجات ولا صفحة أسئلة في بوابة "
-"البائع. عند التشغيل: يطرح العملاء المسجلون الأسئلة في صفحة المنتج ويجيب عنها"
-" البائعون أصحاب العرض النشط على المنتج من بوابة البائع. يصبح السؤال عامًا "
-"بعد الإجابة عنه."
+"البائع. عند التشغيل: يطرح العملاء المسجلون الأسئلة في صفحة المنتج ويجيب عنها "
+"البائعون أصحاب العرض النشط على المنتج من بوابة البائع. يصبح السؤال عامًا بعد "
+"الإجابة عنه."
 
 #. module: leaders_marketplace
 #: model:ir.model.fields,help:leaders_marketplace.field_res_config_settings__marketplace_vendor_can_cancel_orders
@@ -11759,9 +11739,9 @@ msgid ""
 "cancel an order from the portal, with a reason, until it ships. The "
 "customer's payment is reversed and a refund is prepared."
 msgstr ""
-"إيقاف: يقوم المكتب الخلفي فقط بإلغاء طلبات البائعين. تشغيل: يمكن لمالك "
-"البائع إلغاء الطلب من البوابة، مع ذكر السبب، حتى يتم شحنه. يتم عكس دفعة "
-"العميل وتجهيز استرداد."
+"إيقاف: يقوم المكتب الخلفي فقط بإلغاء طلبات البائعين. تشغيل: يمكن لمالك البائع"
+" إلغاء الطلب من البوابة، مع ذكر السبب، حتى يتم شحنه. يتم عكس دفعة العميل "
+"وتجهيز استرداد."
 
 #. module: leaders_marketplace
 #: model:ir.model.fields,help:leaders_marketplace.field_res_config_settings__marketplace_shipping_providers_enabled
@@ -11781,20 +11761,20 @@ msgstr ""
 msgid ""
 "Off: the customer's My orders card opens the list of vendor orders, as "
 "before. On: it opens one list with a row per checkout (company and "
-"marketplace parts), an order page grouped by seller with timelines, invoices"
-" and actions, and Buy again."
+"marketplace parts), an order page grouped by seller with timelines, invoices "
+"and actions, and Buy again."
 msgstr ""
 "عند الإيقاف: تفتح بطاقة طلباتي لدى العميل قائمة طلبات البائعين كما كان "
 "سابقًا. عند التشغيل: تفتح قائمة واحدة بصف لكل عملية شراء (أجزاء الشركة "
-"والسوق)، وصفحة طلب مجمّعة حسب البائع مع الجداول الزمنية والفواتير "
-"والإجراءات، وخيار اشترِ مرة أخرى."
+"والسوق)، وصفحة طلب مجمّعة حسب البائع مع الجداول الزمنية والفواتير والإجراءات،"
+" وخيار اشترِ مرة أخرى."
 
 #. module: leaders_marketplace
 #: model:ir.model.fields,help:leaders_marketplace.field_res_config_settings__marketplace_vendor_bulk_import_enabled
 msgid ""
-"Off: the portal page /my/vendor/import does not exist. On: vendors can "
-"upload xlsx/csv files to create products, offers on catalog products, or "
-"update price, stock and discount by seller SKU."
+"Off: the portal page /my/vendor/import does not exist. On: vendors can upload"
+" xlsx/csv files to create products, offers on catalog products, or update "
+"price, stock and discount by seller SKU."
 msgstr ""
 "إيقاف: صفحة البوابة /my/vendor/import غير موجودة. تشغيل: يمكن للبائعين رفع "
 "ملفات xlsx/csv لإنشاء المنتجات أو العروض على منتجات الكتالوج أو تحديث السعر "
@@ -11805,48 +11785,48 @@ msgstr ""
 msgid ""
 "Off: the return form and the customer's returns page are as before. On: the "
 "return form asks for a reason code, photos, refund or exchange and a pickup "
-"date (warehouse goods); the returns page shows the next step and deadline of"
-" every return and dispute and each return has a detail page."
+"date (warehouse goods); the returns page shows the next step and deadline of "
+"every return and dispute and each return has a detail page."
 msgstr ""
 "عند الإيقاف: يبقى نموذج الإرجاع وصفحة مرتجعات العميل كما كانا. عند التشغيل: "
-"يطلب نموذج الإرجاع رمز السبب والصور والاسترداد أو الاستبدال وموعد الاستلام "
-"من العميل (لبضائع المستودع)؛ وتعرض صفحة المرتجعات الخطوة التالية والموعد "
+"يطلب نموذج الإرجاع رمز السبب والصور والاسترداد أو الاستبدال وموعد الاستلام من"
+" العميل (لبضائع المستودع)؛ وتعرض صفحة المرتجعات الخطوة التالية والموعد "
 "النهائي لكل مرتجع ونزاع، ولكل مرتجع صفحة تفاصيل."
 
 #. module: leaders_marketplace
 #: model:ir.model.fields,help:leaders_marketplace.field_res_config_settings__marketplace_vendor_api_write_enabled
 msgid ""
 "Off: the vendor API keys page and the /api/v1/vendor endpoints that use a "
-"marketplace key do not exist (404). On: vendor owners can create API keys "
-"and use the API to manage offers, ship orders, answer returns and read "
-"wallet and settlements."
+"marketplace key do not exist (404). On: vendor owners can create API keys and"
+" use the API to manage offers, ship orders, answer returns and read wallet "
+"and settlements."
 msgstr ""
-"إيقاف: صفحة مفاتيح API للبائعين ونقاط /api/v1/vendor التي تستخدم مفتاح السوق"
-" غير موجودة (404). تشغيل: يمكن لمالكي البائعين إنشاء مفاتيح API واستخدام API"
-" لإدارة العروض وشحن الطلبات والرد على المرتجعات وقراءة المحفظة والتسويات."
+"إيقاف: صفحة مفاتيح API للبائعين ونقاط /api/v1/vendor التي تستخدم مفتاح السوق "
+"غير موجودة (404). تشغيل: يمكن لمالكي البائعين إنشاء مفاتيح API واستخدام API "
+"لإدارة العروض وشحن الطلبات والرد على المرتجعات وقراءة المحفظة والتسويات."
 
 #. module: leaders_marketplace
 #: model:ir.model.fields,help:leaders_marketplace.field_res_config_settings__marketplace_vendor_variants_enabled
 msgid ""
-"Off: the vendor product form is the single-variant form. On: vendors can "
-"pick existing attributes to make variants (one offer per variant), add extra"
-" images and write specifications, on products they own."
+"Off: the vendor product form is the single-variant form. On: vendors can pick"
+" existing attributes to make variants (one offer per variant), add extra "
+"images and write specifications, on products they own."
 msgstr ""
-"إيقاف: نموذج منتج البائع هو نموذج المتغير الواحد. تشغيل: يمكن للبائعين "
-"اختيار الخصائص الموجودة لإنشاء متغيرات (عرض لكل متغير)، وإضافة صور إضافية "
-"وكتابة المواصفات، للمنتجات التي يملكونها."
+"إيقاف: نموذج منتج البائع هو نموذج المتغير الواحد. تشغيل: يمكن للبائعين اختيار"
+" الخصائص الموجودة لإنشاء متغيرات (عرض لكل متغير)، وإضافة صور إضافية وكتابة "
+"المواصفات، للمنتجات التي يملكونها."
 
 #. module: leaders_marketplace
 #: model:ir.model.fields,help:leaders_marketplace.field_res_config_settings__marketplace_enforce_returns_reserve
 msgid ""
-"Off: the vendor tier's reserve percentage is recorded but the vendor is paid"
-" the full earning, as the marketplace has always worked. On: the reserve is "
-"actually withheld from the wallet and paid back once the return window "
-"closes with no open return."
+"Off: the vendor tier's reserve percentage is recorded but the vendor is paid "
+"the full earning, as the marketplace has always worked. On: the reserve is "
+"actually withheld from the wallet and paid back once the return window closes"
+" with no open return."
 msgstr ""
-"إيقاف: يتم تسجيل نسبة الاحتياطي لمستوى البائع لكن يُدفع للبائع كامل الأرباح،"
-" كما كان يعمل السوق دائماً. تشغيل: يتم فعلياً حجز الاحتياطي من المحفظة "
-"ويُعاد دفعه بعد انتهاء فترة المرتجعات دون وجود مرتجع مفتوح."
+"إيقاف: يتم تسجيل نسبة الاحتياطي لمستوى البائع لكن يُدفع للبائع كامل الأرباح، "
+"كما كان يعمل السوق دائماً. تشغيل: يتم فعلياً حجز الاحتياطي من المحفظة ويُعاد "
+"دفعه بعد انتهاء فترة المرتجعات دون وجود مرتجع مفتوح."
 
 #. module: leaders_marketplace
 #: model:ir.model.fields,help:leaders_marketplace.field_res_config_settings__marketplace_vendor_apply_enabled
@@ -11854,16 +11834,16 @@ msgid ""
 "Off: vendor applications are created by staff only. On: anyone can apply at "
 "/vendor/apply and follow their application by email link."
 msgstr ""
-"إيقاف: تُنشأ طلبات انضمام البائعين من قِبل الموظفين فقط. تشغيل: يمكن لأي شخص"
-" التقديم عبر /vendor/apply ومتابعة طلبه عبر رابط بالبريد الإلكتروني."
+"إيقاف: تُنشأ طلبات انضمام البائعين من قِبل الموظفين فقط. تشغيل: يمكن لأي شخص "
+"التقديم عبر /vendor/apply ومتابعة طلبه عبر رابط بالبريد الإلكتروني."
 
 #. module: leaders_marketplace
 #: model:ir.model.fields,help:leaders_marketplace.field_res_config_settings__marketplace_vendor_discounts_enabled
 msgid ""
 "Off: vendors cannot set discounts (portal, bulk import and API refuse); "
-"discounts already stored keep running. On: a vendor can discount an offer by"
-" percentage or sale price, with optional start and end dates. The vendor "
-"funds the discount; the website shows the original price struck through."
+"discounts already stored keep running. On: a vendor can discount an offer by "
+"percentage or sale price, with optional start and end dates. The vendor funds"
+" the discount; the website shows the original price struck through."
 msgstr ""
 "إيقاف: لا يمكن للبائعين وضع خصومات (البوابة والاستيراد الجماعي وAPI ترفض)؛ "
 "وتستمر الخصومات المخزنة بالفعل. تشغيل: يمكن للبائع خصم عرض بنسبة مئوية أو "
@@ -11876,8 +11856,8 @@ msgid ""
 "Off: vendors only choose existing attributes and values. On: they may also "
 "add new values (and new attributes), which become visible to every vendor."
 msgstr ""
-"إيقاف: يختار البائعون الخصائص والقيم الموجودة فقط. تشغيل: يمكنهم أيضًا إضافة"
-" قيم جديدة (وخصائص جديدة)، وتصبح ظاهرة لكل البائعين."
+"إيقاف: يختار البائعون الخصائص والقيم الموجودة فقط. تشغيل: يمكنهم أيضًا إضافة "
+"قيم جديدة (وخصائص جديدة)، وتصبح ظاهرة لكل البائعين."
 
 #. module: leaders_marketplace
 #: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_marketplace_offer_price_history__offer_id
@@ -11967,19 +11947,19 @@ msgid ""
 "that is about to be replaced. Off: payouts are not held back."
 msgstr ""
 "مفعّل (افتراضيًا): لا يمكن وضع علامة مدفوعة على تسوية بينما لدى بائعها طلب "
-"تغيير لحساب صرف المستحقات قيد المراجعة، حتى لا تذهب الأموال إلى حساب على وشك"
-" الاستبدال. معطّل: لا يتم حجب المدفوعات."
+"تغيير لحساب صرف المستحقات قيد المراجعة، حتى لا تذهب الأموال إلى حساب على وشك "
+"الاستبدال. معطّل: لا يتم حجب المدفوعات."
 
 #. module: leaders_marketplace
 #: model:ir.model.fields,help:leaders_marketplace.field_res_config_settings__marketplace_fbl_enabled
 msgid ""
-"On (default): vendors may use Fulfilled by Leaders (FBL) from the "
-"marketplace warehouse. Off: every vendor ships their own goods (FBM only); "
-"no FBL location is created and FBL is hidden and refused everywhere. It "
-"cannot be turned off while active FBL offers or FBL stock exist."
+"On: vendors may use Fulfilled by Leaders (FBL) from the marketplace "
+"warehouse. Off (default): every vendor ships their own goods (FBM only); no "
+"FBL location is created and FBL is hidden and refused everywhere. It cannot "
+"be turned off while active FBL offers or FBL stock exist."
 msgstr ""
-"مفعّل (افتراضيًا): يمكن للبائعين استخدام الشحن بواسطة ليدرز (FBL) من مستودع "
-"السوق. معطّل: يشحن كل بائع بضائعه بنفسه (FBM فقط)؛ ولا يتم إنشاء موقع FBL "
+"مفعّل: يمكن للبائعين استخدام الشحن بواسطة ليدرز (FBL) من مستودع السوق. معطّل "
+"(افتراضيًا): يشحن كل بائع بضائعه بنفسه (FBM فقط)؛ ولا يتم إنشاء موقع FBL "
 "ويُخفى FBL ويُرفض في كل مكان. لا يمكن إيقافه أثناء وجود عروض FBL نشطة أو "
 "مخزون FBL."
 
@@ -12020,9 +12000,8 @@ msgstr "مشغل في الموقع"
 #. module: leaders_marketplace
 #: model:ir.model.fields,help:leaders_marketplace.field_res_config_settings__marketplace_auto_tier_upgrade
 msgid ""
-"Once a month, move each vendor up to the highest tier whose seniority, sales"
-" and rating thresholds they meet. Vendors are never moved down "
-"automatically."
+"Once a month, move each vendor up to the highest tier whose seniority, sales "
+"and rating thresholds they meet. Vendors are never moved down automatically."
 msgstr ""
 "مرة كل شهر، يتم ترقية كل بائع إلى أعلى مستوى يستوفي حدود الأقدمية والمبيعات "
 "والتقييم. لا يتم تخفيض مستوى البائعين تلقائياً أبداً."
@@ -12037,11 +12016,11 @@ msgstr "سطر واحد لكل 'الاسم: القيمة'. تظهر كجدول �
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.res_config_settings_view_form_marketplace
 msgid ""
-"One My orders list with a row per checkout (company order and every seller),"
-" an order page grouped by seller and Buy again. Off keeps the current lists."
+"One My orders list with a row per checkout (company order and every seller), "
+"an order page grouped by seller and Buy again. Off keeps the current lists."
 msgstr ""
-"قائمة طلباتي واحدة بصف لكل عملية شراء (طلب الشركة وكل بائع)، وصفحة طلب "
-"مجمّعة حسب البائع، وخيار اشترِ مرة أخرى. عند الإيقاف تبقى القوائم الحالية."
+"قائمة طلباتي واحدة بصف لكل عملية شراء (طلب الشركة وكل بائع)، وصفحة طلب مجمّعة"
+" حسب البائع، وخيار اشترِ مرة أخرى. عند الإيقاف تبقى القوائم الحالية."
 
 #. module: leaders_marketplace
 #: model:ir.model.constraint,message:leaders_marketplace.constraint_leaders_auth_rate_bucket_window_unique
@@ -12061,8 +12040,8 @@ msgstr "عدّاد واحد لكل نطاق ولكل دقيقة."
 #. module: leaders_marketplace
 #: model:ir.model.fields,help:leaders_marketplace.field_product_public_category__leaders_description
 msgid ""
-"One or two sentences: the lead of the category page and the second line of a"
-" sub-category chip."
+"One or two sentences: the lead of the category page and the second line of a "
+"sub-category chip."
 msgstr ""
 "جملة أو جملتان: مقدمة صفحة التصنيف والسطر الثاني من شارة التصنيف الفرعي."
 
@@ -12195,8 +12174,8 @@ msgstr ""
 #: model:ir.model.fields,help:leaders_marketplace.field_res_config_settings__marketplace_split_delivery_proportional
 msgid ""
 "Only for carriers other than the per-governorate marketplace one. Off: the "
-"whole delivery charge goes to the first vendor of the checkout, as it always"
-" has. On: it is split across the vendors in proportion to their untaxed "
+"whole delivery charge goes to the first vendor of the checkout, as it always "
+"has. On: it is split across the vendors in proportion to their untaxed "
 "amount."
 msgstr ""
 "لشركات الشحن غير شركة السوق المسعّرة حسب المحافظة فقط. إيقاف: تُحمَّل كامل "
@@ -12400,11 +12379,11 @@ msgstr "يمكن لمالك البائع فقط طلب تسوية."
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.res_config_settings_view_form_marketplace
 msgid ""
-"Only used when the customer confirms deliveries. Zero waits for the customer"
-" forever."
+"Only used when the customer confirms deliveries. Zero waits for the customer "
+"forever."
 msgstr ""
-"يُستخدم فقط عندما يؤكد العميل عمليات التسليم. الصفر يعني الانتظار للعميل إلى"
-" الأبد."
+"يُستخدم فقط عندما يؤكد العميل عمليات التسليم. الصفر يعني الانتظار للعميل إلى "
+"الأبد."
 
 #. module: leaders_marketplace
 #. odoo-python
@@ -12448,8 +12427,8 @@ msgstr ""
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.res_config_settings_view_form_marketplace
 msgid ""
-"Open a draft settlement per vendor at the end of each period of their tier's"
-" payout frequency. Approval and payment stay manual."
+"Open a draft settlement per vendor at the end of each period of their tier's "
+"payout frequency. Approval and payment stay manual."
 msgstr ""
 "فتح تسوية مسودة لكل بائع في نهاية كل فترة حسب تكرار صرف المستحقات لمستواه. "
 "تبقى الموافقة والدفع يدويين."
@@ -12498,8 +12477,8 @@ msgstr "العمليات"
 #: model:ir.model.fields,help:leaders_marketplace.field_res_partner__leaders_notify_promotions
 #: model:ir.model.fields,help:leaders_marketplace.field_res_users__leaders_notify_promotions
 msgid ""
-"Opt-in to marketing emails. The marketplace sends none itself; other modules"
-" can ask _leaders_customer_accepts('promotions')."
+"Opt-in to marketing emails. The marketplace sends none itself; other modules "
+"can ask _leaders_customer_accepts('promotions')."
 msgstr ""
 "الاشتراك في الرسائل التسويقية. لا يرسل السوق أيًا منها بنفسه؛ ويمكن للوحدات "
 "الأخرى استدعاء _leaders_customer_accepts('promotions')."
@@ -12521,8 +12500,8 @@ msgstr ""
 #. module: leaders_marketplace
 #: model:ir.model.fields,help:leaders_marketplace.field_leaders_vendor_penalty__amount
 msgid ""
-"Optional fine deducted from the vendor's wallet when the penalty is applied."
-" Leave at zero for a penalty with no money attached."
+"Optional fine deducted from the vendor's wallet when the penalty is applied. "
+"Leave at zero for a penalty with no money attached."
 msgstr ""
 "غرامة اختيارية تُخصم من محفظة البائع عند تطبيق العقوبة. اتركها صفراً لعقوبة "
 "بدون مبلغ مالي."
@@ -12538,8 +12517,8 @@ msgid ""
 "Optional. When the untaxed amount of the goods this zone ships reaches this "
 "value, the delivery price is waived. Empty or 0 = no free shipping."
 msgstr ""
-"اختياري. عندما يبلغ المبلغ الخاضع للضريبة غير المشمول للبضائع التي تشحنها "
-"هذه المنطقة هذه القيمة، يُعفى سعر التوصيل. فارغ أو 0 = لا شحن مجاني."
+"اختياري. عندما يبلغ المبلغ الخاضع للضريبة غير المشمول للبضائع التي تشحنها هذه"
+" المنطقة هذه القيمة، يُعفى سعر التوصيل. فارغ أو 0 = لا شحن مجاني."
 
 #. module: leaders_marketplace
 #: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_customer_request_line__options
@@ -12850,9 +12829,8 @@ msgstr "رقم القطعة مطلوب."
 #. module: leaders_marketplace
 #: model:ir.model.fields,help:leaders_marketplace.field_leaders_vendor_order_line__qty_cancelled
 msgid ""
-"Part of the ordered quantity that will never ship (the cancelled remainder "
-"of a partial shipment). Amounts, invoices and commission use the kept "
-"quantity."
+"Part of the ordered quantity that will never ship (the cancelled remainder of"
+" a partial shipment). Amounts, invoices and commission use the kept quantity."
 msgstr ""
 "جزء من الكمية المطلوبة لن يُشحن أبدًا (المتبقي الملغى من شحنة جزئية). تعتمد "
 "المبالغ والفواتير والعمولة على الكمية المتبقية."
@@ -12903,8 +12881,8 @@ msgstr "القطع"
 #. module: leaders_marketplace
 #: model:ir.model.fields,help:leaders_marketplace.field_leaders_source__is_original
 msgid ""
-"Parts of this source are the maker's original parts (the others are shown as"
-" aftermarket)."
+"Parts of this source are the maker's original parts (the others are shown as "
+"aftermarket)."
 msgstr ""
 "قطع هذا المصدر هي القطع الأصلية للمصنّع (والباقي يظهر على أنه aftermarket)."
 
@@ -12926,8 +12904,7 @@ msgstr "كلمة المرور مطلوبة."
 #: code:addons/leaders_marketplace/tools/api_messages.py:0
 msgid ""
 "Password must be at least 8 characters with a capital letter and a digit."
-msgstr ""
-"يجب أن تتكون كلمة المرور من 8 أحرف على الأقل وتحتوي على حرف كبير ورقم."
+msgstr "يجب أن تتكون كلمة المرور من 8 أحرف على الأقل وتحتوي على حرف كبير ورقم."
 
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_vendor_dispute_search
@@ -13406,8 +13383,8 @@ msgstr "خطة وعرض سعر"
 #. module: leaders_marketplace
 #: model:ir.model.fields,help:leaders_marketplace.field_leaders_commission_achievement__target_id
 msgid ""
-"Plan target period this row trues up. Empty for plans without target periods"
-" and for flat-rate achievement plans, which stay settlement-by-settlement."
+"Plan target period this row trues up. Empty for plans without target periods "
+"and for flat-rate achievement plans, which stay settlement-by-settlement."
 msgstr ""
 "فترة مستهدف الخطة التي يسوّيها هذا الصف. فارغة للخطط التي لا تحتوي فترات "
 "مستهدفة ولخطط الإنجاز بمعدل ثابت، والتي تبقى تسوية بتسوية."
@@ -13693,8 +13670,8 @@ msgstr "حلول الطاقة"
 #. module: leaders_marketplace
 #: model:product.template,leaders_service_lead:leaders_marketplace.leaders_service_temporary_power
 msgid ""
-"Power delivered, installed and run on your site for the period you need, by "
-"a supplier from our network."
+"Power delivered, installed and run on your site for the period you need, by a"
+" supplier from our network."
 msgstr ""
 "طاقة تُورَّد وتُركَّب وتُشغَّل في موقعك للمدة التي تحتاجها، ينفذها مورّد من "
 "شبكتنا."
@@ -13950,10 +13927,9 @@ msgstr "فئات المنتجات"
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_variants
 msgid ""
-"Product created with its variants. Now set the seller SKU, price and stock "
-"of each variant."
-msgstr ""
-"تم إنشاء المنتج مع متغيراته. حدّد الآن SKU البائع والسعر والمخزون لكل متغير."
+"Product created with its variants. Now set the price and stock of each "
+"variant."
+msgstr "تم إنشاء المنتج مع متغيراته. حدّد الآن السعر والمخزون لكل متغير."
 
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_product_form
@@ -13968,8 +13944,8 @@ msgstr "حقول المنتج"
 #. module: leaders_marketplace
 #. odoo-python
 #: code:addons/leaders_marketplace/controllers/portal.py:0
-msgid "Product name, seller SKU and a valid price are required."
-msgstr "اسم المنتج ورمز SKU للبائع وسعر صالح مطلوبة."
+msgid "Product name and a valid price are required."
+msgstr "اسم المنتج وسعر صالح مطلوبان."
 
 #. module: leaders_marketplace
 #. odoo-python
@@ -14491,11 +14467,11 @@ msgstr "لا يمكن إلغاء المرتجعات المستلمة."
 #. module: leaders_marketplace
 #: model:ir.model.fields,help:leaders_marketplace.field_leaders_settlement__commission_invoice_offset_move_id
 msgid ""
-"Reclassification Dr Vendor payable / Cr Customer receivable that settles the"
-" marketplace invoice against what the marketplace owes the vendor."
+"Reclassification Dr Vendor payable / Cr Customer receivable that settles the "
+"marketplace invoice against what the marketplace owes the vendor."
 msgstr ""
-"إعادة تصنيف مدين ذمم دائنة للبائع / دائن ذمم مدينة للعميل تسوّي فاتورة السوق"
-" مقابل ما يدين به السوق للبائع."
+"إعادة تصنيف مدين ذمم دائنة للبائع / دائن ذمم مدينة للعميل تسوّي فاتورة السوق "
+"مقابل ما يدين به السوق للبائع."
 
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_vendor_kpi_list
@@ -15240,12 +15216,12 @@ msgstr "رسوم شحن الإرجاع %s"
 #. module: leaders_marketplace
 #: model:ir.model.fields,help:leaders_marketplace.field_leaders_vendor_return__shipping_fee_deducted
 msgid ""
-"Return shipping fee kept by the marketplace out of the customer's refund. It"
-" never reduces the vendor's deduction: the vendor bears the goods value as "
-"for any return."
+"Return shipping fee kept by the marketplace out of the customer's refund. It "
+"never reduces the vendor's deduction: the vendor bears the goods value as for"
+" any return."
 msgstr ""
-"رسوم شحن الإرجاع التي يحتفظ بها السوق من استرداد العميل. لا تقلل أبدًا من "
-"خصم البائع: يتحمل البائع قيمة البضائع كما في أي مرتجع."
+"رسوم شحن الإرجاع التي يحتفظ بها السوق من استرداد العميل. لا تقلل أبدًا من خصم"
+" البائع: يتحمل البائع قيمة البضائع كما في أي مرتجع."
 
 #. module: leaders_marketplace
 #: model:ir.model.fields,field_description:leaders_marketplace.field_res_partner__leaders_notify_returns
@@ -15644,8 +15620,8 @@ msgstr "بيع منتج موجود"
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.res_config_settings_view_form_marketplace
 msgid ""
-"Sell existing products, show sellers on the product page, seller storefronts"
-" and customer ratings."
+"Sell existing products, show sellers on the product page, seller storefronts "
+"and customer ratings."
 msgstr ""
 "بيع منتجات موجودة، وعرض البائعين في صفحة المنتج، ومتاجر البائعين، وتقييمات "
 "العملاء."
@@ -15691,8 +15667,8 @@ msgstr "SKU البائع %s مستخدم مرتين."
 #. module: leaders_marketplace
 #. odoo-python
 #: code:addons/leaders_marketplace/controllers/portal.py:0
-msgid "Seller SKU and a valid price are required."
-msgstr "SKU البائع وسعر صحيح مطلوبان."
+msgid "A valid price is required."
+msgstr "السعر الصالح مطلوب."
 
 #. module: leaders_marketplace
 #. odoo-python
@@ -15893,8 +15869,8 @@ msgstr "الخدمات"
 #. module: leaders_marketplace
 #: model:ir.model.fields,help:leaders_marketplace.field_product_public_category__leaders_is_service
 msgid ""
-"Services are defined by the admin and ordered through a service request, not"
-" the cart."
+"Services are defined by the admin and ordered through a service request, not "
+"the cart."
 msgstr "الخدمات تعرّفها الإدارة وتُطلب عبر طلب خدمة وليس من السلة."
 
 #. module: leaders_marketplace
@@ -15928,8 +15904,8 @@ msgstr "يُضبط على المستودعات التي تحتفظ بمخزون 
 
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_variants
-msgid "Set the seller SKU, price and stock of each variant."
-msgstr "حدد SKU البائع وسعر ومخزون كل متغير."
+msgid "Set the price and stock of each variant."
+msgstr "حدد سعر ومخزون كل متغير."
 
 #. module: leaders_marketplace
 #: model:ir.model.fields,help:leaders_marketplace.field_leaders_equipment_listing__user_id
@@ -15939,9 +15915,9 @@ msgstr "يُملأ عندما يكون العميل مسجّلًا الدخول.
 #. module: leaders_marketplace
 #: model:ir.model.fields,help:leaders_marketplace.field_leaders_commission_achievement__cancelled
 msgid ""
-"Set when the settlement that produced this row was cancelled. Cancelled rows"
-" are ignored by the cumulative true-up, so the commission they charged can "
-"be taken again."
+"Set when the settlement that produced this row was cancelled. Cancelled rows "
+"are ignored by the cumulative true-up, so the commission they charged can be "
+"taken again."
 msgstr ""
 "يُضبط عند إلغاء التسوية التي أنتجت هذا الصف. تُتجاهل الصفوف الملغاة في "
 "التسوية التراكمية، بحيث يمكن احتساب العمولة التي حُمّلت عليها مرة أخرى."
@@ -16002,8 +15978,7 @@ msgstr "تسوية طلبها البائع من البوابة."
 
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_finance
-msgid ""
-"Settlement requested. It is in Draft until the marketplace approves it."
+msgid "Settlement requested. It is in Draft until the marketplace approves it."
 msgstr "تم طلب التسوية. وهي في حالة مسودة إلى أن يعتمدها السوق."
 
 #. module: leaders_marketplace
@@ -16034,8 +16009,8 @@ msgstr "التسويات"
 #. module: leaders_marketplace
 #: model:ir.model.fields,help:leaders_marketplace.field_leaders_shipping_provider__webhook_secret
 msgid ""
-"Shared secret for the HMAC-SHA256 signature (header X-Signature, hex) of the"
-" raw webhook body."
+"Shared secret for the HMAC-SHA256 signature (header X-Signature, hex) of the "
+"raw webhook body."
 msgstr ""
 "السر المشترك لتوقيع HMAC-SHA256 (الترويسة X-Signature، بصيغة hex) لمحتوى "
 "Webhook الخام."
@@ -16446,8 +16421,8 @@ msgid ""
 "Something wrong with this order? Tell the seller. If you do not get a "
 "satisfying answer you can ask the marketplace to decide."
 msgstr ""
-"هناك خطأ في هذا الطلب؟ أخبر البائع. إذا لم تحصل على إجابة مرضية يمكنك أن "
-"تطلب من السوق البتّ فيه."
+"هناك خطأ في هذا الطلب؟ أخبر البائع. إذا لم تحصل على إجابة مرضية يمكنك أن تطلب"
+" من السوق البتّ فيه."
 
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_customer_checkouts
@@ -17057,8 +17032,8 @@ msgid ""
 "Tax invoice issued to the vendor for the commission and fees of this "
 "settlement (setting: Commission Invoicing = invoice)."
 msgstr ""
-"فاتورة ضريبية صادرة للبائع عن عمولة ورسوم هذه التسوية (الإعداد: فوترة "
-"العمولة = فاتورة)."
+"فاتورة ضريبية صادرة للبائع عن عمولة ورسوم هذه التسوية (الإعداد: فوترة العمولة"
+" = فاتورة)."
 
 #. module: leaders_marketplace
 #: model:ir.model.fields.selection,name:leaders_marketplace.selection__res_config_settings__marketplace_commission_invoicing__invoice
@@ -17189,8 +17164,8 @@ msgstr "شكرًا لك! طلبك"
 #. odoo-python
 #: code:addons/leaders_marketplace/models/product_question.py:0
 msgid ""
-"Thank you. Your question was sent to the sellers of this product. It appears"
-" here once it is answered."
+"Thank you. Your question was sent to the sellers of this product. It appears "
+"here once it is answered."
 msgstr ""
 "شكرًا لك. تم إرسال سؤالك إلى بائعي هذا المنتج. سيظهر هنا بعد الإجابة عنه."
 
@@ -17336,11 +17311,11 @@ msgstr "يجب على العميل إرفاق صورة واحدة على الأ�
 #: model:ir.model.fields,help:leaders_marketplace.field_res_config_settings__marketplace_cod_require_otp
 msgid ""
 "The customer must confirm a 6-digit code sent to their phone (SMS when the "
-"SMS module is installed, otherwise email) before a Cash on Delivery order is"
-" accepted."
+"SMS module is installed, otherwise email) before a Cash on Delivery order is "
+"accepted."
 msgstr ""
-"يجب على العميل تأكيد رمز من 6 أرقام يُرسل إلى هاتفه (رسالة SMS عند تثبيت "
-"وحدة SMS، وإلا بالبريد الإلكتروني) قبل قبول طلب الدفع عند الاستلام."
+"يجب على العميل تأكيد رمز من 6 أرقام يُرسل إلى هاتفه (رسالة SMS عند تثبيت وحدة"
+" SMS، وإلا بالبريد الإلكتروني) قبل قبول طلب الدفع عند الاستلام."
 
 #. module: leaders_marketplace
 #. odoo-python
@@ -17675,8 +17650,8 @@ msgstr "لا يمكن أن يكون السعر سالبًا."
 #. module: leaders_marketplace
 #: model:ir.model.fields,help:leaders_marketplace.field_leaders_marketplace_offer__effective_price
 msgid ""
-"The price charged now: the discounted price while a discount is active, else"
-" the regular price."
+"The price charged now: the discounted price while a discount is active, else "
+"the regular price."
 msgstr ""
 "السعر المحتسب حاليًا: السعر بعد الخصم أثناء سريان الخصم، وإلا فالسعر الأصلي."
 
@@ -17725,12 +17700,12 @@ msgstr "يجب ألا يزيد الاقتباس على 160 حرفًا."
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_product_form
 msgid ""
 "The regular price stays as listed. While a discount runs customers see the "
-"original price struck through, the new price and the percentage; you fund "
-"the discount and your invoice shows both."
+"original price struck through, the new price and the percentage; you fund the"
+" discount and your invoice shows both."
 msgstr ""
 "يبقى السعر الأصلي كما هو معروض. أثناء سريان الخصم يرى العملاء السعر الأصلي "
-"مشطوبًا والسعر الجديد والنسبة؛ وأنت تتحمل تكلفة الخصم وتُظهر فاتورتك الاثنين"
-" معًا."
+"مشطوبًا والسعر الجديد والنسبة؛ وأنت تتحمل تكلفة الخصم وتُظهر فاتورتك الاثنين "
+"معًا."
 
 #. module: leaders_marketplace
 #. odoo-python
@@ -17808,8 +17783,8 @@ msgstr ""
 #. odoo-python
 #: code:addons/leaders_marketplace/models/returns.py:0
 msgid ""
-"The seller no longer has enough stock to exchange %s: the return is refunded"
-" instead."
+"The seller no longer has enough stock to exchange %s: the return is refunded "
+"instead."
 msgstr ""
 "لم يعد لدى البائع مخزون كافٍ لاستبدال %s: سيتم استرداد المبلغ للمرتجع بدلًا "
 "من ذلك."
@@ -17845,21 +17820,20 @@ msgid ""
 "The service %(service)s must have the slug of its category (%(slug)s): the "
 "category tile opens /services/%(slug)s."
 msgstr ""
-"الخدمة %(service)s يجب أن يكون رابطها المختصر هو رابط فئتها (%(slug)s): "
-"بطاقة الفئة تفتح /services/%(slug)s."
+"الخدمة %(service)s يجب أن يكون رابطها المختصر هو رابط فئتها (%(slug)s): بطاقة"
+" الفئة تفتح /services/%(slug)s."
 
 #. module: leaders_marketplace
 #: model:ir.model.fields,help:leaders_marketplace.field_stock_picking__leaders_refused_group_id
 msgid ""
-"The shipment the customer refused at the door; this receipt brings the goods"
-" back."
+"The shipment the customer refused at the door; this receipt brings the goods "
+"back."
 msgstr "الشحنة التي رفضها العميل عند الباب؛ يعيد هذا الإيصال البضائع."
 
 #. module: leaders_marketplace
 #. odoo-python
 #: code:addons/leaders_marketplace/models/service_page.py:0
-msgid ""
-"The slug of %s is used by service requests and links; it cannot change."
+msgid "The slug of %s is used by service requests and links; it cannot change."
 msgstr "معرّف رابط %s مستخدم في طلبات الخدمة والروابط، ولا يمكن تغييره."
 
 #. module: leaders_marketplace
@@ -17946,8 +17920,8 @@ msgid ""
 "The vendor owner must accept the new vendor terms before the vendor portal "
 "can be used again. Please ask the owner of"
 msgstr ""
-"يجب على مالك البائع قبول شروط البائع الجديدة قبل أن يمكن استخدام بوابة "
-"البائع مرة أخرى. يرجى مطالبة مالك"
+"يجب على مالك البائع قبول شروط البائع الجديدة قبل أن يمكن استخدام بوابة البائع"
+" مرة أخرى. يرجى مطالبة مالك"
 
 #. module: leaders_marketplace
 #: model:ir.model.fields,help:leaders_marketplace.field_leaders_settlement__payout_bank_id
@@ -18311,8 +18285,8 @@ msgid ""
 "This vendor owes the marketplace %(amount)s for this period (cash collected "
 "on delivery). Use 'Register Vendor Payment' once received."
 msgstr ""
-"يدين هذا البائع للسوق بمبلغ %(amount)s عن هذه الفترة (نقد محصّل عند "
-"التسليم). استخدم 'تسجيل دفعة البائع' عند استلامه."
+"يدين هذا البائع للسوق بمبلغ %(amount)s عن هذه الفترة (نقد محصّل عند التسليم)."
+" استخدم 'تسجيل دفعة البائع' عند استلامه."
 
 #. module: leaders_marketplace
 #. odoo-python
@@ -18342,12 +18316,12 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_product_form
 msgid ""
 "Tick the values this product comes in. Every combination becomes a variant "
-"with its own seller SKU, price, stock and offer, which you fill in on the "
-"next page. Options marked \"Specification\" only describe the product."
+"with its own price, stock and offer, which you fill in on the next page. "
+"Options marked \"Specification\" only describe the product."
 msgstr ""
-"حدّد القيم التي يتوفر بها هذا المنتج. كل توليفة تصبح متغيرًا له SKU بائع "
-"وسعر ومخزون وعرض خاص به، وتملؤها في الصفحة التالية. الخيارات المعلّمة بـ "
-"«المواصفة» تصف المنتج فقط."
+"حدّد القيم التي يتوفر بها هذا المنتج. كل توليفة تصبح متغيرًا له سعر ومخزون "
+"وعرض خاص به، وتملؤها في الصفحة التالية. الخيارات المعلّمة بـ «المواصفة» تصف "
+"المنتج فقط."
 
 #. module: leaders_marketplace
 #: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_customer_request__title
@@ -18408,8 +18382,7 @@ msgstr "طن"
 msgid ""
 "Too many applications from your address today. Please try again tomorrow."
 msgstr ""
-"عدد كبير جدًا من طلبات الانضمام من عنوانك اليوم. يرجى المحاولة مرة أخرى "
-"غدًا."
+"عدد كبير جدًا من طلبات الانضمام من عنوانك اليوم. يرجى المحاولة مرة أخرى غدًا."
 
 #. module: leaders_marketplace
 #. odoo-python
@@ -18858,8 +18831,8 @@ msgid ""
 "Used for vendors with no tier rate of their own. Only applied when vendors "
 "without a plan are charged the tier rate."
 msgstr ""
-"يُستخدم للبائعين الذين ليس لديهم نسبة مستوى خاصة بهم. يُطبَّق فقط عند احتساب"
-" نسبة المستوى على البائعين الذين ليس لديهم خطة."
+"يُستخدم للبائعين الذين ليس لديهم نسبة مستوى خاصة بهم. يُطبَّق فقط عند احتساب "
+"نسبة المستوى على البائعين الذين ليس لديهم خطة."
 
 #. module: leaders_marketplace
 #: model:ir.model.fields,help:leaders_marketplace.field_leaders_shipping_provider__code
@@ -18950,8 +18923,8 @@ msgstr "القيمة"
 #. module: leaders_marketplace
 #: model:ir.model.fields,help:leaders_marketplace.field_leaders_source__api_code
 msgid ""
-"Value sent to the storefront (turkish, chinese, egyptian). Empty: the source"
-" is not offered as an order source."
+"Value sent to the storefront (turkish, chinese, egyptian). Empty: the source "
+"is not offered as an order source."
 msgstr ""
 "القيمة المرسلة للمتجر (turkish, chinese, egyptian). فارغ: المصدر لا يُعرض "
 "كمصدر للطلب."
@@ -19718,8 +19691,8 @@ msgstr "شروط البائع بانتظار القبول"
 #. odoo-python
 #: code:addons/leaders_marketplace/models/vendor_core.py:0
 msgid ""
-"Vendor tier upgraded to %(tier)s (%(months)s months, sales %(sales)s, rating"
-" %(rating).2f)."
+"Vendor tier upgraded to %(tier)s (%(months)s months, sales %(sales)s, rating "
+"%(rating).2f)."
 msgstr ""
 "تمت ترقية مستوى البائع إلى %(tier)s (%(months)s شهر، المبيعات %(sales)s، "
 "التقييم %(rating).2f)."
@@ -19732,8 +19705,8 @@ msgid ""
 "may edit the product content, and only while no other vendor sells on the "
 "same template."
 msgstr ""
-"البائع الذي أنشأ هذا المنتج عبر بوابة البائع. يحق لهذا البائع فقط تعديل "
-"محتوى المنتج، وفقط ما دام لا يوجد بائع آخر يبيع على القالب نفسه."
+"البائع الذي أنشأ هذا المنتج عبر بوابة البائع. يحق لهذا البائع فقط تعديل محتوى"
+" المنتج، وفقط ما دام لا يوجد بائع آخر يبيع على القالب نفسه."
 
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.res_config_settings_view_form_marketplace
@@ -20128,8 +20101,8 @@ msgstr "الموقع الإلكتروني"
 
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_product_form
-msgid "Website Category"
-msgstr "فئة الموقع الإلكتروني"
+msgid "Product Category"
+msgstr "فئة المنتج"
 
 #. module: leaders_marketplace
 #: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_commission_rule__website_message_ids
@@ -20167,8 +20140,7 @@ msgstr "فئة منتج الموقع الإلكتروني "
 #: model:ir.model.fields,help:leaders_marketplace.field_leaders_vendor_order__sale_order_id
 msgid "Website checkout this vendor order was split from. Not a company sale."
 msgstr ""
-"عملية الدفع عبر الموقع التي انقسم منها طلب البائع هذا. ليست عملية بيع "
-"للشركة."
+"عملية الدفع عبر الموقع التي انقسم منها طلب البائع هذا. ليست عملية بيع للشركة."
 
 #. module: leaders_marketplace
 #: model:ir.model.fields,help:leaders_marketplace.field_leaders_commission_rule__website_message_ids
@@ -20336,9 +20308,9 @@ msgstr "واتساب"
 #. module: leaders_marketplace
 #: model:ir.model.fields,help:leaders_marketplace.field_res_config_settings__marketplace_kpi_auto_warning
 msgid ""
-"When a vendor's monthly cancellation rate passes the threshold below, "
-"prepare a DRAFT warning penalty for a manager to review. Nothing is ever "
-"applied automatically."
+"When a vendor's monthly cancellation rate passes the threshold below, prepare"
+" a DRAFT warning penalty for a manager to review. Nothing is ever applied "
+"automatically."
 msgstr ""
 "عندما يتجاوز معدل الإلغاء الشهري للبائع الحد الموضح أدناه، يتم إعداد عقوبة "
 "تحذير بصيغة مسودة ليراجعها المدير. لا يتم تطبيق أي شيء تلقائيًا."
@@ -20373,8 +20345,8 @@ msgstr ""
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.res_config_settings_view_form_marketplace
 msgid ""
-"Where the cash collected on delivery is received for platform-delivered "
-"(FBL) orders. Empty, nothing is booked and a chatter note is left instead."
+"Where the cash collected on delivery is received for platform-delivered (FBL)"
+" orders. Empty, nothing is booked and a chatter note is left instead."
 msgstr ""
 "المكان الذي يُستلم فيه المبلغ النقدي المحصَّل عند التسليم لطلبات التوصيل "
 "بواسطة المنصة (FBL). إذا تُرك فارغًا فلن يتم تسجيل أي قيد وستُترك ملاحظة في "
@@ -20383,18 +20355,17 @@ msgstr ""
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.res_config_settings_view_form_marketplace
 msgid ""
-"Whether a vendor marking their own shipment delivered completes the order, "
-"or only reports it for the customer to confirm."
+"Whether a vendor marking their own shipment delivered completes the order, or"
+" only reports it for the customer to confirm."
 msgstr ""
-"ما إذا كان تأكيد البائع تسليم شحنته بنفسه يُكمل الطلب، أو يكتفي بالإبلاغ عنه"
-" ليؤكده العميل."
+"ما إذا كان تأكيد البائع تسليم شحنته بنفسه يُكمل الطلب، أو يكتفي بالإبلاغ عنه "
+"ليؤكده العميل."
 
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.res_config_settings_view_form_marketplace
 msgid ""
-"Which of Odoo's own entries (Quotations, Sales Orders, Invoices, other apps)"
-" appear on the customer's My Account home. Marketplace entries always "
-"appear."
+"Which of Odoo's own entries (Quotations, Sales Orders, Invoices, other apps) "
+"appear on the customer's My Account home. Marketplace entries always appear."
 msgstr ""
 "أي من عناصر أودو الخاصة (عروض الأسعار وأوامر البيع والفواتير والتطبيقات "
 "الأخرى) تظهر في الصفحة الرئيسية لحساب العميل. عناصر السوق تظهر دائمًا."
@@ -20402,17 +20373,16 @@ msgstr ""
 #. module: leaders_marketplace
 #: model:ir.model.fields,help:leaders_marketplace.field_product_public_category__leaders_field_set
 msgid ""
-"Which set of fields a product of this subcategory carries (equipment sheet "
-"or spare-parts sheet)."
+"Which set of fields a product of this subcategory carries (equipment sheet or"
+" spare-parts sheet)."
 msgstr ""
-"أي مجموعة حقول يحملها منتج هذه الفئة الفرعية (شيت المعدات أو شيت قطع "
-"الغيار)."
+"أي مجموعة حقول يحملها منتج هذه الفئة الفرعية (شيت المعدات أو شيت قطع الغيار)."
 
 #. module: leaders_marketplace
 #: model:ir.model.fields,help:leaders_marketplace.field_leaders_cancel_reason__applies_to
 msgid ""
-"Who can pick this reason. Only the customer cancellation uses the list "
-"today; the value is kept for vendor cancellations."
+"Who can pick this reason. Only the customer cancellation uses the list today;"
+" the value is kept for vendor cancellations."
 msgstr ""
 "من يمكنه اختيار هذا السبب. لا يستخدم القائمة اليوم سوى إلغاء العميل؛ وتُحفظ "
 "القيمة لإلغاءات البائعين."
@@ -20444,8 +20414,8 @@ msgstr ""
 #. module: leaders_marketplace
 #: model:ir.model.fields,help:leaders_marketplace.field_leaders_fulfillment_group__delivered_confirmed_by
 msgid ""
-"Who turned the report into an actual delivery: the customer, the "
-"marketplace, or the auto-confirm cron."
+"Who turned the report into an actual delivery: the customer, the marketplace,"
+" or the auto-confirm cron."
 msgstr ""
 "من حوّل البلاغ إلى تسليم فعلي: العميل، أو السوق، أو مهمة التأكيد التلقائي "
 "المجدولة."
@@ -20610,8 +20580,8 @@ msgid ""
 "You can still ship your open orders, answer returns and follow your "
 "settlements. New or changed listings are on hold."
 msgstr ""
-"لا يزال بإمكانك شحن طلباتك المفتوحة والرد على المرتجعات ومتابعة تسوياتك. أما"
-" القوائم الجديدة أو المعدلة فهي معلّقة."
+"لا يزال بإمكانك شحن طلباتك المفتوحة والرد على المرتجعات ومتابعة تسوياتك. أما "
+"القوائم الجديدة أو المعدلة فهي معلّقة."
 
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_customer_checkout_detail
@@ -20735,11 +20705,11 @@ msgstr "لا يمكنك إرجاع %s أكثر مما تم تسليمه."
 #. odoo-python
 #: code:addons/leaders_marketplace/models/vendor_import.py:0
 msgid ""
-"You cannot set the stock of %(product)s to %(qty)s: %(reserved)s are already"
-" reserved for open orders."
+"You cannot set the stock of %(product)s to %(qty)s: %(reserved)s are already "
+"reserved for open orders."
 msgstr ""
-"لا يمكنك ضبط مخزون %(product)s على %(qty)s: %(reserved)s محجوز بالفعل "
-"للطلبات المفتوحة."
+"لا يمكنك ضبط مخزون %(product)s على %(qty)s: %(reserved)s محجوز بالفعل للطلبات"
+" المفتوحة."
 
 #. module: leaders_marketplace
 #. odoo-python
@@ -20834,8 +20804,8 @@ msgid ""
 "Your Cash on Delivery verification code is %(code)s. It is valid for "
 "%(minutes)s minutes."
 msgstr ""
-"رمز التحقق الخاص بك للدفع عند الاستلام هو %(code)s. وهو صالح لمدة "
-"%(minutes)s دقيقة."
+"رمز التحقق الخاص بك للدفع عند الاستلام هو %(code)s. وهو صالح لمدة %(minutes)s"
+" دقيقة."
 
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_order_detail
@@ -21043,11 +21013,11 @@ msgstr "حساب البائع الخاص بك مجمّد، لذا لا يمكن�
 #. odoo-python
 #: code:addons/leaders_marketplace/controllers/portal.py:0
 msgid ""
-"Your vendor account is frozen, so you cannot list or change products. You "
-"can still handle your existing orders and returns."
+"Your vendor account is frozen, so you cannot list or change products. You can"
+" still handle your existing orders and returns."
 msgstr ""
-"حساب البائع الخاص بك مجمَّد، لذا لا يمكنك إضافة المنتجات أو تعديلها. لا يزال"
-" بإمكانك التعامل مع طلباتك ومرتجعاتك الحالية."
+"حساب البائع الخاص بك مجمَّد، لذا لا يمكنك إضافة المنتجات أو تعديلها. لا يزال "
+"بإمكانك التعامل مع طلباتك ومرتجعاتك الحالية."
 
 #. module: leaders_marketplace
 #. odoo-python
@@ -21229,8 +21199,7 @@ msgstr "يجب أن تكون قيمة fulfillment هي fbm أو fbl."
 msgid ""
 "fulfillment: fbm (default) or fbl. initial_qty is the opening FBM stock."
 msgstr ""
-"fulfillment: fbm (الافتراضي) أو fbl. initial_qty هو المخزون الافتتاحي لـ "
-"FBM."
+"fulfillment: fbm (الافتراضي) أو fbl. initial_qty هو المخزون الافتتاحي لـ FBM."
 
 #. module: leaders_marketplace
 #. odoo-python
@@ -21308,8 +21277,8 @@ msgid ""
 "markets: optional website names separated by ';'. Empty means all your "
 "allowed markets."
 msgstr ""
-"markets: أسماء مواقع اختيارية مفصولة بـ ';'. الفارغ يعني جميع الأسواق "
-"المسموح لك بها."
+"markets: أسماء مواقع اختيارية مفصولة بـ ';'. الفارغ يعني جميع الأسواق المسموح"
+" لك بها."
 
 #. module: leaders_marketplace
 #. odoo-python
@@ -21327,10 +21296,9 @@ msgstr "الاسم مطلوب."
 #. odoo-python
 #: code:addons/leaders_marketplace/models/vendor_import.py:0
 msgid ""
-"name, sku and price are required. category must be the name of an existing "
-"website category."
-msgstr ""
-"name وsku وprice مطلوبة. يجب أن تكون category اسم فئة موجودة في الموقع."
+"name and price are required. category must be the name of an existing website"
+" category."
+msgstr "name وprice مطلوبان. يجب أن تكون category اسم فئة موجودة في الموقع."
 
 #. module: leaders_marketplace
 #. odoo-python
@@ -21447,8 +21415,8 @@ msgstr "rentable يجب أن تكون yes أو no."
 #. odoo-python
 #: code:addons/leaders_marketplace/models/vendor_import_catalog.py:0
 msgid ""
-"rentable: yes/no; rent_price_day is required when yes. At least 3 image "
-"links and an operation video."
+"rentable: yes/no; rent_price_day is required when yes. At least 3 image links"
+" and an operation video."
 msgstr ""
 "rentable: yes/no؛ وrent_price_day مطلوب عند yes. ثلاثة روابط صور على الأقل "
 "وفيديو تشغيل."
@@ -21478,15 +21446,18 @@ msgstr "serial يجب ألا يتكرر على المنصة."
 #. module: leaders_marketplace
 #. odoo-python
 #: code:addons/leaders_marketplace/models/vendor_import.py:0
-msgid "sku and price are required. The offer is created as a draft."
-msgstr "sku وprice مطلوبان. يتم إنشاء العرض كمسودة."
+msgid ""
+"price is required. The offer is created as a draft. The seller SKU is "
+"generated by the system."
+msgstr ""
+"price مطلوب. يتم إنشاء العرض كمسودة. ويولّد النظام SKU البائع تلقائيًا."
 
 #. module: leaders_marketplace
 #. odoo-python
 #: code:addons/leaders_marketplace/models/vendor_import.py:0
 msgid ""
-"sku identifies one of your existing offers. Leave a column empty to keep the"
-" current value."
+"sku identifies one of your existing offers. Leave a column empty to keep the "
+"current value."
 msgstr ""
 "يحدد sku أحد عروضك الحالية. اترك العمود فارغًا للإبقاء على القيمة الحالية."
 
@@ -21665,8 +21636,8 @@ msgstr "لا يمكن لحسابات الموظفين التقديم للبيع.
 #. odoo-python
 #: code:addons/leaders_marketplace/controllers/vendor_apply.py:0
 msgid ""
-"Submitted through the public form from %(ip)s by the account %(login)s. "
-"Terms accepted: %(terms)s."
+"Submitted through the public form from %(ip)s by the account %(login)s. Terms"
+" accepted: %(terms)s."
 msgstr ""
 "أُرسل من النموذج العام من %(ip)s بواسطة الحساب %(login)s. الشروط المقبولة: "
 "%(terms)s."
@@ -21681,11 +21652,11 @@ msgstr "أصبح حساب مقدّم الطلب %s مالك البائع. لم �
 #. module: leaders_marketplace
 #: model:ir.model.fields,help:leaders_marketplace.field_leaders_vendor_application__applicant_user_id
 msgid ""
-"The customer account that filed this application on the website. On approval"
-" this same account becomes the vendor owner: no new user is created."
+"The customer account that filed this application on the website. On approval "
+"this same account becomes the vendor owner: no new user is created."
 msgstr ""
-"حساب العميل الذي قدّم هذا الطلب من الموقع. عند الموافقة يصبح هذا الحساب نفسه"
-" مالك البائع، ولا يُنشأ مستخدم جديد."
+"حساب العميل الذي قدّم هذا الطلب من الموقع. عند الموافقة يصبح هذا الحساب نفسه "
+"مالك البائع، ولا يُنشأ مستخدم جديد."
 
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.vendor_apply_form
@@ -21946,11 +21917,11 @@ msgstr "المتجر: حذف سجل البحث الأقدم من سنة"
 #. module: leaders_marketplace
 #: model_terms:ir.actions.act_window,help:leaders_marketplace.action_leaders_search_log
 msgid ""
-"The searches customers make on the storefront. Group by search words to rank"
-" them; filter \"No results\" to see what the catalogue is missing."
+"The searches customers make on the storefront. Group by search words to rank "
+"them; filter \"No results\" to see what the catalogue is missing."
 msgstr ""
-"عمليات البحث التي يجريها العملاء على الموقع. جمّعها حسب كلمات البحث "
-"لترتيبها، واستخدم فلتر «بلا نتائج» لمعرفة ما ينقص الكتالوج."
+"عمليات البحث التي يجريها العملاء على الموقع. جمّعها حسب كلمات البحث لترتيبها،"
+" واستخدم فلتر «بلا نتائج» لمعرفة ما ينقص الكتالوج."
 
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_leaders_search_log_search
@@ -21970,8 +21941,8 @@ msgstr ""
 #. module: leaders_marketplace
 #: model:ir.model.fields,help:leaders_marketplace.field_product_public_category__leaders_inspection_required
 msgid ""
-"A used product of this subcategory is published only after the platform "
-"marks it inspected."
+"A used product of this subcategory is published only after the platform marks"
+" it inspected."
 msgstr ""
 "المنتج المستعمل في هذه الفئة لا يُنشر إلا بعد أن تعلّم عليه المنصة «تم "
 "الفحص»."
@@ -22018,8 +21989,8 @@ msgstr "مثال: diesel genset، مولد ديزل، ماكينة كهربا"
 #. module: leaders_marketplace
 #: model:product.template,leaders_service_lead:leaders_marketplace.leaders_service_installation
 msgid ""
-"A technician from our network installs, connects and starts up your "
-"equipment on site, and hands it over with a commissioning report."
+"A technician from our network installs, connects and starts up your equipment"
+" on site, and hands it over with a commissioning report."
 msgstr ""
 "فني من شبكتنا يركّب معدتك ويوصّلها ويشغّلها في موقعك، ويسلّمها لك مع تقرير "
 "تشغيل."
@@ -22372,8 +22343,8 @@ msgstr "يُرفض المنتج ويتحمل المورد تكلفة الفحص.
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.res_config_settings_view_form_marketplace
 msgid ""
 "The vendor pays the inspection when it shows the product does not match its "
-"listing: deducted from the next settlement, or billed on its own invoice. "
-"The reviewer can change the amount and the way for one case."
+"listing: deducted from the next settlement, or billed on its own invoice. The"
+" reviewer can change the amount and the way for one case."
 msgstr ""
 "يتحمل المورد تكلفة الفحص إذا أظهر أن المنتج غير مطابق لإعلانه: تُخصم من "
 "التسوية القادمة أو تُصدر بها فاتورة منفصلة. ويمكن للمراجع تغيير المبلغ "
@@ -22387,8 +22358,7 @@ msgstr "هذا المنتج ليس له مورد لتحميله تكلفة ال�
 
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_product_template_leaders_inspection
-msgid ""
-"This used product is not shown on the storefront until it is inspected."
+msgid "This used product is not shown on the storefront until it is inspected."
 msgstr "هذا المنتج المستعمل لا يظهر على الموقع حتى يُفحص."
 
 #. module: leaders_marketplace
@@ -22400,11 +22370,11 @@ msgstr "ما الذي لا يطابق"
 #: model:ir.model.fields,help:leaders_marketplace.field_res_config_settings__marketplace_inspection_fee_mode
 msgid ""
 "When an inspection finds that a product does not match its listing, the "
-"vendor pays the inspection. The reviewer can still pick the other way for "
-"one case."
+"vendor pays the inspection. The reviewer can still pick the other way for one"
+" case."
 msgstr ""
-"إذا وجد الفحص أن المنتج غير مطابق لإعلانه يتحمل المورد تكلفته. ويمكن للمراجع"
-" اختيار الطريقة الأخرى في حالة بعينها."
+"إذا وجد الفحص أن المنتج غير مطابق لإعلانه يتحمل المورد تكلفته. ويمكن للمراجع "
+"اختيار الطريقة الأخرى في حالة بعينها."
 
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_leaders_inspection_mismatch_wizard
@@ -22448,8 +22418,8 @@ msgstr "نتائج لم يُفتح منها شيء"
 #: model:ir.model.fields,help:leaders_marketplace.field_product_product__leaders_requires_inspection
 #: model:ir.model.fields,help:leaders_marketplace.field_product_template__leaders_requires_inspection
 msgid ""
-"Used, in a subcategory that asks for an inspection before publishing, and "
-"not exempted."
+"Used, in a subcategory that asks for an inspection before publishing, and not"
+" exempted."
 msgstr "مستعمل، في فئة تشترط الفحص قبل النشر، وغير مُعفى."
 
 #. module: leaders_marketplace
@@ -22482,8 +22452,8 @@ msgid ""
 "holding products of this subcategory (the highest surcharge of the order is "
 "used)."
 msgstr ""
-"مبلغ اختياري يُضاف مرة واحدة لسعر توصيل المحافظة في الطلب الذي فيه منتجات من"
-" هذه الفئة (تُحتسب أعلى زيادة في الطلب)."
+"مبلغ اختياري يُضاف مرة واحدة لسعر توصيل المحافظة في الطلب الذي فيه منتجات من "
+"هذه الفئة (تُحتسب أعلى زيادة في الطلب)."
 
 #. module: leaders_marketplace
 #: model:ir.model.fields,help:leaders_marketplace.field_leaders_vendor_delivery_zone__minimum_order
@@ -22588,11 +22558,11 @@ msgstr "المنتج المستعمل يحتاج سنة الصنع وساعات 
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.vendor_apply_form
 msgid ""
-"Add your products now with the products sheet, or one by one from your "
-"vendor portal once you are approved."
+"Add your products now with the products sheet, or one by one from your vendor"
+" portal once you are approved."
 msgstr ""
-"أضف منتجاتك الآن بشيت المنتجات، أو واحدًا واحدًا من بوابة المورد بعد "
-"الموافقة عليك."
+"أضف منتجاتك الآن بشيت المنتجات، أو واحدًا واحدًا من بوابة المورد بعد الموافقة"
+" عليك."
 
 #. module: leaders_marketplace
 #: model:ir.model.fields.selection,name:leaders_marketplace.selection__leaders_vendor_import__kind__products
@@ -22636,9 +22606,9 @@ msgstr ""
 #. module: leaders_marketplace
 #: model:ir.model.fields,help:leaders_marketplace.field_leaders_vendor_application__leaders_products_sheet
 msgid ""
-"Optional Excel or CSV sheet of the products the applicant wants to list (the"
-" one sheet for every product). On approval it becomes an import of the "
-"vendor, confirmed in the vendor portal."
+"Optional Excel or CSV sheet of the products the applicant wants to list (the "
+"one sheet for every product). On approval it becomes an import of the vendor,"
+" confirmed in the vendor portal."
 msgstr ""
 "شيت Excel أو CSV اختياري بالمنتجات التي يريد المتقدم عرضها (شيت المنتجات "
 "الموحّد). عند الموافقة يصبح استيرادًا للمورد يؤكده من بوابة المورد."
@@ -22703,11 +22673,11 @@ msgstr "أضف صور المعدة عند الاسترجاع أولًا."
 #. module: leaders_marketplace
 #: model:ir.model.fields,help:leaders_marketplace.field_res_config_settings__marketplace_rent_margin_percent
 msgid ""
-"Added to the vendor's daily rent price: the platform rents the machine in "
-"its own name. A subcategory or a machine can have its own margin."
+"Added to the vendor's daily rent price: the platform rents the machine in its"
+" own name. A subcategory or a machine can have its own margin."
 msgstr ""
-"تُضاف إلى سعر الإيجار اليومي للمورد: المنصة تؤجر المعدة باسمها. ويمكن أن "
-"يكون لفئة أو لمعدة هامش خاص."
+"تُضاف إلى سعر الإيجار اليومي للمورد: المنصة تؤجر المعدة باسمها. ويمكن أن يكون"
+" لفئة أو لمعدة هامش خاص."
 
 #. module: leaders_marketplace
 #: model:ir.model,name:leaders_marketplace.model_leaders_rental_payment
@@ -22840,8 +22810,8 @@ msgstr "تاريخ الاستحقاق"
 #. module: leaders_marketplace
 #: model_terms:ir.actions.act_window,help:leaders_marketplace.action_leaders_change_request
 msgid ""
-"Edits vendors made to live listings. The website keeps the published version"
-" until a change is approved."
+"Edits vendors made to live listings. The website keeps the published version "
+"until a change is approved."
 msgstr ""
 "تعديلات الموردين على المنتجات المنشورة. يبقى الموقع على النسخة المنشورة حتى "
 "يُعتمد التعديل."
@@ -22940,8 +22910,8 @@ msgstr "حالة المعدة"
 #. module: leaders_marketplace
 #: model:ir.model.fields,help:leaders_marketplace.field_leaders_rental__maintenance_included
 msgid ""
-"Maintenance during the rental is part of the contract: a maintenance request"
-" of the renter is free. Otherwise it is a paid service."
+"Maintenance during the rental is part of the contract: a maintenance request "
+"of the renter is free. Otherwise it is a paid service."
 msgstr ""
 "الصيانة أثناء الإيجار جزء من العقد: طلب الصيانة من المستأجر مجاني. وإلا فهي "
 "خدمة مدفوعة."
@@ -23000,8 +22970,8 @@ msgid ""
 "Other listings with the same model, capacity, year and running hours: maybe "
 "the same machine listed by another vendor. Check them before publishing."
 msgstr ""
-"منتجات أخرى بنفس الموديل والقدرة والسنة وساعات التشغيل: قد تكون نفس المعدة "
-"من مورد آخر. راجعها قبل النشر."
+"منتجات أخرى بنفس الموديل والقدرة والسنة وساعات التشغيل: قد تكون نفس المعدة من"
+" مورد آخر. راجعها قبل النشر."
 
 #. module: leaders_marketplace
 #: model:ir.model.fields.selection,name:leaders_marketplace.selection__leaders_asset_move__state__out_of_service
@@ -23161,8 +23131,8 @@ msgstr "قيم المحتوى"
 #. module: leaders_marketplace
 #: model:ir.model.fields,help:leaders_marketplace.field_res_config_settings__marketplace_rent_margin_min
 msgid ""
-"The margin is never below this amount, so short rentals still cover "
-"transport and inspection."
+"The margin is never below this amount, so short rentals still cover transport"
+" and inspection."
 msgstr ""
 "لا يقل الهامش عن هذا المبلغ، حتى تغطي الإيجارات القصيرة تكلفة النقل والفحص."
 
@@ -23181,12 +23151,12 @@ msgstr "رابط فيديو التشغيل لم يعد يعمل: %s"
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.res_config_settings_view_form_marketplace
 msgid ""
-"The platform rents the vendor's machine and re-rents it in its own name: the"
-" customer pays the vendor's daily price plus this margin. A subcategory or a"
-" machine can override it."
+"The platform rents the vendor's machine and re-rents it in its own name: the "
+"customer pays the vendor's daily price plus this margin. A subcategory or a "
+"machine can override it."
 msgstr ""
-"المنصة تستأجر معدة المورد وتعيد تأجيرها باسمها: يدفع العميل سعر المورد "
-"اليومي مضافًا إليه هذا الهامش. ويمكن تغييره لفئة أو لمعدة."
+"المنصة تستأجر معدة المورد وتعيد تأجيرها باسمها: يدفع العميل سعر المورد اليومي"
+" مضافًا إليه هذا الهامش. ويمكن تغييره لفئة أو لمعدة."
 
 #. module: leaders_marketplace
 #. odoo-python
@@ -23274,8 +23244,8 @@ msgstr "نطاق الضمان"
 #. module: leaders_marketplace
 #. odoo-python
 #: code:addons/leaders_marketplace/models/equipment_extra.py:0
-msgid "Warranty: its length and who provides it are required for equipment."
-msgstr "الضمان: مدته ومن يقدمه مطلوبان للمعدات."
+msgid "Warranty: say who provides it, or leave the warranty empty."
+msgstr "الضمان: حدّد من يقدّمه، أو اترك الضمان فارغًا."
 
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_leaders_change_request_form
@@ -23285,8 +23255,8 @@ msgstr "ما الذي يتغير (الحالي ← المقترح)"
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_leaders_rental_form
 msgid ""
-"What is still due after the booking, as agreed with the renter (amount, date"
-" and who agreed it)."
+"What is still due after the booking, as agreed with the renter (amount, date "
+"and who agreed it)."
 msgstr ""
 "ما تبقى بعد الحجز كما اتُّفق مع المستأجر (المبلغ والتاريخ ومن اتفق عليه)."
 
@@ -23340,8 +23310,8 @@ msgstr "الضمان مقدم من: المورد أو المصنّع أو الم
 #. module: leaders_marketplace
 #: model:ir.model.fields,help:leaders_marketplace.field_leaders_customer_request__included_rental_id
 msgid ""
-"A maintenance request of a renter whose contract includes maintenance: free,"
-" a contractual duty."
+"A maintenance request of a renter whose contract includes maintenance: free, "
+"a contractual duty."
 msgstr "طلب صيانة من مستأجر عقده يشمل الصيانة: مجاني، التزام تعاقدي."
 
 #. module: leaders_marketplace
@@ -23487,9 +23457,8 @@ msgid ""
 "buyer sees (never shown as an inspection fee), so the vendor gets it back "
 "when the machine sells. Only the platform sees it."
 msgstr ""
-"تكلفة فحص ما قبل الإدراج التي دفعها المورد. تُضاف إلى السعر الذي يراه "
-"المشتري (ولا تظهر كرسوم فحص)، فيستردها المورد عند البيع. لا يراها إلا "
-"المنصة."
+"تكلفة فحص ما قبل الإدراج التي دفعها المورد. تُضاف إلى السعر الذي يراه المشتري"
+" (ولا تظهر كرسوم فحص)، فيستردها المورد عند البيع. لا يراها إلا المنصة."
 
 #. module: leaders_marketplace
 #: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_customer_request__unit_price
@@ -23622,8 +23591,8 @@ msgstr "من يتواصل مع المشتري"
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.vendor_join_page
 msgid ""
-"You do not choose now: you sell for free first, and you pick your model near"
-" the end of the free period."
+"You do not choose now: you sell for free first, and you pick your model near "
+"the end of the free period."
 msgstr ""
 "لا تختار الآن: تبيع مجانًا أولًا، وتختار نموذجك قرب نهاية المهلة المجانية."
 
@@ -23653,9 +23622,7 @@ msgstr "شهور"
 msgid ""
 "<i class=\"fa fa-arrow-left lm-flip\" aria-hidden=\"true\"/> Back to the "
 "website"
-msgstr ""
-"<i class=\"fa fa-arrow-left lm-flip\" aria-hidden=\"true\"/> الرجوع إلى "
-"الموقع"
+msgstr "<i class=\"fa fa-arrow-left lm-flip\" aria-hidden=\"true\"/> الرجوع إلى الموقع"
 
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_contract
@@ -23855,12 +23822,12 @@ msgstr "تبدأ عند تفعيل المورد."
 #: model:ir.model.fields,help:leaders_marketplace.field_product_product__leaders_service_ids
 #: model:ir.model.fields,help:leaders_marketplace.field_product_template__leaders_service_ids
 msgid ""
-"The services a customer can ask with this product (inspection, installation,"
-" delivery...). They are shown on the product page and accepted with the "
+"The services a customer can ask with this product (inspection, installation, "
+"delivery...). They are shown on the product page and accepted with the "
 "purchase or rent request."
 msgstr ""
-"الخدمات التي يمكن للعميل طلبها مع هذا المنتج (فحص، تركيب، توصيل...). تظهر في"
-" صفحة المنتج وتُقبل مع طلب الشراء أو الإيجار."
+"الخدمات التي يمكن للعميل طلبها مع هذا المنتج (فحص، تركيب، توصيل...). تظهر في "
+"صفحة المنتج وتُقبل مع طلب الشراء أو الإيجار."
 
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_contract
@@ -23921,8 +23888,8 @@ msgstr "تختار نموذج التعاقد قرب نهاية مهلتك الم
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_contract
 msgid ""
-"You choose your model near the end of your free period: by then you know "
-"your views and your orders."
+"You choose your model near the end of your free period: by then you know your"
+" views and your orders."
 msgstr ""
 "تختار نموذجك قرب نهاية مهلتك المجانية: وقتها تكون عرفت مشاهداتك وطلباتك."
 
@@ -24041,8 +24008,8 @@ msgstr "أدخل سنة صنع بين 1950 و%s."
 
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_product_form
-msgid "Hold Ctrl (or Cmd) to choose more than one model."
-msgstr "اضغط Ctrl (أو Cmd) مع النقر لاختيار أكثر من موديل."
+msgid "Tick every model this part fits."
+msgstr "علّم على كل موديل تناسبه هذه القطعة."
 
 #. module: leaders_marketplace
 #: model:product.template,leaders_service_includes:leaders_marketplace.leaders_service_maintenance
@@ -24068,8 +24035,9 @@ msgstr ""
 
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_product_form
-msgid "Required for used and refurbished machines."
-msgstr "مطلوبة للمعدات المستعملة والمجددة."
+msgid ""
+"Required for used and refurbished machines. Spare parts may fill them in too."
+msgstr "مطلوبة للمعدات المستعملة والمجددة. ويمكن لقطع الغيار ملؤها أيضًا."
 
 #. module: leaders_marketplace
 #: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_customer_request__return_url
@@ -24087,11 +24055,10 @@ msgstr ""
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_product_form
 msgid ""
-"The marketplace reviews these before the product goes live. The fields shown"
-" depend on the category and the condition."
+"The marketplace reviews these before the product goes live. The fields shown "
+"depend on the category and the condition."
 msgstr ""
-"تراجع المنصة هذه البيانات قبل نشر المنتج. تظهر الحقول حسب الفئة وحالة "
-"المنتج."
+"تراجع المنصة هذه البيانات قبل نشر المنتج. تظهر الحقول حسب الفئة وحالة المنتج."
 
 #. module: leaders_marketplace
 #. odoo-python
@@ -24450,11 +24417,10 @@ msgstr "يُسجَّل عندما تؤكد بوابة الدفع سداد الم
 #. module: leaders_marketplace
 #: model:ir.model.fields,help:leaders_marketplace.field_sale_order__leaders_due_now_note
 msgid ""
-"Shown under the amount due now, e.g. \"The delivery fee is not refunded once"
-" the machine has shipped.\""
+"Shown under the amount due now, e.g. \"The delivery fee is not refunded once "
+"the machine has shipped.\""
 msgstr ""
-"تظهر تحت المبلغ المستحق الآن، مثل: \"رسوم التوصيل لا تُسترد بعد شحن "
-"المعدة.\""
+"تظهر تحت المبلغ المستحق الآن، مثل: \"رسوم التوصيل لا تُسترد بعد شحن المعدة.\""
 
 #. module: leaders_marketplace
 #: model:ir.model.fields,help:leaders_marketplace.field_sale_order_line__leaders_offer_note
@@ -24601,8 +24567,7 @@ msgstr "اكتب الاسم بالعربي، ثم الإنجليزي من زر �
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_product_template_marketplace_base
 msgid ""
 "The product name shown on the website, in search and in orders. Write the "
-"Arabic name, then the English one with the language button next to the "
-"field."
+"Arabic name, then the English one with the language button next to the field."
 msgstr ""
 "اسم المنتج الذي يظهر على الموقع وفي البحث والطلبات. اكتب الاسم بالعربي، ثم "
 "الإنجليزي من زر اللغة بجانب الحقل."
@@ -24610,10 +24575,10 @@ msgstr ""
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_product_template_leaders_catalog
 msgid ""
-"The subcategory of the product (for example Generators, Loaders, Filters). "
-"It decides the section of the website, the fields shown below, the filters "
-"and the link of the product. Inside a section only that section's "
-"subcategories are offered. Required."
+"The subcategory of the product (for example Generators, Loaders, Filters). It"
+" decides the section of the website, the fields shown below, the filters and "
+"the link of the product. Inside a section only that section's subcategories "
+"are offered. Required."
 msgstr ""
 "الفئة الفرعية للمنتج (مثل المولدات أو اللوادر أو الفلاتر). تحدد قسمه على "
 "الموقع والحقول الظاهرة أسفلها والفلاتر ورابط المنتج. داخل كل قسم تظهر فئاته "
@@ -24623,8 +24588,8 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_product_template_leaders_catalog
 msgid ""
 "The maker of the product, chosen from the brand list (Marketplace > "
-"Configuration > Brands). A main filter on the website and part of the "
-"search. Required."
+"Configuration > Brands). A main filter on the website and part of the search."
+" Required."
 msgstr ""
 "الشركة المصنّعة، تُختار من قائمة الماركات (السوق ← الإعدادات ← الماركات). "
 "فلتر رئيسي على الموقع وتدخل في البحث. إلزامي."
@@ -24632,9 +24597,9 @@ msgstr ""
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_product_template_leaders_catalog
 msgid ""
-"The model or family of the machine (for example P110-5), from the list of "
-"its brand's models. Used in search, and it links the spare parts that fit "
-"this machine. Required for equipment."
+"The model or family of the machine (for example P110-5), from the list of its"
+" brand's models. Used in search, and it links the spare parts that fit this "
+"machine. Required for equipment."
 msgstr ""
 "موديل المعدة أو عائلتها (مثل P110-5) من قائمة موديلات ماركتها. يُستخدم في "
 "البحث، وعليه تُربط قطع الغيار المناسبة للمعدة. إلزامي للمعدات."
@@ -24642,9 +24607,9 @@ msgstr ""
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_product_template_leaders_catalog
 msgid ""
-"The equipment models this part fits, one or more. It powers the 'choose your"
-" machine' filter and the parts suggested with each machine. Required for "
-"spare parts."
+"The equipment models this part fits, one or more. It powers the 'choose your "
+"machine' filter and the parts suggested with each machine. Required for spare"
+" parts."
 msgstr ""
 "موديلات المعدات التي تركب عليها القطعة، واحد أو أكثر. عليها يقوم فلتر «اختر "
 "معدتك» واقتراح القطع مع كل معدة. إلزامي لقطع الغيار."
@@ -24656,19 +24621,19 @@ msgid ""
 "English (for example: diesel genset, مولد ديزل). Search on the website also "
 "looks here. Optional, not shown to the customer."
 msgstr ""
-"أسماء أخرى يُعرف بها المنتج، مفصولة بفواصل، بالعربي أو الإنجليزي (مثل: "
-"diesel genset، مولد ديزل). البحث على الموقع يبحث فيها أيضًا. اختياري ولا "
-"يظهر للعميل."
+"أسماء أخرى يُعرف بها المنتج، مفصولة بفواصل، بالعربي أو الإنجليزي (مثل: diesel"
+" genset، مولد ديزل). البحث على الموقع يبحث فيها أيضًا. اختياري ولا يظهر "
+"للعميل."
 
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_product_template_leaders_catalog
 msgid ""
 "Tags that describe the product (family, type, size such as 'oil filters', "
-"'15W-40'). Used for filtering and search, and new tags can be added. "
-"Required for spare parts."
+"'15W-40'). Used for filtering and search, and new tags can be added. Required"
+" for spare parts."
 msgstr ""
-"وسوم تصف المنتج (العائلة والنوع والمقاس مثل «فلاتر زيت» أو «15W-40»). "
-"تُستخدم في الفلترة والبحث، ويمكن إضافة وسوم جديدة. إلزامي لقطع الغيار."
+"وسوم تصف المنتج (العائلة والنوع والمقاس مثل «فلاتر زيت» أو «15W-40»). تُستخدم"
+" في الفلترة والبحث، ويمكن إضافة وسوم جديدة. إلزامي لقطع الغيار."
 
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_product_template_leaders_catalog
@@ -24680,10 +24645,10 @@ msgstr "مصدر المنتج: أوريجنال أو الصين أو مصر. ف�
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_product_template_leaders_catalog
 msgid ""
-"New, used or refurbished. A used or refurbished machine also needs the year,"
-" the operating hours, the operation video and the meter and data plate "
-"photos, and may need an inspection before it is published. Oils and filters "
-"are new only. Required."
+"New, used or refurbished. A used or refurbished machine also needs the year, "
+"the operating hours, the operation video and the meter and data plate photos,"
+" and may need an inspection before it is published. Oils and filters are new "
+"only. Required."
 msgstr ""
 "جديد أو مستعمل أو مجدد. المعدة المستعملة أو المجددة تحتاج أيضًا سنة الصنع "
 "وساعات التشغيل وفيديو التشغيل وصورتي العداد ولوحة البيانات، وقد تحتاج فحصًا "
@@ -24692,9 +24657,9 @@ msgstr ""
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_product_template_leaders_catalog
 msgid ""
-"The capacity or power of the machine as a number, read with the unit next to"
-" it (for example 250 kVA, 3 ton). The most important filter in every "
-"equipment category. Required for equipment."
+"The capacity or power of the machine as a number, read with the unit next to "
+"it (for example 250 kVA, 3 ton). The most important filter in every equipment"
+" category. Required for equipment."
 msgstr ""
 "قدرة المعدة أو سعتها كرقم، وتُقرأ مع الوحدة بجانبها (مثل 250 kVA أو 3 طن). "
 "أهم فلتر في كل فئات المعدات. إلزامي للمعدات."
@@ -24702,8 +24667,8 @@ msgstr ""
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_product_template_leaders_catalog
 msgid ""
-"The unit of the capacity: kVA, kW, ton, cubic metre, ampere, metre or litre."
-" Shown with the capacity."
+"The unit of the capacity: kVA, kW, ton, cubic metre, ampere, metre or litre. "
+"Shown with the capacity."
 msgstr ""
 "وحدة القدرة: kVA أو kW أو طن أو متر مكعب أو أمبير أو متر أو لتر. تظهر مع "
 "القدرة."
@@ -24711,8 +24676,8 @@ msgstr ""
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_product_template_leaders_catalog
 msgid ""
-"What powers the machine: diesel, petrol, gas, electric or hybrid. A filter "
-"on the website."
+"What powers the machine: diesel, petrol, gas, electric or hybrid. A filter on"
+" the website."
 msgstr ""
 "مصدر طاقة المعدة: ديزل أو بنزين أو غاز أو كهرباء أو هجين. فلتر على الموقع."
 
@@ -24729,8 +24694,8 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_product_template_leaders_catalog
 msgid ""
 "The numbers of the same part at other makers, separated by commas (for "
-"example LF3349, P550162). Search finds the part by any of them. Optional, "
-"not shown to the customer."
+"example LF3349, P550162). Search finds the part by any of them. Optional, not"
+" shown to the customer."
 msgstr ""
 "أرقام نفس القطعة عند شركات أخرى، مفصولة بفواصل (مثل LF3349، P550162). البحث "
 "يجد القطعة بأي منها. اختياري ولا يظهر للعميل."
@@ -24741,17 +24706,17 @@ msgid ""
 "The sources the customer may order this part in (Original, China, Egypt). "
 "Empty: only the single source above."
 msgstr ""
-"المصادر التي يمكن للعميل طلب القطعة منها (أوريجنال، الصين، مصر). فارغ: "
-"المصدر الوحيد المحدد أعلاه فقط."
+"المصادر التي يمكن للعميل طلب القطعة منها (أوريجنال، الصين، مصر). فارغ: المصدر"
+" الوحيد المحدد أعلاه فقط."
 
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_product_template_leaders_catalog
 msgid ""
-"The size or volume of the part when it matters, for example the litres of an"
-" oil pack. Shown in the specifications. Optional."
+"The size or volume of the part when it matters, for example the litres of an "
+"oil pack. Shown in the specifications. Optional."
 msgstr ""
-"حجم القطعة أو سعتها عند الحاجة، مثل عدد لترات عبوة الزيت. يظهر في المواصفات."
-" اختياري."
+"حجم القطعة أو سعتها عند الحاجة، مثل عدد لترات عبوة الزيت. يظهر في المواصفات. "
+"اختياري."
 
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_product_template_leaders_catalog
@@ -24780,8 +24745,8 @@ msgstr ""
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_product_template_leaders_catalog
 msgid ""
-"The vendor's rent price for one day. The website shows it with the "
-"platform's rent margin added. Required when the machine is for rent."
+"The vendor's rent price for one day. The website shows it with the platform's"
+" rent margin added. Required when the machine is for rent."
 msgstr ""
 "سعر إيجار المورّد لليوم الواحد. الموقع يعرضه بعد إضافة هامش إيجار المنصة. "
 "إلزامي عند عرض المعدة للإيجار."
@@ -24798,11 +24763,11 @@ msgstr ""
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_product_template_leaders_catalog
 msgid ""
-"The warranty length in months, shown on the product card as a buying reason."
-" Required for equipment to be approved."
+"The warranty length in months, shown on the product card as a buying reason. "
+"Optional: leave it empty for a product with no warranty."
 msgstr ""
-"مدة الضمان بالشهور، وتظهر على بطاقة المنتج كعامل شراء. إلزامية لاعتماد "
-"المعدات."
+"مدة الضمان بالشهور، وتظهر على بطاقة المنتج كعامل شراء. اختيارية: اتركها فارغة"
+" لمنتج بلا ضمان."
 
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_product_template_leaders_catalog
@@ -24817,10 +24782,10 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_product_template_leaders_catalog
 msgid ""
 "Who gives the warranty: the vendor, the manufacturer or the platform. "
-"Required with the warranty for equipment to be approved."
+"Required when the product has a warranty."
 msgstr ""
-"مَن يقدّم الضمان: المورّد أو الشركة المصنّعة أو المنصة. إلزامي مع مدة الضمان"
-" لاعتماد المعدات."
+"مَن يقدّم الضمان: المورّد أو الشركة المصنّعة أو المنصة. مطلوب عندما يكون "
+"للمنتج ضمان."
 
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_product_template_leaders_catalog
@@ -24841,8 +24806,8 @@ msgstr ""
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_product_template_leaders_catalog
 msgid ""
-"The year the machine was made. A filter on the website. Required for used "
-"and refurbished machines."
+"The year the machine was made. A filter on the website. Required for used and"
+" refurbished machines."
 msgstr "سنة صنع المعدة. فلتر على الموقع. إلزامي للمعدات المستعملة والمجددة."
 
 #. module: leaders_marketplace
@@ -24858,8 +24823,8 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_product_template_leaders_catalog
 msgid ""
 "A YouTube or Google Drive link of the machine running. Shown on the product "
-"page. Required to approve a used machine; the platform checks every week "
-"that the link still works."
+"page. Required to approve a used machine; the platform checks every week that"
+" the link still works."
 msgstr ""
 "رابط فيديو للمعدة وهي تعمل على يوتيوب أو جوجل درايف. يظهر في صفحة المنتج. "
 "إلزامي لاعتماد المعدة المستعملة، والمنصة تتحقق أسبوعيًا أن الرابط ما زال "
@@ -24890,14 +24855,14 @@ msgid ""
 "proving the model and the year. For the review only. Required to approve a "
 "used machine."
 msgstr ""
-"صورة لوحة البيانات على المعدة (الشركة، الموديل، الرقم التسلسلي، السنة) "
-"لإثبات الموديل والسنة. للمراجعة فقط. إلزامية لاعتماد المعدة المستعملة."
+"صورة لوحة البيانات على المعدة (الشركة، الموديل، الرقم التسلسلي، السنة) لإثبات"
+" الموديل والسنة. للمراجعة فقط. إلزامية لاعتماد المعدة المستعملة."
 
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_product_template_leaders_catalog
 msgid ""
-"The main photo of the product, shown on the cards, in search and first on "
-"the product page. Required."
+"The main photo of the product, shown on the cards, in search and first on the"
+" product page. Required."
 msgstr ""
 "الصورة الرئيسية للمنتج، تظهر في البطاقات والبحث وأولًا في صفحة المنتج. "
 "إلزامية."
@@ -24905,8 +24870,8 @@ msgstr ""
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_product_template_leaders_catalog
 msgid ""
-"More photos shown in the product page gallery. Equipment needs at least "
-"three photos in all."
+"More photos shown in the product page gallery. Equipment needs at least three"
+" photos in all."
 msgstr ""
 "صور إضافية تظهر في معرض صفحة المنتج. المعدات تحتاج ثلاث صور على الأقل في "
 "المجموع."
@@ -24915,11 +24880,10 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_product_template_leaders_catalog
 msgid ""
 "The description on the product page: every technical detail that is not a "
-"filter. Write the Arabic text, then the English one with the language "
-"button."
+"filter. Write the Arabic text, then the English one with the language button."
 msgstr ""
-"الوصف في صفحة المنتج: كل التفاصيل الفنية التي ليست فلترًا. اكتب النص "
-"بالعربي، ثم الإنجليزي من زر اللغة."
+"الوصف في صفحة المنتج: كل التفاصيل الفنية التي ليست فلترًا. اكتب النص بالعربي،"
+" ثم الإنجليزي من زر اللغة."
 
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_product_template_leaders_catalog
@@ -24938,15 +24902,15 @@ msgstr "سعة المحرك باللتر. تظهر في المواصفات وي�
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_product_template_leaders_catalog
 msgid ""
-"The continuous rating of a generator as text (for example 225 kVA). Shown in"
-" the specifications."
+"The continuous rating of a generator as text (for example 225 kVA). Shown in "
+"the specifications."
 msgstr "القدرة المستمرة للمولد كنص (مثل 225 kVA). تظهر في المواصفات."
 
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_product_template_leaders_catalog
 msgid ""
-"The city where the machine is, as the website's city key (for example "
-"cairo). Used by the location filter."
+"The city where the machine is, as the website's city key (for example cairo)."
+" Used by the location filter."
 msgstr ""
 "المدينة التي توجد بها المعدة بمفتاح المدينة في الموقع (مثل cairo). يستخدمها "
 "فلتر الموقع الجغرافي."
@@ -24955,8 +24919,8 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_product_template_leaders_catalog
 msgid ""
 "The product's link on the website (/products/slug). Made automatically from "
-"the brand and the model or name; change it only if you know why, because old"
-" links stop working."
+"the brand and the model or name; change it only if you know why, because old "
+"links stop working."
 msgstr ""
 "رابط المنتج على الموقع (/products/slug). يُنشأ تلقائيًا من الماركة والموديل "
 "أو الاسم؛ لا تغيّره إلا لسبب، لأن الروابط القديمة تتوقف."
@@ -24964,8 +24928,8 @@ msgstr ""
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_product_template_leaders_catalog
 msgid ""
-"The website section of the product (power, equipment, part). Worked out from"
-" the subcategory; not typed."
+"The website section of the product (power, equipment, part). Worked out from "
+"the subcategory; not typed."
 msgstr ""
 "قسم المنتج على الموقع (طاقة، معدات، قطع غيار). يُحسب من الفئة الفرعية ولا "
 "يُكتب."
@@ -24985,19 +24949,19 @@ msgstr "يُظهر المنتج في صفوف المنتجات المميزة ع
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_product_template_leaders_catalog
 msgid ""
-"Lets a used product be published without the platform's inspection. Only the"
-" administrator can set it."
+"Lets a used product be published without the platform's inspection. Only the "
+"administrator can set it."
 msgstr "يسمح بنشر المنتج المستعمل دون فحص المنصة. لا يضبطه إلا المدير."
 
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_product_template_leaders_inspection
 msgid ""
 "Set automatically when the product is used, its subcategory asks for an "
-"inspection and it is not exempted. Such a product is not shown on the "
-"website until it is inspected."
+"inspection and it is not exempted. Such a product is not shown on the website"
+" until it is inspected."
 msgstr ""
-"يُعلَّم تلقائيًا عندما يكون المنتج مستعملًا وفئته تتطلب فحصًا ولم يُعفَ منه."
-" هذا المنتج لا يظهر على الموقع حتى يُفحص."
+"يُعلَّم تلقائيًا عندما يكون المنتج مستعملًا وفئته تتطلب فحصًا ولم يُعفَ منه. "
+"هذا المنتج لا يظهر على الموقع حتى يُفحص."
 
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_product_template_leaders_inspection
@@ -25018,16 +24982,16 @@ msgstr "نتيجة فحص المنصة: المعدة تطابق الإعلان �
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_product_template_leaders_inspection
 msgid ""
-"What the vendor paid for the pre-listing inspection. It is added to the "
-"price the buyer sees."
+"What the vendor paid for the pre-listing inspection. It is added to the price"
+" the buyer sees."
 msgstr ""
 "ما دفعه المورّد مقابل فحص ما قبل النشر. يُضاف إلى السعر الذي يراه المشتري."
 
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_product_template_leaders_inspection
 msgid ""
-"Other listings with the same model, capacity, year and hours: maybe the same"
-" machine listed twice. Check before approving."
+"Other listings with the same model, capacity, year and hours: maybe the same "
+"machine listed twice. Check before approving."
 msgstr ""
 "إعلانات أخرى بنفس الموديل والقدرة والسنة والساعات: ربما نفس المعدة معروضة "
 "مرتين. راجعها قبل الاعتماد."
@@ -25035,8 +24999,8 @@ msgstr ""
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_product_template_leaders_rent
 msgid ""
-"The platform's number for this rental machine, used on rental papers and the"
-" asset log."
+"The platform's number for this rental machine, used on rental papers and the "
+"asset log."
 msgstr "رقم المنصة لهذه المعدة المؤجرة، يُستخدم في أوراق الإيجار وسجل الأصل."
 
 #. module: leaders_marketplace
@@ -25125,8 +25089,8 @@ msgid ""
 "The vendors who sell this product, with their price, fulfillment and state. "
 "The Buy Box winner is the offer the website shows first."
 msgstr ""
-"الموردون الذين يبيعون هذا المنتج بأسعارهم وطريقة التوصيل وحالة العرض. الفائز"
-" بالـ Buy Box هو العرض الذي يظهر أولًا على الموقع."
+"الموردون الذين يبيعون هذا المنتج بأسعارهم وطريقة التوصيل وحالة العرض. الفائز "
+"بالـ Buy Box هو العرض الذي يظهر أولًا على الموقع."
 
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_product_template_service_page
@@ -25134,8 +25098,8 @@ msgid ""
 "A subcategory of Services gives the service a tile on the home page and its "
 "link; the Services category itself lists it without a tile."
 msgstr ""
-"الفئة الفرعية تحت الخدمات تعطي الخدمة بطاقة في الصفحة الرئيسية ورابطها؛ وفئة"
-" الخدمات نفسها تعرضها بدون بطاقة."
+"الفئة الفرعية تحت الخدمات تعطي الخدمة بطاقة في الصفحة الرئيسية ورابطها؛ وفئة "
+"الخدمات نفسها تعرضها بدون بطاقة."
 
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_product_template_service_page
@@ -25171,8 +25135,7 @@ msgstr "الموظف الذي يصله مهمة متابعة مع كل طلب ج
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_product_template_service_page
 msgid ""
-"A square, single-colour icon (SVG or PNG) shown at 36 px on the service "
-"card."
+"A square, single-colour icon (SVG or PNG) shown at 36 px on the service card."
 msgstr ""
 "أيقونة مربعة بلون واحد (SVG أو PNG) تظهر بحجم 36 بكسل على بطاقة الخدمة."
 
@@ -25272,15 +25235,15 @@ msgstr "لوحة الطلب"
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_product_template_leaders_catalog
 msgid ""
 "Other names people use for this product, separated by commas, in Arabic or "
-"English (for example: diesel genset, مولد ديزل). For a spare part, also "
-"write here the numbers of the same part at other makers (for example LF3349,"
-" P550162); the part's own number goes in the product name. Search on the "
+"English (for example: diesel genset, مولد ديزل). For a spare part, also write"
+" here the numbers of the same part at other makers (for example LF3349, "
+"P550162); the part's own number goes in the product name. Search on the "
 "website also looks here. Optional, not shown to the customer."
 msgstr ""
-"أسماء أخرى يُعرف بها المنتج، مفصولة بفواصل، بالعربي أو الإنجليزي (مثل: "
-"diesel genset، مولد ديزل). لقطع الغيار اكتب هنا أيضًا أرقام نفس القطعة عند "
-"شركات أخرى (مثل LF3349، P550162)، أما رقم القطعة نفسه فيُكتب في اسم المنتج. "
-"البحث على الموقع يبحث فيها أيضًا. اختياري ولا يظهر للعميل."
+"أسماء أخرى يُعرف بها المنتج، مفصولة بفواصل، بالعربي أو الإنجليزي (مثل: diesel"
+" genset، مولد ديزل). لقطع الغيار اكتب هنا أيضًا أرقام نفس القطعة عند شركات "
+"أخرى (مثل LF3349، P550162)، أما رقم القطعة نفسه فيُكتب في اسم المنتج. البحث "
+"على الموقع يبحث فيها أيضًا. اختياري ولا يظهر للعميل."
 
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_product_template_leaders_catalog
@@ -25295,11 +25258,11 @@ msgstr "ابدأ ببريدك الإلكتروني، وسنرسل لك رمزً�
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.vendor_apply_email
 msgid ""
-"Already have an account with this email? Your application is filed with that"
-" account, and it becomes your seller account once approved."
+"Already have an account with this email? Your application is filed with that "
+"account, and it becomes your seller account once approved."
 msgstr ""
-"عندك حساب بهذا البريد؟ سيُقدَّم طلبك بهذا الحساب، ويصبح حساب البائع الخاص بك"
-" بعد الموافقة."
+"عندك حساب بهذا البريد؟ سيُقدَّم طلبك بهذا الحساب، ويصبح حساب البائع الخاص بك "
+"بعد الموافقة."
 
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.vendor_apply_email
@@ -25392,8 +25355,8 @@ msgstr "هذا الحساب معطّل. تواصل معنا لتقديم الط�
 #. odoo-python
 #: code:addons/leaders_marketplace/controllers/vendor_apply.py:0
 msgid ""
-"Account created by the vendor application form after the email was confirmed"
-" with a code."
+"Account created by the vendor application form after the email was confirmed "
+"with a code."
 msgstr "تم إنشاء الحساب من نموذج طلب البيع بعد تأكيد البريد الإلكتروني برمز."
 
 #. module: leaders_marketplace
@@ -25439,8 +25402,8 @@ msgstr "اختر الفئة"
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_product_form
 msgid ""
-"The marketplace reviews these before the product goes live. The fields shown"
-" depend on the category and the condition."
+"The marketplace reviews these before the product goes live. The fields shown "
+"depend on the category and the condition."
 msgstr ""
 "تراجع المنصة هذه البيانات قبل نشر المنتج. الحقول الظاهرة تعتمد على الفئة "
 "والحالة."
@@ -25476,8 +25439,8 @@ msgid ""
 "<i class=\"fa fa-search\" aria-hidden=\"true\"/> A used or refurbished "
 "product is inspected by the platform before it is published on the website."
 msgstr ""
-"<i class=\"fa fa-search\" aria-hidden=\"true\"/> المنتج المستعمل أو المجدَّد"
-" تفحصه المنصة أولًا قبل نشره على الموقع."
+"<i class=\"fa fa-search\" aria-hidden=\"true\"/> المنتج المستعمل أو المجدَّد "
+"تفحصه المنصة أولًا قبل نشره على الموقع."
 
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_product_form
@@ -25598,8 +25561,8 @@ msgstr "<i class=\"fa fa-lock\" aria-hidden=\"true\"/> إرسال للمراجع
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_product_form
 msgid ""
-"<i class=\"fa fa-check-circle\" aria-hidden=\"true\"/> Every required detail"
-" is filled in. The product is ready for review."
+"<i class=\"fa fa-check-circle\" aria-hidden=\"true\"/> Every required detail "
+"is filled in. The product is ready for review."
 msgstr ""
 "<i class=\"fa fa-check-circle\" aria-hidden=\"true\"/> كل البيانات المطلوبة "
 "مكتملة. المنتج جاهز للمراجعة."
@@ -25665,9 +25628,9 @@ msgstr "الموافقة التلقائية على الموردين"
 #. module: leaders_marketplace
 #: model:ir.model.fields,help:leaders_marketplace.field_res_config_settings__marketplace_vendor_instant_activation
 msgid ""
-"On: a vendor application from the website is approved the moment it is sent,"
-" and the vendor can start at once; the documents are reviewed afterwards and"
-" every product still waits for approval. Off: the application waits in "
+"On: a vendor application from the website is approved the moment it is sent, "
+"and the vendor can start at once; the documents are reviewed afterwards and "
+"every product still waits for approval. Off: the application waits in "
 "Marketplace > Vendor Applications until staff approves it."
 msgstr ""
 "مفعّل: يُقبل طلب المورد من الموقع لحظة إرساله ويبدأ المورد فورًا، وتُراجع "
@@ -25692,8 +25655,8 @@ msgstr "تاريخ النشر"
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_product_template_marketplace_base
 msgid ""
-"<i class=\"fa fa-building-o\" aria-hidden=\"true\"/> A platform product: "
-"sold by the platform itself, not by a vendor."
+"<i class=\"fa fa-building-o\" aria-hidden=\"true\"/> A platform product: sold"
+" by the platform itself, not by a vendor."
 msgstr ""
 "<i class=\"fa fa-building-o\" aria-hidden=\"true\"/> منتج المنصة: تبيعه "
 "المنصة نفسها، وليس مورّدًا."
@@ -25701,11 +25664,11 @@ msgstr ""
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_product_template_marketplace_base
 msgid ""
-"The vendor who listed this product on the portal, or the seller of its first"
-" offer. Open it to see the vendor's file."
+"The vendor who listed this product on the portal, or the seller of its first "
+"offer. Open it to see the vendor's file."
 msgstr ""
-"المورّد الذي أدرج هذا المنتج من البوابة، أو بائع أول عرض عليه. افتحه لترى "
-"ملف المورّد."
+"المورّد الذي أدرج هذا المنتج من البوابة، أو بائع أول عرض عليه. افتحه لترى ملف"
+" المورّد."
 
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_product_form
@@ -25735,8 +25698,7 @@ msgstr "اسم الفئة"
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_public_category_marketplace_form
 msgid ""
 "The name on the website menu, the category card and the filters. Write the "
-"Arabic name, then the English one with the language button next to the "
-"field."
+"Arabic name, then the English one with the language button next to the field."
 msgstr ""
 "الاسم في قائمة الموقع وبطاقة الفئة والفلاتر. اكتب الاسم بالعربية، ثم "
 "بالإنجليزية من زر اللغة بجانب الحقل."
@@ -25762,8 +25724,8 @@ msgid ""
 "ordered (spare parts go to the cart, equipment is ordered with a request). "
 "Empty on a subcategory: it follows its main category."
 msgstr ""
-"معدة أو قطعة غيار: يحدد حقول المنتج وطريقة طلبه (قطع الغيار تُضاف إلى السلة،"
-" والمعدات تُطلب بطلب). إن تُرك فارغًا في الفئة الفرعية فإنها تتبع فئتها "
+"معدة أو قطعة غيار: يحدد حقول المنتج وطريقة طلبه (قطع الغيار تُضاف إلى السلة، "
+"والمعدات تُطلب بطلب). إن تُرك فارغًا في الفئة الفرعية فإنها تتبع فئتها "
 "الرئيسية."
 
 #. module: leaders_marketplace
@@ -25799,8 +25761,8 @@ msgstr "الإعدادات"
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_public_category_marketplace_form
 msgid ""
-"The short text under the category name on the website card. Write the Arabic"
-" text, then the English one with the language button."
+"The short text under the category name on the website card. Write the Arabic "
+"text, then the English one with the language button."
 msgstr ""
 "النص القصير تحت اسم الفئة على بطاقتها في الموقع. اكتب النص بالعربية، ثم "
 "بالإنجليزية من زر اللغة."
@@ -25808,8 +25770,7 @@ msgstr ""
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_public_category_marketplace_form
 msgid ""
-"Off: the products of this category are offered for rent only, never for "
-"sale."
+"Off: the products of this category are offered for rent only, never for sale."
 msgstr "غير مفعّل: تُعرض منتجات هذه الفئة للإيجار فقط، ولا تُباع."
 
 #. module: leaders_marketplace
@@ -25856,8 +25817,8 @@ msgstr "قسم الموقع"
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_public_category_marketplace_form
 msgid ""
-"Main categories only: the section of the website they open (power, "
-"equipment, parts, services)."
+"Main categories only: the section of the website they open (power, equipment,"
+" parts, services)."
 msgstr ""
 "للفئات الرئيسية فقط: قسم الموقع الذي تفتحه (الطاقة، المعدات، قطع الغيار، "
 "الخدمات)."
@@ -25892,8 +25853,8 @@ msgstr "الرابط (تلقائي)"
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_public_category_marketplace_form
 msgid ""
-"The category address on the website, made from its name (English or Arabic)."
-" It cannot be typed."
+"The category address on the website, made from its name (English or Arabic). "
+"It cannot be typed."
 msgstr ""
 "عنوان الفئة في الموقع، يُنشأ من اسمها (بالإنجليزية أو العربية). لا يمكن "
 "كتابته يدويًا."
@@ -25909,8 +25870,8 @@ msgid ""
 "The picture of the service tile in the Services section of the home page. "
 "Used when the service's category has no picture of its own."
 msgstr ""
-"صورة بطاقة الخدمة في قسم الخدمات بالصفحة الرئيسية. تُستخدم عندما لا تكون "
-"لفئة الخدمة صورة خاصة بها."
+"صورة بطاقة الخدمة في قسم الخدمات بالصفحة الرئيسية. تُستخدم عندما لا تكون لفئة"
+" الخدمة صورة خاصة بها."
 
 #. module: leaders_marketplace
 #: model:ir.actions.act_window,name:leaders_marketplace.action_site_partner
@@ -25956,8 +25917,8 @@ msgid ""
 "or larger. Upload its normal colours: the website shows every logo in one "
 "colour itself."
 msgstr ""
-"شعار أفقي بخلفية شفافة، SVG أو PNG، بمقاس 240x108 بكسل أو أكبر. ارفعه "
-"بألوانه الأصلية: الموقع يعرض كل الشعارات بلون واحد بنفسه."
+"شعار أفقي بخلفية شفافة، SVG أو PNG، بمقاس 240x108 بكسل أو أكبر. ارفعه بألوانه"
+" الأصلية: الموقع يعرض كل الشعارات بلون واحد بنفسه."
 
 #. module: leaders_marketplace
 #: model:ir.model.fields,help:leaders_marketplace.field_leaders_site_partner__website
@@ -25984,16 +25945,16 @@ msgid ""
 "follows the name until the product is published, then it stays so shared "
 "links keep working. It cannot be typed."
 msgstr ""
-"رابط المنتج في الموقع (/products/slug). يُنشأ تلقائيًا من الماركة والموديل "
-"أو من الاسم (العربي يُكتب بحروف لاتينية). يتغير مع الاسم حتى يُنشر المنتج، "
-"ثم يثبت حتى تظل الروابط المشتركة تعمل. لا يمكن كتابته يدويًا."
+"رابط المنتج في الموقع (/products/slug). يُنشأ تلقائيًا من الماركة والموديل أو"
+" من الاسم (العربي يُكتب بحروف لاتينية). يتغير مع الاسم حتى يُنشر المنتج، ثم "
+"يثبت حتى تظل الروابط المشتركة تعمل. لا يمكن كتابته يدويًا."
 
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_product_template_service_page
 msgid ""
-"The link of the service page (/services/slug): its services category's link,"
-" or made from its name. It cannot be typed, so links and customers' requests"
-" keep working."
+"The link of the service page (/services/slug): its services category's link, "
+"or made from its name. It cannot be typed, so links and customers' requests "
+"keep working."
 msgstr ""
 "رابط صفحة الخدمة (/services/slug): رابط فئة الخدمة، أو يُنشأ من اسمها. لا "
 "يمكن كتابته يدويًا، حتى تظل الروابط وطلبات العملاء تعمل."
@@ -26066,8 +26027,8 @@ msgstr ""
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.res_config_settings_view_form_marketplace
 msgid ""
-"Off: rent requests stay with the platform, which rents the machine in its "
-"own name. On: the vendor who owns the machine also sees them in the vendor "
+"Off: rent requests stay with the platform, which rents the machine in its own"
+" name. On: the vendor who owns the machine also sees them in the vendor "
 "portal."
 msgstr ""
 "مغلق: تبقى طلبات الإيجار لدى المنصة التي تؤجّر المعدة باسمها. مفتوح: يراها "
@@ -26100,8 +26061,8 @@ msgstr "المنتجات مخفية (انتهى الاشتراك)"
 #: model:ir.model.fields,help:leaders_marketplace.field_res_partner__leaders_subscription_until
 #: model:ir.model.fields,help:leaders_marketplace.field_res_users__leaders_subscription_until
 msgid ""
-"Subscription vendors: the last day their subscription covers. The day after,"
-" their products leave the website until the date is extended. Empty: no end "
+"Subscription vendors: the last day their subscription covers. The day after, "
+"their products leave the website until the date is extended. Empty: no end "
 "date."
 msgstr ""
 "مورّدو الاشتراك: آخر يوم يغطيه اشتراكهم. في اليوم التالي تختفي منتجاتهم من "
@@ -26146,8 +26107,8 @@ msgstr "أيام السماح بعد الانتهاء"
 #. module: leaders_marketplace
 #: model:ir.model.fields,help:leaders_marketplace.field_res_config_settings__marketplace_free_period_months
 msgid ""
-"How long a newly approved vendor sells for free. It counts from the "
-"approval; vendors already approved keep their date."
+"How long a newly approved vendor sells for free. It counts from the approval;"
+" vendors already approved keep their date."
 msgstr ""
 "مدة بيع المورّد المعتمد حديثًا مجانًا، وتُحسب من تاريخ الاعتماد؛ ويحتفظ "
 "المورّدون المعتمدون سابقًا بتاريخهم."
@@ -26169,12 +26130,12 @@ msgstr "الفترة المجانية وأيام السماح"
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.res_config_settings_view_form_marketplace
 msgid ""
-"How long a new vendor sells for free, and how many days the products stay on"
-" the website after a subscription or a free period ends before they are "
+"How long a new vendor sells for free, and how many days the products stay on "
+"the website after a subscription or a free period ends before they are "
 "hidden."
 msgstr ""
-"مدة بيع المورّد الجديد مجانًا، وعدد الأيام التي تبقى فيها المنتجات على "
-"الموقع بعد انتهاء الاشتراك أو الفترة المجانية قبل إخفائها."
+"مدة بيع المورّد الجديد مجانًا، وعدد الأيام التي تبقى فيها المنتجات على الموقع"
+" بعد انتهاء الاشتراك أو الفترة المجانية قبل إخفائها."
 
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_welcome
@@ -26184,11 +26145,11 @@ msgstr "أهلًا بك! اختر طريقة البيع"
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_welcome
 msgid ""
-"Your account is approved. Pick one of the three ways below; you can change "
-"it later from Contract model."
+"Your account is approved. Pick one of the three ways below; you can change it"
+" later from Contract model."
 msgstr ""
-"تم اعتماد حسابك. اختر إحدى الطرق الثلاث أدناه، ويمكنك تغييرها لاحقًا من صفحة"
-" نموذج التعاقد."
+"تم اعتماد حسابك. اختر إحدى الطرق الثلاث أدناه، ويمكنك تغييرها لاحقًا من صفحة "
+"نموذج التعاقد."
 
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_welcome
@@ -26260,8 +26221,8 @@ msgid ""
 "<span class=\"lm-welcome-badge\"><i class=\"fa fa-check-circle\"/> Your "
 "seller account is approved</span>"
 msgstr ""
-"<span class=\"lm-welcome-badge\"><i class=\"fa fa-check-circle\"/> تم اعتماد"
-" حسابك كمورّد</span>"
+"<span class=\"lm-welcome-badge\"><i class=\"fa fa-check-circle\"/> تم اعتماد "
+"حسابك كمورّد</span>"
 
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_welcome
@@ -26334,8 +26295,7 @@ msgstr "<i class=\"fa fa-check\"/> تصلك الطلبات مباشرة"
 
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_welcome
-msgid ""
-"<i class=\"fa fa-check\"/> Choose commission or subscription before it ends"
+msgid "<i class=\"fa fa-check\"/> Choose commission or subscription before it ends"
 msgstr "<i class=\"fa fa-check\"/> اختر العمولة أو الاشتراك قبل انتهائها"
 
 #. module: leaders_marketplace
@@ -26371,8 +26331,7 @@ msgstr "طلبات المعدات"
 msgid ""
 "Purchase and quote requests on your machines. Open a quote request to send "
 "your price."
-msgstr ""
-"طلبات الشراء وعروض الأسعار على معداتك. افتح طلب عرض السعر لإرسال سعرك."
+msgstr "طلبات الشراء وعروض الأسعار على معداتك. افتح طلب عرض السعر لإرسال سعرك."
 
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_equipment_requests
@@ -26547,8 +26506,7 @@ msgstr "تاريخ تسعير المورّد"
 msgid ""
 "The seller of the machine: the offer the buyer picked, else the vendor who "
 "listed the product."
-msgstr ""
-"بائع المعدة: العرض الذي اختاره المشتري، وإلا المورّد الذي أدرج المنتج."
+msgstr "بائع المعدة: العرض الذي اختاره المشتري، وإلا المورّد الذي أدرج المنتج."
 
 #. module: leaders_marketplace
 #: model:ir.model.fields,help:leaders_marketplace.field_leaders_customer_request__vendor_quote_price
@@ -26609,8 +26567,8 @@ msgstr "لديك تعديل في انتظار المراجعة."
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_product_form
 msgid ""
-"This product is published, so every change waits for the platform's "
-"approval. Until then the website, and this form, show the published values."
+"This product is published, so every change waits for the platform's approval."
+" Until then the website, and this form, show the published values."
 msgstr ""
 "هذا المنتج منشور، لذلك ينتظر كل تعديل موافقة المنصة. وحتى ذلك الحين يعرض "
 "الموقع وهذا النموذج القيم المنشورة."
@@ -26681,8 +26639,8 @@ msgstr "اختر فئة فرعية للمنتج."
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_order_detail
 msgid ""
-"<span class=\"d-block small\">You sell on a commission: the platform handles"
-" the buyer for you.</span>"
+"<span class=\"d-block small\">You sell on a commission: the platform handles "
+"the buyer for you.</span>"
 msgstr ""
 "<span class=\"d-block small\">أنت تبيع بالعمولة: المنصة تتولى المشتري "
 "عنك.</span>"
@@ -26951,19 +26909,19 @@ msgstr "اشتراكات المورّدين"
 #. module: leaders_marketplace
 #: model:ir.actions.act_window,help:leaders_marketplace.action_leaders_subscription_plan
 msgid ""
-"<p>The plans a subscription vendor picks from: the period, how many products"
-" and the price.</p>"
+"<p>The plans a subscription vendor picks from: the period, how many products "
+"and the price.</p>"
 msgstr ""
 "<p>الباقات التي يختار منها مورّد الاشتراك: المدة وعدد المنتجات والسعر.</p>"
 
 #. module: leaders_marketplace
 #: model:ir.actions.act_window,help:leaders_marketplace.action_leaders_subscription_order
 msgid ""
-"<p>The plans vendors picked. Open one and press \"Payment received\" once "
-"the vendor paid: their subscription runs one more period.</p>"
+"<p>The plans vendors picked. Open one and press \"Payment received\" once the"
+" vendor paid: their subscription runs one more period.</p>"
 msgstr ""
-"<p>الباقات التي اختارها المورّدون. افتح أيًا منها واضغط «تم استلام الدفع» "
-"بعد أن يدفع المورّد، فيُمدَّد اشتراكه مدة أخرى.</p>"
+"<p>الباقات التي اختارها المورّدون. افتح أيًا منها واضغط «تم استلام الدفع» بعد"
+" أن يدفع المورّد، فيُمدَّد اشتراكه مدة أخرى.</p>"
 
 #. module: leaders_marketplace
 #. odoo-python
@@ -26975,8 +26933,7 @@ msgstr "اختر إحدى الباقات."
 #. odoo-python
 #: code:addons/leaders_marketplace/models/subscription_plan.py:0
 msgid ""
-"Subscription %(plan)s paid: your products stay on the website until "
-"%(date)s."
+"Subscription %(plan)s paid: your products stay on the website until %(date)s."
 msgstr "تم دفع الاشتراك %(plan)s: تبقى منتجاتك على الموقع حتى %(date)s."
 
 #. module: leaders_marketplace
@@ -26986,8 +26943,8 @@ msgid ""
 "Plan %(plan)s chosen. Pay %(price)s to the platform; your subscription is "
 "extended once the payment is confirmed."
 msgstr ""
-"تم اختيار الباقة %(plan)s. ادفع %(price)s للمنصة، ويُمدَّد اشتراكك بعد تأكيد"
-" الدفع."
+"تم اختيار الباقة %(plan)s. ادفع %(price)s للمنصة، ويُمدَّد اشتراكك بعد تأكيد "
+"الدفع."
 
 #. module: leaders_marketplace
 #: model:leaders.subscription.plan,note:leaders_marketplace.subscription_plan_monthly
@@ -27022,8 +26979,8 @@ msgstr "منتجات بلا حد لسنة كاملة"
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_dashboard
 msgid ""
-"<i class=\"fa fa-eye-slash\" aria-hidden=\"true\"/> Your products are hidden"
-" from the website."
+"<i class=\"fa fa-eye-slash\" aria-hidden=\"true\"/> Your products are hidden "
+"from the website."
 msgstr "<i class=\"fa fa-eye-slash\" aria-hidden=\"true\"/> منتجاتك مخفية من الموقع."
 
 #. module: leaders_marketplace
@@ -27106,8 +27063,8 @@ msgid ""
 "No fee up front: your products show under the platform's name and the "
 "platform takes a share of each sale."
 msgstr ""
-"بدون رسوم مقدّمة: تظهر منتجاتك باسم المنصة وتحصل المنصة على نسبة من كل عملية"
-" بيع."
+"بدون رسوم مقدّمة: تظهر منتجاتك باسم المنصة وتحصل المنصة على نسبة من كل عملية "
+"بيع."
 
 #. module: leaders_marketplace
 #: model:ir.model.fields,field_description:leaders_marketplace.field_res_config_settings__marketplace_subscription_remind_days
@@ -27117,8 +27074,8 @@ msgstr "التنبيه قبل الانتهاء (بالأيام)"
 #. module: leaders_marketplace
 #: model:ir.model.fields,help:leaders_marketplace.field_res_config_settings__marketplace_subscription_remind_days
 msgid ""
-"How many days before a subscription ends the vendor is reminded (email and a"
-" notice on the vendor dashboard)."
+"How many days before a subscription ends the vendor is reminded (email and a "
+"notice on the vendor dashboard)."
 msgstr ""
 "عدد الأيام قبل انتهاء الاشتراك التي يُنبَّه فيها المورّد (بريد إلكتروني "
 "وتنبيه في لوحة المورّد)."
@@ -27128,8 +27085,8 @@ msgstr ""
 #: code:addons/leaders_marketplace/models/vendor_contract.py:0
 msgid ""
 "Your subscription ends on %(date)s. Renew it from your vendor portal "
-"(Contract model) so your products stay on the website, or ask to switch to a"
-" commission."
+"(Contract model) so your products stay on the website, or ask to switch to a "
+"commission."
 msgstr ""
 "ينتهي اشتراكك في %(date)s. جدّده من بوابة المورّد (نموذج التعاقد) لتبقى "
 "منتجاتك على الموقع، أو اطلب التحويل إلى العمولة."
@@ -27281,8 +27238,8 @@ msgid ""
 "Services you offer yourself with your machines, like your own delivery. The "
 "buyer sees them on the product and you agree the price with the buyer."
 msgstr ""
-"خدمات تقدمها بنفسك مع معداتك، مثل التوصيل الخاص بك. يراها المشتري على المنتج"
-" وتتفق معه على السعر."
+"خدمات تقدمها بنفسك مع معداتك، مثل التوصيل الخاص بك. يراها المشتري على المنتج "
+"وتتفق معه على السعر."
 
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_own_services
@@ -27422,8 +27379,7 @@ msgstr "لا توجد في هذا الطلب خدمات لك لتسعيرها."
 msgid ""
 "The vendor priced his services: %(price)s %(currency)s. The buyer pays him "
 "directly."
-msgstr ""
-"سعّر المورّد خدماته: %(price)s %(currency)s. يدفعها المشتري له مباشرة."
+msgstr "سعّر المورّد خدماته: %(price)s %(currency)s. يدفعها المشتري له مباشرة."
 
 #. module: leaders_marketplace
 #: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_customer_request__vendor_services_amount
@@ -27489,8 +27445,8 @@ msgstr "يرى المشتري هذا السعر على الموقع ويدفعه
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_equipment_request
 msgid ""
-"The buyer also asked for services that are priced separately. The request is"
-" confirmed when the buyer pays for them."
+"The buyer also asked for services that are priced separately. The request is "
+"confirmed when the buyer pays for them."
 msgstr ""
 "طلب المشتري أيضًا خدمات تُسعَّر بشكل منفصل. يتأكد الطلب عندما يدفع المشتري "
 "ثمنها."
@@ -27516,8 +27472,8 @@ msgstr "المشتري يقبل"
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_equipment_request
 msgid ""
-"<i class=\"fa fa-clock-o\"/> Your price is saved. The offer goes to the "
-"buyer once the other services are priced."
+"<i class=\"fa fa-clock-o\"/> Your price is saved. The offer goes to the buyer"
+" once the other services are priced."
 msgstr ""
 "<i class=\"fa fa-clock-o\"/> تم حفظ سعرك. يصل العرض إلى المشتري بعد تسعير "
 "بقية الخدمات."
@@ -27562,8 +27518,7 @@ msgstr "لا يمكن تسعير إيجار هذا الطلب الآن."
 #. module: leaders_marketplace
 #. odoo-python
 #: code:addons/leaders_marketplace/models/equipment_vendor.py:0
-msgid ""
-"The vendor priced the rental: %(price)s %(currency)s for %(days)s days."
+msgid "The vendor priced the rental: %(price)s %(currency)s for %(days)s days."
 msgstr "سعّر المورّد الإيجار: %(price)s %(currency)s لمدة %(days)s يومًا."
 
 #. module: leaders_marketplace
@@ -27798,13 +27753,13 @@ msgstr "أندرويد"
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.res_config_settings_view_form_marketplace
 msgid ""
-"Customers, vendors and the back office get a push on their phones (Firebase)"
-" for the events that already send an email, even while the app is closed. "
-"Each event keeps its own on/off setting and the customer's preferences."
+"Customers, vendors and the back office get a push on their phones (Firebase) "
+"for the events that already send an email, even while the app is closed. Each"
+" event keeps its own on/off setting and the customer's preferences."
 msgstr ""
 "يصل العملاء والمورّدون والإدارة إشعار على هواتفهم (Firebase) للأحداث التي "
-"ترسل إيميلًا بالفعل، حتى والتطبيق مغلق. وكل حدث يحتفظ بإعداد تشغيله وتفضيلات"
-" العميل."
+"ترسل إيميلًا بالفعل، حتى والتطبيق مغلق. وكل حدث يحتفظ بإعداد تشغيله وتفضيلات "
+"العميل."
 
 #. module: leaders_marketplace
 #: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_push_message__data
@@ -27865,8 +27820,8 @@ msgid ""
 "through the same services list. Never the same as a product, a category or "
 "another service."
 msgstr ""
-"اسمها في الموقع، مثل رابط الخدمة: تُطلب مع الماكينة من نفس قائمة الخدمات. لا"
-" يتكرر مع منتج أو فئة أو خدمة أخرى."
+"اسمها في الموقع، مثل رابط الخدمة: تُطلب مع الماكينة من نفس قائمة الخدمات. لا "
+"يتكرر مع منتج أو فئة أو خدمة أخرى."
 
 #. module: leaders_marketplace
 #: model:ir.model.fields,help:leaders_marketplace.field_leaders_push_message__data
@@ -27913,8 +27868,8 @@ msgstr "أسماء الخدمات المطلوبة التي تسعّرها ال�
 #. module: leaders_marketplace
 #: model:ir.model.fields,help:leaders_marketplace.field_leaders_customer_request__equipment_vendor_service_names
 msgid ""
-"Names of the asked services the vendor does himself; the price is agreed "
-"with the buyer."
+"Names of the asked services the vendor does himself; the price is agreed with"
+" the buyer."
 msgstr ""
 "أسماء الخدمات المطلوبة التي ينفذها المورد بنفسه؛ والسعر يُتفق عليه مع "
 "المشتري."
@@ -28113,8 +28068,7 @@ msgstr "الخدمات المطلوبة التي تسعّرها المنصة و�
 
 #. module: leaders_marketplace
 #: model:ir.model.fields,help:leaders_marketplace.field_leaders_customer_request__equipment_vendor_services
-msgid ""
-"The asked services the vendor does himself: not priced by the platform."
+msgid "The asked services the vendor does himself: not priced by the platform."
 msgstr "الخدمات المطلوبة التي ينفذها المورد بنفسه: لا تسعّرها المنصة."
 
 #. module: leaders_marketplace
@@ -28167,8 +28121,8 @@ msgstr ""
 #. module: leaders_marketplace
 #: model_terms:ir.actions.act_window,help:leaders_marketplace.action_leaders_subscription_plan
 msgid ""
-"The plans a subscription vendor picks from: the period, how many products "
-"and the price."
+"The plans a subscription vendor picks from: the period, how many products and"
+" the price."
 msgstr "الخطط التي يختار منها مورد الاشتراك: المدة وعدد المنتجات والسعر."
 
 #. module: leaders_marketplace
@@ -28177,8 +28131,8 @@ msgid ""
 "The plans vendors picked. Open one and press \"Payment received\" once the "
 "vendor paid: their subscription runs one more period."
 msgstr ""
-"الخطط التي اختارها الموردون. افتح واحدة واضغط \"تم استلام الدفع\" بعد أن "
-"يدفع المورد: يستمر اشتراكه فترة إضافية."
+"الخطط التي اختارها الموردون. افتح واحدة واضغط \"تم استلام الدفع\" بعد أن يدفع"
+" المورد: يستمر اشتراكه فترة إضافية."
 
 #. module: leaders_marketplace
 #: model:ir.model.fields,help:leaders_marketplace.field_leaders_customer_request__vendor_rent_total
@@ -28205,8 +28159,8 @@ msgstr "تعذّر إرسال الاختبار: %s"
 #: model:ir.model.fields,help:leaders_marketplace.field_res_partner__leaders_contract_onboarded
 #: model:ir.model.fields,help:leaders_marketplace.field_res_users__leaders_contract_onboarded
 msgid ""
-"The vendor passed the welcome page where a new vendor picks the free period,"
-" a commission or a subscription. Until then the vendor dashboard opens that "
+"The vendor passed the welcome page where a new vendor picks the free period, "
+"a commission or a subscription. Until then the vendor dashboard opens that "
 "page first."
 msgstr ""
 "اجتاز المورد صفحة الترحيب التي يختار فيها المورد الجديد الفترة المجانية أو "
@@ -28280,8 +28234,8 @@ msgstr "بخدمات"
 #. module: leaders_marketplace
 #: model:ir.model.fields,help:leaders_marketplace.field_leaders_customer_request__vendor_services_amount
 msgid ""
-"Written by the vendor for the services he does himself. The buyer pays it to"
-" the vendor directly; the platform does not collect it."
+"Written by the vendor for the services he does himself. The buyer pays it to "
+"the vendor directly; the platform does not collect it."
 msgstr ""
 "يكتبه المورد للخدمات التي ينفذها بنفسه. يدفعه المشتري للمورد مباشرة؛ ولا "
 "تحصّله المنصة."
@@ -29040,8 +28994,8 @@ msgstr "صفحة المتجر: تُنشأ عند الموافقة على الخ�
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_own_service
 msgid ""
-"The page on the website keeps its current text until the marketplace "
-"approves your change."
+"The page on the website keeps its current text until the marketplace approves"
+" your change."
 msgstr "تبقى الصفحة على الموقع بنصها الحالي حتى توافق المنصة على تعديلك."
 
 #. module: leaders_marketplace
@@ -29085,8 +29039,8 @@ msgid ""
 "sends it; once you approve it, it is a service page of the website and its "
 "requests go to the vendor."
 msgstr ""
-"الخدمات التي يقدّمها الموردون. يكتبها المورّد في بوابته ويرسلها؛ وبعد "
-"موافقتك تصبح صفحة خدمة على الموقع وتذهب طلباتها إلى المورّد."
+"الخدمات التي يقدّمها الموردون. يكتبها المورّد في بوابته ويرسلها؛ وبعد موافقتك"
+" تصبح صفحة خدمة على الموقع وتذهب طلباتها إلى المورّد."
 
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_leaders_vendor_service_form
@@ -29109,8 +29063,8 @@ msgstr "المورّد صاحب هذه الخدمة: طلبات الصفحة ط�
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_leaders_vendor_service_form
 msgid ""
-"This is a change of a service that is already on the website. The page keeps"
-" its text until you approve."
+"This is a change of a service that is already on the website. The page keeps "
+"its text until you approve."
 msgstr "هذا تعديل على خدمة منشورة بالفعل. تبقى الصفحة بنصها حتى توافق."
 
 #. module: leaders_marketplace
@@ -29172,11 +29126,11 @@ msgstr "تم رفض خدمتك {{ object.name }}"
 #. module: leaders_marketplace
 #: model:mail.template,subject:leaders_marketplace.mail_template_item_request_received
 msgid ""
-"{{ ('استلمنا طلبك ' + object.name) if object.request_locale == 'ar' else "
-"('We received your product request ' + object.name) }}"
+"{{ ('استلمنا طلبك ' + object.name) if object.request_locale == 'ar' else ('We"
+" received your product request ' + object.name) }}"
 msgstr ""
-"{{ ('استلمنا طلبك ' + object.name) if object.request_locale == 'ar' else "
-"('We received your product request ' + object.name) }}"
+"{{ ('استلمنا طلبك ' + object.name) if object.request_locale == 'ar' else ('We"
+" received your product request ' + object.name) }}"
 
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_own_service
@@ -29245,8 +29199,8 @@ msgstr "هي خدمة التوصيل"
 #. module: leaders_marketplace
 #: model:ir.model.fields,help:leaders_marketplace.field_product_template__leaders_service_is_delivery
 msgid ""
-"The service is the delivery itself. Chosen with spare parts it adds nothing:"
-" the shipping of the order already covers it, so it is never charged twice."
+"The service is the delivery itself. Chosen with spare parts it adds nothing: "
+"the shipping of the order already covers it, so it is never charged twice."
 msgstr ""
 "الخدمة هي التوصيل نفسه. عند اختيارها مع قطع الغيار لا تضيف شيئاً: شحن الطلب "
 "يغطيها، فلا تُحاسَب مرتين."
@@ -29557,8 +29511,8 @@ msgstr "وقت الاستجابة (بالساعات)"
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_provide_services
 msgid ""
 "Say which of the platform's services (inspection, installation, "
-"maintenance...) you carry out. Once the marketplace approves it, you show on"
-" the providers page of the service and customers can choose you. Their "
+"maintenance...) you carry out. Once the marketplace approves it, you show on "
+"the providers page of the service and customers can choose you. Their "
 "requests come to you."
 msgstr ""
 "حدّد أي خدمات المنصة (فحص، تركيب، صيانة...) تنفذها. بعد موافقة السوق عليها "
@@ -29603,8 +29557,7 @@ msgstr "خدمات المنصة التي أقدمها"
 #. module: leaders_marketplace
 #: model:ir.model.fields,help:leaders_marketplace.field_leaders_service_provider__logo
 msgid ""
-"Shown on the card. Empty: the vendor's logo (the company's for the "
-"platform)."
+"Shown on the card. Empty: the vendor's logo (the company's for the platform)."
 msgstr "يظهر على البطاقة. فارغ: شعار المورد (وشعار الشركة للمنصة)."
 
 #. module: leaders_marketplace
@@ -29661,8 +29614,7 @@ msgstr "الملاحظة تحت معلومات اللوحة، عن كيفية ت
 
 #. module: leaders_marketplace
 #: model:ir.model.fields,help:leaders_marketplace.field_leaders_inbox_entry__reference
-msgid ""
-"The number the customer knows (SF-1042); empty when the event has none."
+msgid "The number the customer knows (SF-1042); empty when the event has none."
 msgstr "الرقم الذي يعرفه العميل (SF-1042)؛ فارغ إذا لم يكن للحدث رقم."
 
 #. module: leaders_marketplace
@@ -29698,11 +29650,11 @@ msgstr "مقدّم الخدمة يغطي كل المحافظات."
 #. module: leaders_marketplace
 #: model:ir.model.fields,help:leaders_marketplace.field_leaders_customer_request__service_provider_id
 msgid ""
-"The provider the customer picked for this service: a vendor's request is "
-"his, the platform's stays with the platform."
+"The provider the customer picked for this service: a vendor's request is his,"
+" the platform's stays with the platform."
 msgstr ""
-"مقدّم الخدمة الذي اختاره العميل لهذه الخدمة: طلب المورد يكون له، وطلب المنصة"
-" يبقى عندها."
+"مقدّم الخدمة الذي اختاره العميل لهذه الخدمة: طلب المورد يكون له، وطلب المنصة "
+"يبقى عندها."
 
 #. module: leaders_marketplace
 #: code:addons/leaders_marketplace/controllers/portal.py:0
@@ -29773,8 +29725,8 @@ msgstr "من"
 #. module: leaders_marketplace
 #: model_terms:ir.actions.act_window,help:leaders_marketplace.action_service_provider
 msgid ""
-"Who carries a service out: the platform itself, and the vendors who chose "
-"one of the platform's services. A vendor's offer waits here for approval."
+"Who carries a service out: the platform itself, and the vendors who chose one"
+" of the platform's services. A vendor's offer waits here for approval."
 msgstr ""
 "من ينفذ الخدمة: المنصة نفسها والموردون الذين اختاروا إحدى خدمات المنصة. عرض "
 "المورد ينتظر الموافقة هنا."
@@ -29800,8 +29752,8 @@ msgid ""
 "You sell under the platform's name, so you are not listed by name on the "
 "providers page. The requests of your services still come to the platform."
 msgstr ""
-"أنت تبيع باسم المنصة، فلا يظهر اسمك في صفحة مقدمي الخدمة. وتبقى طلبات خدماتك"
-" تصل إلى المنصة."
+"أنت تبيع باسم المنصة، فلا يظهر اسمك في صفحة مقدمي الخدمة. وتبقى طلبات خدماتك "
+"تصل إلى المنصة."
 
 #. module: leaders_marketplace
 #: model:mail.template,subject:leaders_marketplace.mail_template_vendor_provider_rejected
@@ -29827,8 +29779,8 @@ msgstr "name@example.com"
 #: model_terms:ir.actions.act_window,help:leaders_marketplace.action_analytics_snapshot
 msgid ""
 "A report on the equipment market, built every Monday from Spark Fu's own "
-"data. Reword the sentences if you wish, then publish it: the newest "
-"published one is what the website shows."
+"data. Reword the sentences if you wish, then publish it: the newest published"
+" one is what the website shows."
 msgstr ""
 "تقرير عن سوق المعدات يُبنى كل اثنين من بيانات سبارك فو نفسها. عدّل الجمل إن "
 "أردت ثم انشره: آخر تقرير منشور هو ما يعرضه الموقع."
@@ -30139,11 +30091,11 @@ msgstr "نهاية الفترة"
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_analytics_snapshot_form
 msgid ""
-"<strong>What is this?</strong> A report on the equipment market, built every"
-" Monday from Spark Fu's own data."
+"<strong>What is this?</strong> A report on the equipment market, built every "
+"Monday from Spark Fu's own data."
 msgstr ""
-"<strong>ما هذا؟</strong> تقرير عن سوق المعدات يُبنى كل اثنين من بيانات سبارك"
-" فو نفسها."
+"<strong>ما هذا؟</strong> تقرير عن سوق المعدات يُبنى كل اثنين من بيانات سبارك "
+"فو نفسها."
 
 #. module: leaders_marketplace
 #: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_analytics_snapshot__summary_html
@@ -30203,7 +30155,335 @@ msgstr ""
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_analytics_snapshot_form
 msgid ""
-"This report is live on the website. Press <strong>Unpublish</strong> to take"
-" it off."
+"This report is live on the website. Press <strong>Unpublish</strong> to take "
+"it off."
 msgstr ""
 "هذا التقرير منشور على الموقع. اضغط <strong>ألغِ النشر</strong> لإزالته."
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_analytics_snapshot__details_html
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_analytics_snapshot_form
+msgid "Full numbers"
+msgstr "كل الأرقام"
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_product_form
+msgid "Search models"
+msgstr "ابحث في الموديلات"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,field_description:leaders_marketplace.field_res_config_settings__marketplace_rent_single_price
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.res_config_settings_view_form_marketplace
+msgid "One price for rental products"
+msgstr "سعر واحد لمنتجات الإيجار"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,help:leaders_marketplace.field_res_config_settings__marketplace_rent_single_price
+msgid ""
+"Off (default): the vendor form asks for a sale price and a rent price. On: a "
+"product offered for rent only asks the rent price per day, and carries no "
+"sale price (the storefront sends rentPrice, not price)."
+msgstr ""
+"متوقف (الافتراضي): نموذج المورد يطلب سعر بيع وسعر إيجار. مفعّل: المنتج "
+"المعروض للإيجار يطلب سعر الإيجار اليومي فقط وليس له سعر بيع (الواجهة ترسل "
+"rentPrice وليس price)."
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.res_config_settings_view_form_marketplace
+msgid ""
+"Off (default): the vendor form asks for a sale price and a rent price. On: a "
+"product offered for rent only asks the rent price per day and has no sale "
+"price. Turn it on when the storefront shows the rent price on the cards."
+msgstr ""
+"متوقف (الافتراضي): نموذج المورد يطلب سعر بيع وسعر إيجار. مفعّل: المنتج "
+"المعروض للإيجار يطلب سعر الإيجار اليومي فقط وليس له سعر بيع. فعّله عندما تعرض"
+" الواجهة سعر الإيجار على البطاقات."
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_vendor_import_wizard_form
+msgid "1. Who and what"
+msgstr "١. لمن وماذا"
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_vendor_import_wizard_form
+msgid "2. Template"
+msgstr "٢. القالب"
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_vendor_import_wizard_form
+msgid "3. The filled sheet"
+msgstr "٣. الملف بعد تعبئته"
+
+#. module: leaders_marketplace
+#. odoo-python
+#: code:addons/leaders_marketplace/models/vendor_import_wizard.py:0
+msgid "Choose the filled sheet to upload."
+msgstr "اختر الملف المعبّأ لرفعه."
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_vendor_import_form
+msgid "Confirm and import"
+msgstr "تأكيد والاستيراد"
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_vendor_import_wizard_form
+msgid "Download the template"
+msgstr "تنزيل القالب"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_vendor_import_wizard__file
+msgid "Filled sheet"
+msgstr "الملف المعبّأ"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_vendor_import_wizard__template_format
+msgid "Template format"
+msgstr "صيغة القالب"
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_vendor_import_form
+msgid ""
+"Import the valid rows for this vendor now? The rows with errors are skipped."
+msgstr ""
+"استيراد الصفوف الصحيحة لهذا المورد الآن؟ الصفوف التي بها أخطاء يتم تخطيها."
+
+#. module: leaders_marketplace
+#: model:ir.actions.act_window,name:leaders_marketplace.action_vendor_import_wizard
+#: model:ir.ui.menu,name:leaders_marketplace.menu_vendor_import_wizard
+msgid "Upload a Sheet for a Vendor"
+msgstr "رفع ملف لمورد"
+
+#. module: leaders_marketplace
+#: model:ir.model,name:leaders_marketplace.model_leaders_vendor_import_wizard
+msgid "Upload a product sheet for a vendor"
+msgstr "رفع ملف منتجات لمورد"
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_vendor_import_wizard_form
+msgid "Upload a sheet for a vendor"
+msgstr "رفع ملف لمورد"
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_vendor_import_wizard_form
+msgid "Upload and check the file"
+msgstr "رفع الملف وفحصه"
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_vendor_import_form
+msgid "Validate the file"
+msgstr "فحص الملف"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_vendor_import_wizard__kind
+msgid "What the sheet contains"
+msgstr "محتوى الملف"
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_vendor_import_wizard_form
+msgid ""
+"When a vendor sends his product sheet to you, upload it here for him. Pick "
+"the vendor and the kind of sheet, download the same template he gets in his "
+"portal, fill it, then upload it. The file is checked first; you confirm the "
+"import on the next screen."
+msgstr ""
+"عندما يرسل لك المورد ملف منتجاته، ارفعه هنا بدلًا منه. اختر المورد ونوع "
+"الملف، ونزّل نفس القالب الذي يحصل عليه في بوابته، واملأه ثم ارفعه. يُفحص "
+"الملف أولًا، وتؤكد الاستيراد في الشاشة التالية."
+
+#. module: leaders_marketplace
+#: model:ir.model.fields.selection,name:leaders_marketplace.selection__res_partner__leaders_publisher_mode__auto
+msgid "According to the contract"
+msgstr "حسب العقد"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields.selection,name:leaders_marketplace.selection__product_template__leaders_publisher_mode__auto
+msgid "According to the vendor"
+msgstr "حسب المورد"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,field_description:leaders_marketplace.field_product_product__leaders_publisher_mode
+#: model:ir.model.fields,field_description:leaders_marketplace.field_product_template__leaders_publisher_mode
+#: model:ir.model.fields,field_description:leaders_marketplace.field_res_partner__leaders_publisher_mode
+#: model:ir.model.fields,field_description:leaders_marketplace.field_res_users__leaders_publisher_mode
+msgid "Publisher on the website"
+msgstr "الناشر على الموقع"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,field_description:leaders_marketplace.field_product_product__leaders_publisher_name
+#: model:ir.model.fields,field_description:leaders_marketplace.field_product_template__leaders_publisher_name
+msgid "Shown on the website as"
+msgstr "يظهر على الموقع باسم"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields.selection,name:leaders_marketplace.selection__product_template__leaders_publisher_mode__platform
+#: model:ir.model.fields.selection,name:leaders_marketplace.selection__res_partner__leaders_publisher_mode__platform
+msgid "Spark Fu"
+msgstr "سبارك فو"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields.selection,name:leaders_marketplace.selection__product_template__leaders_publisher_mode__vendor
+#: model:ir.model.fields.selection,name:leaders_marketplace.selection__res_partner__leaders_publisher_mode__vendor
+msgid "The vendor"
+msgstr "المورد"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,help:leaders_marketplace.field_product_product__leaders_publisher_mode
+#: model:ir.model.fields,help:leaders_marketplace.field_product_template__leaders_publisher_mode
+msgid ""
+"Who the website shows as the seller of this product. According to the vendor:"
+" the vendor's own setting, else its contract (commission: the platform, "
+"subscription: the vendor). Set it here to change it for this product only."
+msgstr ""
+"من يعرضه الموقع كبائع لهذا المنتج. حسب المورد: إعداد المورد نفسه، وإلا عقده "
+"(العمولة: المنصة، الاشتراك: المورد). غيّره هنا ليتغير لهذا المنتج وحده."
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,help:leaders_marketplace.field_res_partner__leaders_publisher_mode
+#: model:ir.model.fields,help:leaders_marketplace.field_res_users__leaders_publisher_mode
+msgid ""
+"Who the website shows as the seller of this vendor's products. According to "
+"the contract: a commission vendor sells under the platform's name and a "
+"subscription vendor under its own. A product can override this."
+msgstr ""
+"من يعرضه الموقع كبائع لمنتجات هذا المورد. حسب العقد: مورد العمولة يبيع باسم "
+"المنصة ومورد الاشتراك باسمه. ويمكن للمنتج أن يغيّر ذلك."
+
+#. module: leaders_marketplace
+#. odoo-python
+#: code:addons/leaders_marketplace/models/product.py:0
+msgid "%(vendor)s sent the product %(product)s for review."
+msgstr "أرسل %(vendor)s المنتج %(product)s للمراجعة."
+
+#. module: leaders_marketplace
+#. odoo-python
+#: code:addons/leaders_marketplace/models/product.py:0
+msgid "%s product(s) published."
+msgstr "تم نشر %s منتج."
+
+#. module: leaders_marketplace
+#. odoo-python
+#: code:addons/leaders_marketplace/models/product.py:0
+msgid "A product waits for your review"
+msgstr "منتج ينتظر مراجعتك"
+
+#. module: leaders_marketplace
+#: model_terms:ir.actions.act_window,help:leaders_marketplace.action_marketplace_products_to_review
+msgid ""
+"Every product a vendor sends for review, from any category, appears here."
+msgstr "كل منتج يرسله مورد للمراجعة، من أي فئة، يظهر هنا."
+
+#. module: leaders_marketplace
+#. odoo-python
+#: code:addons/leaders_marketplace/models/product.py:0
+msgid "Not published:"
+msgstr "لم يُنشر:"
+
+#. module: leaders_marketplace
+#: model_terms:ir.actions.act_window,help:leaders_marketplace.action_marketplace_products_to_review
+msgid "Nothing waits for review"
+msgstr "لا شيء ينتظر المراجعة"
+
+#. module: leaders_marketplace
+#. odoo-python
+#: code:addons/leaders_marketplace/models/product.py:0
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_product_template_marketplace_list
+msgid "Publish selected"
+msgstr "نشر المحدد"
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_product_template_marketplace_list
+msgid ""
+"Publish the selected products that wait for review? A product that is not "
+"ready is skipped and named."
+msgstr ""
+"نشر المنتجات المحددة التي تنتظر المراجعة؟ المنتج غير الجاهز يُتخطى ويُذكر "
+"اسمه."
+
+#. module: leaders_marketplace
+#. odoo-python
+#: code:addons/leaders_marketplace/models/product.py:0
+msgid "it is not waiting for review"
+msgstr "لا ينتظر المراجعة"
+
+#. module: leaders_marketplace
+#. odoo-python
+#: code:addons/leaders_marketplace/models/catalog_spec.py:0
+msgid "The category %s accepts new products only: the condition is set to New."
+msgstr "الفئة %s تقبل المنتجات الجديدة فقط: تم ضبط الحالة على جديد."
+
+#. module: leaders_marketplace
+#. odoo-python
+#: code:addons/leaders_marketplace/models/catalog_spec.py:0
+msgid "The category %s cannot be rented: the product is set for sale."
+msgstr "الفئة %s لا تقبل الإيجار: تم ضبط المنتج للبيع."
+
+#. module: leaders_marketplace
+#. odoo-python
+#: code:addons/leaders_marketplace/models/catalog_spec.py:0
+msgid "The category does not allow this"
+msgstr "الفئة لا تسمح بهذا"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,field_description:leaders_marketplace.field_product_product__leaders_inspection_billed
+#: model:ir.model.fields,field_description:leaders_marketplace.field_product_template__leaders_inspection_billed
+msgid "Inspection billed to the vendor"
+msgstr "تمت محاسبة الفحص على المورد"
+
+#. module: leaders_marketplace
+#. odoo-python
+#: code:addons/leaders_marketplace/models/inspection_fee.py:0
+msgid "Inspection cost %(amount)s billed to %(vendor)s (%(ref)s)."
+msgstr "تمت محاسبة تكلفة الفحص %(amount)s على %(vendor)s (%(ref)s)."
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,field_description:leaders_marketplace.field_res_config_settings__marketplace_inspection_separate
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.res_config_settings_view_form_marketplace
+msgid "Inspection cost billed to the vendor"
+msgstr "محاسبة تكلفة الفحص على المورد"
+
+#. module: leaders_marketplace
+#. odoo-python
+#: code:addons/leaders_marketplace/models/inspection_fee.py:0
+msgid "Inspection of %s"
+msgstr "فحص %s"
+
+#. module: leaders_marketplace
+#. odoo-python
+#: code:addons/leaders_marketplace/models/inspection_fee.py:0
+msgid "Inspection of the listing"
+msgstr "فحص الإعلان"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,help:leaders_marketplace.field_product_product__leaders_inspection_billed
+#: model:ir.model.fields,help:leaders_marketplace.field_product_template__leaders_inspection_billed
+msgid ""
+"The inspection cost was already billed to the vendor (when the marketplace "
+"bills it separately)."
+msgstr ""
+"تمت محاسبة تكلفة الفحص على المورد بالفعل (عندما تحاسب السوق الفحص بشكل "
+"منفصل)."
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,help:leaders_marketplace.field_res_config_settings__marketplace_inspection_separate
+msgid ""
+"Off (default): the inspection cost is added to the price the buyer sees, so "
+"the vendor gets it back when the product sells. On: the price stays the "
+"vendor's own, and the inspection cost is billed to the vendor when the "
+"inspection matches the listing (deducted from the settlement or on an "
+"invoice, as chosen below)."
+msgstr ""
+"متوقف (الافتراضي): تُضاف تكلفة الفحص إلى السعر الذي يراه المشتري، فيستردها "
+"المورد عند بيع المنتج. مفعّل: يبقى السعر سعر المورد نفسه، وتُحاسَب تكلفة "
+"الفحص على المورد عندما يطابق الفحص الإعلان (تُخصم من التسوية أو بفاتورة حسب "
+"الاختيار أدناه)."
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.res_config_settings_view_form_marketplace
+msgid ""
+"Off (default): the inspection cost is added to the price the buyer sees. On: "
+"the price stays the vendor's own and the inspection cost is billed to the "
+"vendor when the inspection matches the listing."
+msgstr ""
+"متوقف (الافتراضي): تُضاف تكلفة الفحص إلى السعر الذي يراه المشتري. مفعّل: يبقى"
+" السعر سعر المورد نفسه وتُحاسَب تكلفة الفحص على المورد عندما يطابق الفحص "
+"الإعلان."
