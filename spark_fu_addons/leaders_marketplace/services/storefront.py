@@ -899,6 +899,14 @@ class Storefront:
                     "labelKey": categ.leaders_slug, "productCount": total, "tone": TONES.get(group, "soft"),
                     "parentSlug": categ.parent_id._leaders_top().leaders_slug if categ.parent_id else None}
             tile["name"] = tile_names.get(categ.id) or categ.name
+            if group != "services":
+                # what can be done in the category; a parent offers what any of its subcategories offers
+                children = self.Category.search([("parent_id", "=", categ.id), ("leaders_hidden", "=", False),
+                                                 ("leaders_slug", "!=", False)])
+                rules = [c._leaders_effective() for c in children] or [categ._leaders_effective()]
+                tile["availableFor"] = [code for code, field in (("buy", "leaders_can_buy"), ("rent", "leaders_can_rent"))
+                                        if any(r[field] for r in rules)]
+                tile["acceptsUsed"] = any(r.leaders_accepts_used for r in rules)
             if categ.leaders_description:
                 tile["description"] = categ.leaders_description
             if categ.image_1920:
