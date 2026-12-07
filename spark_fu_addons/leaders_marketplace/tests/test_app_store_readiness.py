@@ -3,6 +3,7 @@ rent listing, and ``sort`` / facets with ``featured=true``."""
 import base64
 import json
 
+from odoo.exceptions import ValidationError
 from odoo.tests import tagged
 from odoo.tests.common import HttpCase
 
@@ -202,3 +203,23 @@ class TestAppStoreReadiness(HttpCase):
         self.assertEqual(self.plain.leaders_model_ids, one)
         self.plain.leaders_model_id = False
         self.assertFalse(self.plain.leaders_model_ids)
+
+    # ------------------------------------------------------------------ category rules and one price (BUG-01002/01009)
+    def test_categories_say_what_can_be_done_in_them(self):
+        self.gen.write({"leaders_can_buy": True, "leaders_can_rent": False, "leaders_accepts_used": False})
+        self.env.flush_all()
+        tiles = {c["slug"]: c for c in self.call("GET", "/categories")[1]}
+        self.assertEqual((tiles["generators"]["availableFor"], tiles["generators"]["acceptsUsed"]), (["buy"], False))
+        self.gen.write({"leaders_can_buy": False, "leaders_can_rent": True})
+        self.env.flush_all()
+        tiles = {c["slug"]: c for c in self.call("GET", "/categories")[1]}
+        self.assertEqual(tiles["generators"]["availableFor"], ["rent"])
+        self.assertIn("rent", tiles["power-solutions"]["availableFor"])  # the parent offers what a child offers
+        self.assertNotIn("availableFor", tiles["services"])
+
+    def test_a_rental_without_a_daily_price_is_not_published(self):
+        with self.assertRaises(ValidationError):
+            self.rentable.leaders_rent_price_day = 0
+        self.plain.write({"marketplace_state": "draft", "is_published": False})
+        self.plain.leaders_rentable = True
+        self.assertIn("Rent per day is required for a rentable product.", self.plain._leaders_listing_problems())
