@@ -30487,3 +30487,23 @@ msgstr ""
 "متوقف (الافتراضي): تُضاف تكلفة الفحص إلى السعر الذي يراه المشتري. مفعّل: يبقى"
 " السعر سعر المورد نفسه وتُحاسَب تكلفة الفحص على المورد عندما يطابق الفحص "
 "الإعلان."
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_product_form
+msgid "Another model (not in the list)"
+msgstr "موديل آخر (غير موجود في القائمة)"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,field_description:leaders_marketplace.field_product_product__leaders_model_ids model:ir.model.fields,field_description:leaders_marketplace.field_product_template__leaders_model_ids
+msgid "Models"
+msgstr "الموديلات"
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_product_form
+msgid "Tick every model of this machine."
+msgstr "علّم على كل موديلات هذه المعدة."
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_product_template_leaders_catalog
+msgid "The models or families of the machine (for example P110-5), one or more, from the list of its brand's models. Used in search, and they link the spare parts that fit this machine. Required for equipment."
+msgstr "موديلات أو عائلات المعدة (مثل P110-5)، موديل واحد أو أكثر، من قائمة موديلات ماركتها. تُستخدم في البحث وتربط قطع الغيار المناسبة لهذه المعدة. مطلوبة للمعدات."

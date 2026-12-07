@@ -447,9 +447,16 @@
                         <div data-lm-spec="equipment" class="mt-4">
                             <h3 class="h6 fw-bold mb-3"><i class="fa fa-truck" aria-hidden="true"/> Equipment</h3>
                             <div class="row g-3">
-                                <div class="col-12 col-md-4 lm-form-field"><label class="form-label" for="lm_sp_model">Model</label>
-                                    <select class="form-select" id="lm_sp_model" name="leaders_model_id"><option value="" disabled="disabled" hidden="hidden" t-att-selected="not (st and st.leaders_model_id)">Choose a model</option><option t-foreach="spec_models" t-as="mo" t-att-value="mo.id" t-att-data-brand="mo.brand_id.id or ''" t-att-selected="st and st.leaders_model_id == mo" t-esc="mo.display_name"/><option value="__other__">Other (type it)</option></select>
-                                    <input class="form-control mt-2 d-none" id="lm_sp_model_other" name="leaders_model_other" maxlength="64" placeholder="Model name" aria-label="Model name"/></div>
+                                <div class="col-12 lm-form-field"><label class="form-label" for="lm_sp_model_search">Model</label>
+                                    <input class="form-control form-control-sm mb-2" type="search" id="lm_sp_model_search" placeholder="Search models" aria-label="Search models" autocomplete="off"/>
+                                    <div class="border rounded p-2 overflow-auto" id="lm_sp_models" style="max-height: 240px;" role="group" aria-label="Model">
+                                        <div class="form-check" t-foreach="spec_models" t-as="mo" data-lm-eqmodel="1" t-att-data-brand="mo.brand_id.id or ''">
+                                            <input class="form-check-input" type="checkbox" t-att-id="'lm_sp_model_%s' % mo.id" name="leaders_model_ids" t-att-value="mo.id" t-att-checked="'checked' if st and (mo in st.leaders_model_ids or mo == st.leaders_model_id) else None"/>
+                                            <label class="form-check-label" t-att-for="'lm_sp_model_%s' % mo.id" t-esc="mo.display_name"/>
+                                        </div>
+                                    </div>
+                                    <div class="form-text">Tick every model of this machine.</div>
+                                    <input class="form-control mt-2" id="lm_sp_model_other" name="leaders_model_other" maxlength="64" placeholder="Another model (not in the list)" aria-label="Another model (not in the list)"/></div>
                                 <div class="col-6 col-md-4 lm-form-field"><label class="form-label" for="lm_sp_capacity">Capacity / power</label>
                                     <input class="form-control" id="lm_sp_capacity" type="number" min="0" step="0.01" name="leaders_capacity" t-att-value="st and st.leaders_capacity or ''"/></div>
                                 <div class="col-6 col-md-4 lm-form-field"><label class="form-label" for="lm_sp_unit">Capacity unit</label>

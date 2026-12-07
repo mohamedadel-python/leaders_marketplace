@@ -194,7 +194,8 @@ class LeadersEquipmentModel(models.Model):
     name = fields.Char(required=True, index=True)
     brand_id = fields.Many2one("leaders.brand", help="Maker of the machine; parts name it as 'Brand Model' in compatibility.")
     key = fields.Char(compute="_compute_key", store=True, index=True)
-    equipment_ids = fields.One2many("product.template", "leaders_model_id")
+    equipment_ids = fields.Many2many(
+        "product.template", "leaders_tmpl_model_rel", "model_id", "template_id", string="Equipment")
     part_ids = fields.Many2many(
         "product.template", "leaders_part_model_rel", "model_id", "template_id", string="Compatible Parts")
     equipment_count = fields.Integer(compute="_compute_counts")
@@ -389,7 +390,10 @@ class ProductTemplate(models.Model):
     leaders_condition = fields.Selection(CONDITIONS, string="Condition", index=True)
     leaders_warranty_months = fields.Integer("Warranty (months)")
     # equipment
+    # a machine may have several models; leaders_model_id is the main one (the first), kept in step with the list
     leaders_model_id = fields.Many2one("leaders.equipment.model", string="Model", index=True)
+    leaders_model_ids = fields.Many2many(
+        "leaders.equipment.model", "leaders_tmpl_model_rel", "template_id", "model_id", string="Models")
     leaders_capacity = fields.Float("Capacity / power")
     leaders_capacity_unit = fields.Selection(CAPACITY_UNITS, string="Capacity unit")
     leaders_energy_id = fields.Many2one("leaders.energy.source", string="Energy source", index=True, ondelete="restrict")
@@ -527,7 +531,7 @@ class ProductTemplate(models.Model):
         return super().action_marketplace_approve()
 
     @api.depends("name", "description_sale", "description_ecommerce", "default_code", "leaders_part_number",
-                 "leaders_alt_numbers", "leaders_similar_names", "leaders_model_id.name", "leaders_brand_id.name", "leaders_engine",
+                 "leaders_alt_numbers", "leaders_similar_names", "leaders_model_id.name", "leaders_model_ids.name", "leaders_brand_id.name", "leaders_engine",
                  "leaders_engine_size", "leaders_prime_power", "leaders_capacity", "leaders_capacity_unit",
                  "leaders_energy_id", "leaders_hours", "leaders_condition", "leaders_city", "leaders_warranty_months",
                  "leaders_specs", "leaders_tag_ids.name", "leaders_compatible_model_ids.name",
@@ -545,6 +549,7 @@ class ProductTemplate(models.Model):
                      tmpl.leaders_model_id.name, tmpl.leaders_brand_id.name, tmpl.leaders_engine,
                      tmpl.leaders_specs]
             parts += tmpl.leaders_tag_ids.mapped("name") + tmpl.leaders_compatible_model_ids.mapped("name")
+            parts += (tmpl.leaders_model_ids - tmpl.leaders_model_id).mapped("name")
             for lang in langs:
                 rec = tmpl.with_context(lang=lang)
                 parts += [rec.name, rec.description_sale, html2plaintext(rec.description_ecommerce or "")]
@@ -591,9 +596,24 @@ class ProductTemplate(models.Model):
         return slug
 
     def _leaders_sync_model_brand(self):
-        for tmpl in self.filtered(lambda t: t.leaders_model_id and t.leaders_brand_id):
-            if not tmpl.leaders_model_id.brand_id:
-                tmpl.leaders_model_id.sudo().brand_id = tmpl.leaders_brand_id
+        for tmpl in self.filtered("leaders_brand_id"):
+            (tmpl.leaders_model_id | tmpl.leaders_model_ids).filtered(
+                lambda m: not m.brand_id).sudo().brand_id = tmpl.leaders_brand_id
+
+    def _leaders_sync_models(self, from_list):
+        """Keep the main model and the list of models in step, after one of them was written.
+
+        ``from_list``: the list was written, so the main model follows it (it stays when still listed, else the
+        first). Otherwise only the main model was written (an import, a single choice): the list follows it.
+        """
+        for tmpl in self.sudo():
+            main, models_ = tmpl.leaders_model_id, tmpl.leaders_model_ids
+            if main and main in models_ or not main and not models_:
+                continue
+            if from_list:
+                tmpl.write({"leaders_model_id": models_[:1].id})
+            else:
+                tmpl.write({"leaders_model_ids": [(6, 0, main.ids)]})
 
     @api.model_create_multi
     def create(self, vals_list):
@@ -609,6 +629,9 @@ class ProductTemplate(models.Model):
             elif "leaders_serial" in vals:
                 vals["leaders_serial"] = False   # several blanks must not collide on the unique index
         records = super().create(vals_list)
+        for record, vals in zip(records, vals_list):
+            if "leaders_model_ids" in vals or "leaders_model_id" in vals:
+                record._leaders_sync_models(from_list=not vals.get("leaders_model_id"))
         records._leaders_after_save()
         return records
 
@@ -620,7 +643,10 @@ class ProductTemplate(models.Model):
         if "leaders_inspection_exempt" in vals:
             vals["leaders_inspection_exempt_by"] = self.env.user.id if vals["leaders_inspection_exempt"] else False
         result = super().write(vals)
-        if {"leaders_brand_id", "leaders_model_id", "public_categ_ids", "name", "leaders_part_number"} & set(vals):
+        if "leaders_model_ids" in vals or "leaders_model_id" in vals:
+            self._leaders_sync_models(from_list="leaders_model_ids" in vals)
+        if {"leaders_brand_id", "leaders_model_id", "leaders_model_ids", "public_categ_ids", "name",
+                "leaders_part_number"} & set(vals):
             self._leaders_after_save(renamed=True)
         return result
 

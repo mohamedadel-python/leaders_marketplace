@@ -6,7 +6,7 @@
  * "refurbished" are offered only when the chosen category accepts them; the inspection notice only when the category
  * also asks for an inspection (data-inspection). Without this file every block shows.
  *
- * Also: "Other" in the brand and model lists opens a text box; the models follow the chosen
+ * Also: "Other" in the brand list opens a text box; the model list follows the chosen
  * brand; a used item is one piece and is inspected before it is published; the rent price
  * shows only for a product offered for rent.
  */
@@ -19,26 +19,23 @@
         }
     }
 
+    // the machine's model list: only the chosen brand's models (and those without a brand yet), narrowed by the
+    // search box; a model of another brand is unticked so it is not sent
     function filterModels(form) {
         var brand = form.querySelector("#lm_sp_brand");
-        var model = form.querySelector("#lm_sp_model");
-        if (!brand || !model) {
-            return;
-        }
-        var chosen = brand.value && brand.value !== "__other__" ? brand.value : "";
-        Array.prototype.forEach.call(model.options, function (option) {
-            var of = option.getAttribute("data-brand");
-            if (of === null) {
-                return; // the placeholder and "Other"
+        var chosen = brand && brand.value && brand.value !== "__other__" ? brand.value : "";
+        var search = form.querySelector("#lm_sp_model_search");
+        var needle = search ? search.value.trim().toLowerCase() : "";
+        form.querySelectorAll("[data-lm-eqmodel]").forEach(function (row) {
+            var of = row.getAttribute("data-brand");
+            var ofBrand = !chosen || !of || of === chosen;
+            var box = row.querySelector("input");
+            if (!ofBrand && box) {
+                box.checked = false;
             }
-            var visible = !chosen || of === chosen;
-            option.hidden = !visible;
-            option.disabled = !visible;
+            var found = !needle || (row.textContent || "").toLowerCase().indexOf(needle) !== -1;
+            row.classList.toggle("d-none", !ofBrand || !found);
         });
-        var selected = model.options[model.selectedIndex];
-        if (selected && selected.disabled && selected.value) {
-            model.value = "";
-        }
     }
 
     // Offer only the options of ``select`` that ``allowed`` ({value: bool}) accepts; when the chosen one is no
@@ -87,8 +84,6 @@
 
         var brand = form.querySelector("#lm_sp_brand");
         toggle(form.querySelector("#lm_sp_brand_other"), brand && brand.value === "__other__");
-        var model = form.querySelector("#lm_sp_model");
-        toggle(form.querySelector("#lm_sp_model_other"), model && model.value === "__other__");
 
         var listing = form.querySelector("#lm_sp_listing");
         toggle(form.querySelector("#lm_sp_rent_wrap"), listing && listing.value === "rent");
@@ -124,12 +119,16 @@
             if (id === "lm_sp_brand") {
                 filterModels(form);
             }
-            if (["lm_pf_categ", "lm_sp_condition", "lm_sp_brand", "lm_sp_model", "lm_sp_listing"].indexOf(id) !== -1) {
+            if (["lm_pf_categ", "lm_sp_condition", "lm_sp_brand", "lm_sp_listing"].indexOf(id) !== -1) {
                 update(form);
             }
         });
         filterModels(form);
         update(form);
+        var modelSearch = form.querySelector("#lm_sp_model_search");
+        if (modelSearch) {
+            modelSearch.addEventListener("input", function () { filterModels(form); });
+        }
         // the spare part's model list: the search box only hides rows (ticked ones are still sent)
         var search = form.querySelector("#lm_sp_compat_search");
         if (search) {

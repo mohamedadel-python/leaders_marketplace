@@ -177,6 +177,19 @@ class TestVendorProductFormReview(TestVendorProductSpec):
         page = self._post(URL, URL, **self._form("SPEC-OTHER3", leaders_brand_id="__other__", leaders_brand_other="")).text
         self.assertIn("Type the brand name", page)
 
+    def test_a_machine_with_several_ticked_models(self):
+        """BUG-01007: the model field is a multiple choice; the first ticked model is the main one."""
+        second = self.env["leaders.equipment.model"].create({"name": "ZZ-SECOND"})
+        form = self._form("SPEC-MULTI")
+        form.pop("leaders_model_id")
+        form["leaders_model_ids"] = [str(self.model.id), str(second.id)]
+        self._post(URL, URL, files=self._photos(), **form)
+        tmpl = self._tmpl("SPEC-MULTI")
+        self.assertEqual(tmpl.leaders_model_ids, self.model | second)
+        self.assertEqual(tmpl.leaders_model_id, self.model)
+        page = self.url_open(URL).text
+        self.assertIn('name="leaders_model_ids"', page)
+
     def test_a_warranty_without_a_provider_is_the_vendors(self):
         data = self._form("SPEC-WARR")
         data.pop("leaders_warranty_provider")

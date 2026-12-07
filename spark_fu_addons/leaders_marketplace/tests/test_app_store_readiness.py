@@ -143,8 +143,31 @@ class TestAppStoreReadiness(HttpCase):
     def test_a_product_for_rent_says_listing_rent(self):
         body = self.call("GET", "/products/%s" % self.rentable.leaders_slug)[1]
         self.assertEqual(body["listing"], "rent")
-        self.assertEqual(body["availableFor"], ["buy", "rent"])  # the category still sells too
+        self.assertEqual(body["availableFor"], ["rent"])  # "for sale or for rent" is one choice: rent only
+        self.assertNotIn("price", body)  # a rental has no sale price, only rentPrice
+        self.assertEqual(body["rentPrice"], 5000)
         self.assertEqual(self.call("GET", "/products/%s" % self.plain.leaders_slug)[1]["listing"], "buy")
+
+    def test_a_product_for_rent_is_not_on_the_buy_tab(self):
+        ids = lambda path: {i["id"] for i in (lambda b: b if isinstance(b, list) else b["items"])(self.call("GET", path)[1])}
+        buy = ids("/products?listing=buy&kind=power&pageSize=48")
+        self.assertNotIn(str(self.rentable.id), buy)
+        self.assertIn(str(self.plain.id), buy)
+        self.assertIn(str(self.rentable.id), ids("/products?listing=rent&kind=power&pageSize=48"))
+        facets = self.call("GET", "/products/filters?listing=buy&kind=power")[1]
+        counts = {x["id"]: x["count"] for x in facets["listings"]}
+        buy_total = self.call("GET", "/products?listing=buy&kind=power")[1]["totalCount"]
+        self.assertEqual(counts["buy"], buy_total)
+
+    def test_equipment_sends_its_source_like_parts_do(self):
+        china = self.env.ref("leaders_marketplace.leaders_source_china")
+        self.plain.leaders_source_id = china
+        self.env.flush_all()
+        body = self.call("GET", "/products/%s" % self.plain.leaders_slug)[1]
+        self.assertEqual(body["sources"], ["chinese"])
+        self.assertEqual(body["source"]["code"], "chinese")
+        original = self.call("GET", "/products/%s" % self.dear.leaders_slug)[1]
+        self.assertNotIn("sources", original)  # Original has no storefront code
 
     def test_featured_honours_sort_and_the_facets_follow_featured(self):
         ids = lambda body: [i["id"] for i in (body if isinstance(body, list) else body["items"])]
@@ -159,3 +182,23 @@ class TestAppStoreReadiness(HttpCase):
         brands = lambda f: {b["value"]: b["count"] for b in f["brands"]}
         self.assertEqual(brands(all_facets), {"BrandA": 2, "BrandB": 2})
         self.assertEqual(brands(featured_facets), {"BrandA": 2})  # only what the featured list shows
+
+    # ------------------------------------------------------------------ a machine with several models (BUG-01007)
+    def test_a_machine_may_have_several_models(self):
+        Model = self.env["leaders.equipment.model"]
+        one, two = Model.create({"name": "MULTI-A"}), Model.create({"name": "MULTI-B"})
+        self.plain.leaders_model_ids = [(6, 0, (one | two).ids)]
+        self.assertEqual(self.plain.leaders_model_id, one)  # the main one follows the list
+        self.assertEqual((one.equipment_count, two.equipment_count), (1, 1))
+        self.assertEqual(two.brand_id, self.plain.leaders_brand_id)
+        self.env.flush_all()
+        body = self.call("GET", "/products/%s" % self.plain.leaders_slug)[1]
+        self.assertEqual((body["model"], body["models"]), ("MULTI-A", ["MULTI-A", "MULTI-B"]))
+        found = self.call("GET", "/products?kind=power&family=MULTI-B&pageSize=48")[1]
+        self.assertEqual([i["id"] for i in (found if isinstance(found, list) else found["items"])], [str(self.plain.id)])
+        self.plain.leaders_model_ids = [(6, 0, two.ids)]
+        self.assertEqual(self.plain.leaders_model_id, two)
+        self.plain.leaders_model_id = one  # an import writes only the one model: the list follows
+        self.assertEqual(self.plain.leaders_model_ids, one)
+        self.plain.leaders_model_id = False
+        self.assertFalse(self.plain.leaders_model_ids)

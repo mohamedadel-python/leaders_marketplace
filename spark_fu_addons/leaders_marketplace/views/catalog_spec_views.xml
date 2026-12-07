@@ -170,9 +170,9 @@
                                    options="{'no_create': True}"
                                    domain="[('id', 'child_of', context.get('lm_section_root')), ('id', '!=', context.get('lm_section_root'))] if context.get('lm_section_root') else []" help="The subcategory of the product (for example Generators, Loaders, Filters). It decides the section of the website, the fields shown below, the filters and the link of the product. Inside a section only that section&#x27;s subcategories are offered. Required."/>
                             <field name="leaders_brand_id" string="Brand" help="The maker of the product, chosen from the brand list (Marketplace &gt; Configuration &gt; Brands). A main filter on the website and part of the search. Required."/>
-                            <field name="leaders_model_id" string="Model (family)" invisible="leaders_field_set == 'part'"
+                            <field name="leaders_model_ids" string="Model (family)" widget="many2many_tags" invisible="leaders_field_set == 'part'"
                                    domain="[('brand_id', 'in', [leaders_brand_id, False])] if leaders_brand_id else []"
-                                   context="{'default_brand_id': leaders_brand_id}" help="The model or family of the machine (for example P110-5), from the list of its brand&#x27;s models. Used in search, and it links the spare parts that fit this machine. Required for equipment."/>
+                                   context="{'default_brand_id': leaders_brand_id}" help="The models or families of the machine (for example P110-5), one or more, from the list of its brand&#x27;s models. Used in search, and they link the spare parts that fit this machine. Required for equipment."/>
                             <field name="leaders_compatible_model_ids" string="Model (family)" widget="many2many_tags"
                                    invisible="leaders_field_set != 'part'" help="The equipment models this part fits, one or more. It powers the &#x27;choose your machine&#x27; filter and the parts suggested with each machine. Required for spare parts."/>
                             <field name="leaders_similar_names" string="Similar names"

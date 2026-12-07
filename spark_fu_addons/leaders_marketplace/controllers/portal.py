@@ -299,19 +299,26 @@ class MarketplacePortal(CustomerPortal):
             brand_id = self._vendor_brand_from_text(post.get("leaders_brand_other"))
             if not brand_id:
                 return {}, _("Type the brand name, or choose a brand from the list.")
-        model_id = record("leaders.equipment.model", "leaders_model_id")
-        if post.get("leaders_model_id") == "__other__":
-            name = (post.get("leaders_model_other") or "").strip()[:64]
-            if not name:
-                return {}, _("Type the model name, or choose a model from the list.")
-            model = env["leaders.equipment.model"].sudo()._leaders_get_or_create([name])[:1]
+        # a machine may have several models: the ticked ones (and the single "leaders_model_id" of older forms)
+        posted = request.httprequest.form.getlist("leaders_model_ids") + [post.get("leaders_model_id")]
+        model_ids = env["leaders.equipment.model"].sudo().browse(
+            list(dict.fromkeys(int(x) for x in posted if str(x or "").isdigit()))).exists().ids
+        other = (post.get("leaders_model_other") or "").strip()[:64]
+        if post.get("leaders_model_id") == "__other__" and not other:
+            return {}, _("Type the model name, or choose a model from the list.")
+        if other:
+            model = env["leaders.equipment.model"].sudo()._leaders_get_or_create([other])[:1]
             if model and brand_id and not model.brand_id:
                 model.brand_id = brand_id
-            model_id = model.id
+            if model and model.id not in model_ids:
+                model_ids.append(model.id)
+        main = tmpl.leaders_model_id.id if tmpl and tmpl.leaders_model_id.id in model_ids else \
+            (model_ids[0] if model_ids else False)
         vals = {
             "leaders_brand_id": brand_id,
             "leaders_source_id": record("leaders.source", "leaders_source_id"),
-            "leaders_model_id": model_id,
+            "leaders_model_id": main,
+            "leaders_model_ids": [(6, 0, model_ids)],
             "leaders_capacity": number("leaders_capacity", float),
             "leaders_year": number("leaders_year", int),
             "leaders_hours": number("leaders_hours", int),

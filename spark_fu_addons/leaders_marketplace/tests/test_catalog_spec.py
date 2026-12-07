@@ -279,9 +279,10 @@ class TestStorefrontApi(HttpCase):
     def test_product_shape_and_price_in_piastres(self):
         status, body = self.get("/products/%s" % self.eq.leaders_slug)
         self.assertEqual(status, 200)
-        self.assertEqual((body["kind"], body["subcategory"], body["price"], body["rentPrice"], body["brand"], body["model"]),
-                         ("power", "generators", 185000000, 200000, "ApiBrand", "API-1"))
-        self.assertEqual(body["availableFor"], ["buy", "rent"])
+        self.assertEqual((body["kind"], body["subcategory"], body["rentPrice"], body["brand"], body["model"]),
+                         ("power", "generators", 200000, "ApiBrand", "API-1"))
+        self.assertNotIn("price", body)  # listed for rent: no sale price
+        self.assertEqual(body["availableFor"], ["rent"])
         self.assertEqual(body["name"], self.eq.name)
         _s, listed = self.get("/products?kind=power")
         self.assertEqual({i["id"]: i["name"] for i in listed["items"]}[str(self.eq.id)], self.eq.name)
@@ -302,7 +303,7 @@ class TestStorefrontApi(HttpCase):
         self.assertEqual((part["kind"], part["sources"], part["specs"]["origin"], part["sku"]),
                          ("part", ["turkish"], "aftermarket", "ZZ1"))
         self.assertIn("ApiBrand API-1", part["specs"]["compatibility"])
-        self.assertNotIn("source", body)  # equipment carries no source block
+        self.assertEqual((body["sources"], body["source"]["code"]), (["chinese"], "chinese"))  # equipment: its country of origin
         self.assertEqual(self.get("/products/nope")[0], 404)
 
     def test_listing_filters_paging_and_validation(self):
@@ -893,6 +894,7 @@ class TestStorefrontBuyListingAndPayment(TestStorefrontApi):
 
     def test_inspection_cost_is_in_the_price_and_included_maintenance_is_free(self):
         env = self.env
+        self.eq.leaders_rentable = False  # a price is for a product for sale; a rental has only its rent
         before = self.eq.leaders_display_price
         self.eq.sudo().leaders_inspection_cost = 1500
         self.assertEqual(self.eq.leaders_display_price, before + 1500)
@@ -912,6 +914,7 @@ class TestStorefrontBuyListingAndPayment(TestStorefrontApi):
 
     def test_inspection_cost_can_be_billed_to_the_vendor_instead_of_the_price(self):
         """BUG-01029: with the setting the price stays the vendor's own and the inspection is billed to the vendor."""
+        self.eq.leaders_rentable = False  # a price is for a product for sale; a rental has only its rent
         self.env.user.groups_id |= self.env.ref("leaders_marketplace.group_marketplace_manager")
         vendor = self.env["res.partner"].create({"name": "Insp Billed Vendor", "is_marketplace_vendor": True})
         self.eq.sudo().write({"marketplace_owner_vendor_id": vendor.id})
@@ -1149,7 +1152,7 @@ class TestStorefrontFilters(HttpCase):
         self.assertEqual(self.group(body, "brands"), {str(self.jcb.id): 1, str(self.esab.id): 1})  # used only
         self.assertEqual(self.group(body, "conditions"), {"new": 0, "used": 1, "refurbished": 0})  # JCB only
         self.assertEqual(self.group(body, "hours"), {"under1000": 0, "from1000": 0, "over5000": 1})
-        self.assertEqual(self.group(body, "listings"), {"buy": 1, "rent": 1})
+        self.assertEqual(self.group(body, "listings"), {"buy": 0, "rent": 1})  # the one machine is for rent: not on Buy
 
     def test_category_id_includes_sub_categories_and_spans_shelves(self):
         self.assertEqual(self.models(categoryId=self.loaders.id), {"FL-1", "FL-2"})

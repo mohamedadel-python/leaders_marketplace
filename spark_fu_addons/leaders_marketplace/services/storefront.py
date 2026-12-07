@@ -121,7 +121,8 @@ class Storefront:
         rentable = t.leaders_rentable
         buyable = eff.leaders_can_buy if subcat else True
         listing = "rent" if rentable else "buy"  # the vendor chose "for sale or for rent"; availableFor says what else
-        available = (["buy"] if buyable else []) + (["rent"] if rentable else [])
+        # "for sale or for rent" is one choice: a product listed for rent is rent-only (no sale price, no Buy tab)
+        available = ["rent"] if rentable else (["buy"] if buyable else [])
         data = {
             "id": str(t.id), "slug": t.leaders_slug or str(t.id), "name": t.name or "",
             "brand": t.leaders_brand_id.name or "",
@@ -130,7 +131,10 @@ class Storefront:
             "inspected": bool(t.leaders_inspected),
             "listedAt": iso(t.marketplace_publish_date or t.create_date),
         }
-        if available != [listing]:
+        if t.leaders_kind != "part" and t.leaders_model_ids:  # a machine may have several; "model" is the main one
+            main = t.leaders_model_id
+            data["models"] = [m.name for m in main | t.leaders_model_ids]
+        if rentable or available != [listing]:
             data["availableFor"] = available
         if t.image_1920:
             data["image"] = self.url("product.template", t.id)
@@ -138,7 +142,7 @@ class Storefront:
             self.url("product.image", i.id) for i in t.product_template_image_ids if i.image_1920]
         if gallery:
             data["gallery"] = gallery
-        if t.leaders_display_price > 0:
+        if t.leaders_display_price > 0 and not rentable:  # a rental has no sale price
             data["price"] = minor(t.leaders_display_price)
         if rentable and t.leaders_rent_price_day:
             # the platform rents it out in its own name, at the vendor's price plus the platform margin
@@ -344,14 +348,15 @@ class Storefront:
         return {r.api_code: r for r in self.env["leaders.source"].sudo().search([("api_code", "!=", False)])}
 
     def _sources(self, t):
-        if t.leaders_kind != "part":
+        if not t.leaders_kind:
             return []
-        # the project guide: one source per product (the single "Source" field); "sources" stays a list
+        # the project guide: one source per product (the single "Source" field); "sources" stays a list.
+        # Spare parts and equipment both have it (equipment: the country of origin)
         return [c for c in t.leaders_source_id.mapped("api_code") if c]
 
     def _source_info(self, t):
-        """``{"code", "label"}`` of the source of a spare part, in the request language; ``None`` otherwise."""
-        if t.leaders_kind != "part" or not t.leaders_source_id:
+        """``{"code", "label"}`` of the source of a product (spare part or equipment), in the request language."""
+        if not t.leaders_kind or not t.leaders_source_id:
             return None
         src = t.leaders_source_id
         code = src.api_code or ("original" if src.is_original else False)
@@ -492,6 +497,7 @@ class Storefront:
             elif listing == "rent":
                 domain.append(("leaders_rentable", "=", True))
             else:
+                domain.append(("leaders_rentable", "=", False))  # a product listed for rent is not on the Buy tab
                 # rent-only categories never appear under "buy"
                 rent_only = self.Category.search([("leaders_slug", "!=", False)]).filtered(
                     lambda c: not c._leaders_effective().leaders_can_buy)
@@ -589,6 +595,7 @@ class Storefront:
         if families:
             model_ids = self._family_ids(families)
             domain += expression.OR([[("leaders_model_id", "in", model_ids)],
+                                     [("leaders_model_ids", "in", model_ids)],
                                      [("leaders_compatible_model_ids", "in", model_ids)]])
         bands = csv_list(params.get("warranty"))
         if bands:
@@ -617,7 +624,7 @@ class Storefront:
     @staticmethod
     def _families(product):
         """The model families a product belongs to: its model (equipment) or the models it fits (parts)."""
-        return product.leaders_model_id or product.leaders_compatible_model_ids
+        return product.leaders_model_id | product.leaders_model_ids or product.leaders_compatible_model_ids
 
     def ordered_ids(self, domain, sort):
         Template = self.Template
@@ -984,8 +991,9 @@ class Storefront:
         named = []
         if tmpl.leaders_brand_id:
             named.append([("leaders_compatible_model_ids.brand_id", "=", tmpl.leaders_brand_id.id)])
-        if tmpl.leaders_model_id:
-            named.append([("leaders_compatible_model_ids", "in", tmpl.leaders_model_id.ids)])
+        machine_models = tmpl.leaders_model_id | tmpl.leaders_model_ids
+        if machine_models:
+            named.append([("leaders_compatible_model_ids", "in", machine_models.ids)])
         if named and len(picked) < limit:
             picked |= self.Template.search(
                 parts + expression.OR(named) + [("id", "not in", picked.ids)], order=order, limit=limit - len(picked))
