@@ -196,10 +196,10 @@
                     </group>
                     <group>
                         <group string="Price and sale">
-                            <field name="list_price" string="Price" widget="monetary" options="{'currency_field': 'currency_id'}" help="The price the customer pays, in the company currency. Empty or zero: the product shows &#x27;request a quote&#x27; instead of a price. A price-range filter on the website."/>
+                            <field name="list_price" string="Price" widget="monetary" options="{'currency_field': 'currency_id'}" invisible="leaders_rentable and leaders_field_set != 'part'" help="The price the customer pays, in the company currency. Empty or zero: the product shows &#x27;request a quote&#x27; instead of a price. A price-range filter on the website."/>
                             <field name="leaders_listing_type" string="For sale or rent" widget="radio"
                                    options="{'horizontal': true}" invisible="leaders_field_set == 'part'" help="Whether the machine is offered for sale or for rent. For rent shows the rental path on the website and needs the rent per day."/>
-                            <field name="leaders_rent_price_day" string="Rent per day" invisible="not leaders_rentable"
+                            <field name="leaders_rent_price_day" string="Price per day" invisible="not leaders_rentable"
                                    required="leaders_rentable" help="The vendor&#x27;s rent price for one day. The website shows it with the platform&#x27;s rent margin added. Required when the machine is for rent."/>
                             <field name="leaders_rentable" invisible="1"/>
                             <field name="qty_available" string="Quantity" readonly="1"
