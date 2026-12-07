@@ -6,7 +6,7 @@ from datetime import timedelta
 import requests
 
 from odoo import _, api, fields, models
-from odoo.exceptions import UserError
+from odoo.exceptions import UserError, ValidationError
 
 from .catalog_spec import USED_LIKE
 
@@ -50,12 +50,21 @@ class ProductTemplateEquipment(models.Model):
         problems = []
         if self.leaders_field_set != "equipment":
             return problems
+        if self.leaders_rentable and not self.leaders_rent_price_day:
+            problems.append(_("Rent per day is required for a rentable product."))
         if self.leaders_warranty_months and not self.leaders_warranty_provider:
             # no warranty is allowed; a warranty with a length needs to say who gives it
             problems.append(_("Warranty: say who provides it, or leave the warranty empty."))
         if self.leaders_condition in USED_LIKE and not (self.leaders_meter_photo and self.leaders_plate_photo):
             problems.append(_("Used equipment needs a photo of the hour meter and of the data plate."))
         return problems
+
+    @api.constrains("leaders_rentable", "leaders_rent_price_day")
+    def _check_leaders_published_rental_has_a_price(self):
+        """A live rental without a daily price would show "price on request" on the website."""
+        for tmpl in self:
+            if tmpl.marketplace_state == "published" and tmpl.leaders_rentable and not tmpl.leaders_rent_price_day:
+                raise ValidationError(_("Rent per day is required for a rentable product."))
 
     def action_marketplace_approve(self):
         missing = ["%s: %s" % (t.display_name, p) for t in self for p in t._leaders_listing_problems()]
