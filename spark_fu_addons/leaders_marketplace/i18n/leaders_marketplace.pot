@@ -28970,3 +28970,8 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_product_template_leaders_catalog
 msgid "The models or families of the machine (for example P110-5), one or more, from the list of its brand's models. Used in search, and they link the spare parts that fit this machine. Required for equipment."
 msgstr ""
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_product_template_leaders_catalog
+msgid "Price per day"
+msgstr ""
