@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="leaders_marketplace.LeadersChat">
+        <div class="o_lm_chat">
+            <div class="o_lm_chat_list" t-ref="list" t-on-scroll="onScroll">
+                <div t-if="state.loaded and !state.messages.length" class="text-muted text-center py-4">No messages yet.</div>
+                <t t-foreach="state.messages" t-as="message" t-key="message.id">
+                    <div t-attf-class="o_lm_chat_row #{message.mine ? 'is_mine' : 'is_other'} #{message.auto ? 'is_auto' : ''}">
+                        <img t-if="!message.auto and message.avatarUrl" class="o_lm_chat_avatar" t-att-src="message.avatarUrl" alt=""/>
+                        <div class="o_lm_chat_bubble">
+                            <div class="o_lm_chat_meta"><span class="o_lm_chat_name" t-esc="message.senderName"/> <span class="o_lm_chat_time" t-esc="time(message.createdAt)"/></div>
+                            <div t-if="message.text" class="o_lm_chat_text" t-esc="message.text"/>
+                            <div t-if="message.files.length" class="o_lm_chat_files">
+                                <t t-foreach="message.files" t-as="file" t-key="file.id">
+                                    <a t-att-href="file.url" target="_blank" class="o_lm_chat_file">
+                                        <img t-if="file.isImage" t-att-src="file.url" class="o_lm_chat_thumb" alt=""/>
+                                        <span t-else="" class="fa fa-paperclip me-1"/>
+                                        <span t-esc="file.name"/> <small class="text-muted" t-esc="size(file.size)"/>
+                                    </a>
+                                </t>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </div>
+            <div t-if="state.loaded and !state.canWrite and state.info" class="o_lm_chat_info alert alert-secondary mb-0" t-esc="state.info"/>
+            <div t-if="state.canWrite" class="o_lm_chat_composer">
+                <div t-if="state.files.length" class="o_lm_chat_chips">
+                    <span t-foreach="state.files" t-as="file" t-key="file_index" class="o_lm_chat_chip">
+                        <span t-esc="file.name"/>
+                        <a href="#" class="fa fa-times ms-1" t-on-click.prevent="() => this.removeFile(file_index)"/>
+                    </span>
+                </div>
+                <div t-if="state.error" class="o_lm_chat_error text-danger" t-esc="state.error"/>
+                <div class="o_lm_chat_box">
+                    <label class="o_lm_chat_attach" title="Attach a file">
+                        <i class="fa fa-paperclip"/>
+                        <input type="file" multiple="multiple" class="d-none" accept=".jpg,.jpeg,.png,.pdf,.doc,.docx,.xls,.xlsx" t-on-change="pickFiles"/>
+                    </label>
+                    <textarea class="o_lm_chat_input form-control" rows="2" t-att-maxlength="maxText" t-model="state.text"
+                              placeholder="Write your message" t-on-keydown="onKeydown"/>
+                    <button type="button" class="btn btn-primary o_lm_chat_send" t-att-disabled="state.sending" t-on-click="send">Send</button>
+                </div>
+                <div class="o_lm_chat_count text-muted"><t t-esc="state.text.length"/> / <t t-esc="maxText"/></div>
+            </div>
+        </div>
+    </t>
+</templates>

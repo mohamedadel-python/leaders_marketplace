@@ -117,6 +117,24 @@ MESSAGES = [
     _lt("This order can no longer be cancelled."),
     _lt("Promo code not found."),
     _lt("This promo code has expired."),
+    # chat
+    _lt("Maximum 1000 characters"),
+    _lt("Up to 5 files in a message"),
+    _lt("Write a message or attach a file."),
+    _lt("The file is larger than 10 MB"),
+    _lt("File type not allowed. Allowed: JPG, PNG, PDF, Word, Excel"),
+    _lt("The file was rejected because it is not safe"),
+    _lt("This chat is closed. Start a new chat with management"),
+    _lt("This product is no longer available. The chat is read-only"),
+    _lt("You cannot write in this chat."),
+    _lt("Too many messages. Wait a minute and try again"),
+    _lt("You cannot write about your own product."),
+    _lt("kind must be admin or product."),
+    _lt("filter must be all, unread or read."),
+    _lt("Must be a message id."),
+    _lt("limit must be between 1 and 100."),
+    _lt("Must be text."),
+    _lt("This offer is not available."),
 ]
 # templates with one %s, matched against the finished English text
 _TEMPLATES = [(re.compile("^%s$" % re.escape(m._source).replace("%s", "(.+?)")), m._source)

@@ -1,0 +1,74 @@
+.o_lm_chat_form {
+    .o_lm_chat_banner {
+        padding: 0.5rem 0.9rem;
+        margin-bottom: 0.75rem;
+        border-radius: 6px;
+        font-weight: 600;
+        color: #fff;
+        background: #6c757d;
+    }
+    &.o_lm_chat_customers .o_lm_chat_banner { background: #1f6feb; }
+    &.o_lm_chat_vendors .o_lm_chat_banner { background: #1a7f5a; }
+    &.o_lm_chat_product_admin .o_lm_chat_banner { background: #c26a00; }
+    &.o_lm_chat_product_vendor .o_lm_chat_banner { background: #6c757d; }
+}
+
+.o_lm_chat {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    background: #fff;
+    overflow: hidden;
+
+    .o_lm_chat_list {
+        display: flex;
+        flex-direction: column;
+        height: 46vh;
+        min-height: 260px;
+        overflow-y: auto;
+        padding: 1rem;
+        background: #f6f7f9;
+    }
+    .o_lm_chat_list::before { content: ""; margin-block-start: auto; }
+    .o_lm_chat_avatar { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; flex: none; background: #dee2e6; }
+    .o_lm_chat_row {
+        display: flex;
+        align-items: flex-end;
+        gap: 0.5rem;
+        margin-bottom: 0.6rem;
+        &.is_mine { justify-content: flex-start; flex-direction: row-reverse; }
+        &.is_other { justify-content: flex-start; }
+    }
+    .o_lm_chat_bubble {
+        max-width: 75%;
+        padding: 0.45rem 0.8rem;
+        border-radius: 12px;
+        background: #fff;
+        border: 1px solid #e3e6ea;
+    }
+    .is_mine .o_lm_chat_bubble { background: #e6f4ea; border-color: #cfe8d6; }
+    .is_auto .o_lm_chat_bubble { background: #fff8e1; border-color: #f2e3ad; }
+    .o_lm_chat_meta { font-size: 0.75rem; color: #6c757d; margin-bottom: 0.1rem; }
+    .o_lm_chat_name { font-weight: 600; }
+    .o_lm_chat_text { white-space: pre-wrap; word-break: break-word; }
+    .o_lm_chat_files { margin-top: 0.3rem; }
+    .o_lm_chat_file { display: block; font-size: 0.85rem; }
+    .o_lm_chat_thumb { display: block; max-width: 220px; max-height: 160px; border-radius: 6px; margin-bottom: 0.2rem; }
+    .o_lm_chat_info { border-radius: 0; border-width: 1px 0 0 0; }
+    .o_lm_chat_composer { padding: 0.6rem 0.8rem; border-top: 1px solid #dee2e6; background: #fff; }
+    .o_lm_chat_box { display: flex; align-items: flex-end; gap: 0.5rem; }
+    .o_lm_chat_attach { font-size: 1.3rem; cursor: pointer; margin: 0 0.2rem 0.4rem; color: #6c757d; }
+    .o_lm_chat_input { resize: none; flex: 1; }
+    .o_lm_chat_chips { margin-bottom: 0.4rem; }
+    .o_lm_chat_chip {
+        display: inline-block; margin: 0 0.3rem 0.2rem 0; padding: 0.1rem 0.5rem;
+        border-radius: 12px; background: #eef1f4; font-size: 0.8rem;
+    }
+    .o_lm_chat_count { font-size: 0.75rem; text-align: end; margin-top: 0.2rem; }
+}
+
+.o_lm_chat_form .o_field_widget.o_field_leaders_chat {
+    display: block;
+    width: 100%;
+}

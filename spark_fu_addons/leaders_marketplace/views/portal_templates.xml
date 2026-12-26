@@ -173,7 +173,7 @@
             <t t-foreach="lm_nav['entries']" t-as="lm_e">
                 <a t-if="not lm_nav['disabled']" t-att-href="lm_e['url']"
                    t-attf-class="lm-vendor-nav-link #{'active' if lm_e['active'] else ''}"
-                   t-att-aria-current="'page' if lm_e['active'] else None"><i t-attf-class="fa #{lm_e['icon']}"/> <t t-out="lm_e['label']"/></a>
+                   t-att-aria-current="'page' if lm_e['active'] else None"><i t-attf-class="fa #{lm_e['icon']}"/> <t t-out="lm_e['label']"/> <span t-if="lm_e.get('badge')" class="lm-badge lm-badge--primary ms-1" t-out="lm_e['badge']"/></a>
                 <span t-else="" class="lm-vendor-nav-link disabled" aria-disabled="true"><i t-attf-class="fa #{lm_e['icon']}"/> <t t-out="lm_e['label']"/></span>
             </t>
             <span class="lm-vendor-nav-sep" aria-hidden="true"/>

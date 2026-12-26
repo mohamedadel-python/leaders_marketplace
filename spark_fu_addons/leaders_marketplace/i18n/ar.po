@@ -2585,6 +2585,7 @@ msgstr "تحذير الوصول"
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_profile
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_equipment_request_form
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_service_request_form
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_chat_thread_customers_form
 msgid "Account"
 msgstr "الحساب"
 
@@ -3066,6 +3067,7 @@ msgstr "تمت الإجابة"
 
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_questions
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_chat_thread__answered_by
 msgid "Answered by"
 msgstr "تمت الإجابة بواسطة"
 
@@ -3240,6 +3242,7 @@ msgstr "تم الاعتماد: يتم الآن دفع تسويات %(vendor)s إ
 #: model:ir.model.fields.selection,name:leaders_marketplace.selection__leaders_equipment_listing__locale__ar
 #: model:ir.model.fields.selection,name:leaders_marketplace.selection__leaders_customer_request__request_locale__ar
 #: model:ir.model.fields.selection,name:leaders_marketplace.selection__leaders_push_device__lang__ar
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.res_config_settings_view_form_chat
 msgid "Arabic"
 msgstr "العربية"
 
@@ -3663,6 +3666,7 @@ msgstr "حظر صرف المستحقات أثناء وجود تغيير بنكي
 #: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_vendor_api_idempotency__body
 #: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_vendor_terms__body
 #: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_push_message__body
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_chat_message__body
 msgid "Body"
 msgstr "المحتوى"
 
@@ -3955,6 +3959,8 @@ msgstr "يمكن الإرجاع"
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_vendor_statement_wizard_form
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_leaders_inspection_mismatch_wizard
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_leaders_subscription_order_form
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_chat_new
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_chat_ask_vendor_form
 msgid "Cancel"
 msgstr "إلغاء"
 
@@ -4718,6 +4724,10 @@ msgstr "إغلاق"
 #. module: leaders_marketplace
 #: model:ir.model.fields.selection,name:leaders_marketplace.selection__leaders_vendor_dispute__state__closed
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_customer_marketplace_returns
+#: code:addons/leaders_marketplace/models/chat_notify.py:0
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_chat_thread_form
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_chat_thread_search
+#: model:ir.model.fields.selection,name:leaders_marketplace.selection__leaders_chat_thread__state__closed
 msgid "Closed"
 msgstr "مغلق"
 
@@ -4834,6 +4844,8 @@ msgstr "رقم السجل التجاري"
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_vendor_order_tree
 #: model:leaders.vendor.join.model,name:leaders_marketplace.vendor_join_commission
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_welcome
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_chat_thread_search
+#: model:ir.model.fields.selection,name:leaders_marketplace.selection__leaders_chat_thread__seller_type__commission
 msgid "Commission"
 msgstr "العمولة"
 
@@ -5612,6 +5624,8 @@ msgstr "مخصص"
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_equipment_listing_form
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_equipment_request_form
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_service_request_form
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_chat_thread_customers_form
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_chat_thread_customers_list
 msgid "Customer"
 msgstr "العميل"
 
@@ -6888,6 +6902,7 @@ msgstr "سعة المحرك (لتر)"
 #: model:ir.model.fields.selection,name:leaders_marketplace.selection__leaders_equipment_listing__locale__en
 #: model:ir.model.fields.selection,name:leaders_marketplace.selection__leaders_customer_request__request_locale__en
 #: model:ir.model.fields.selection,name:leaders_marketplace.selection__leaders_push_device__lang__en
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.res_config_settings_view_form_chat
 msgid "English"
 msgstr "الإنجليزية"
 
@@ -8140,6 +8155,7 @@ msgstr "المجموعة"
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_leaders_search_log_filter_search
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_leaders_search_log_search
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_product_template_marketplace_section_search
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_chat_thread_search
 msgid "Group By"
 msgstr "تجميع حسب"
 
@@ -8640,6 +8656,10 @@ msgstr "قيد النقل"
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_customer_marketplace_orders
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_customer_marketplace_returns
 #: model:ir.model.fields.selection,name:leaders_marketplace.selection__leaders_customer_request__customer_status__inprogress
+#: code:addons/leaders_marketplace/models/chat_notify.py:0
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_chat_thread_form
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_chat_thread_search
+#: model:ir.model.fields.selection,name:leaders_marketplace.selection__leaders_chat_thread__state__in_progress
 msgid "In progress"
 msgstr "قيد التنفيذ"
 
@@ -9028,6 +9048,7 @@ msgstr "بادئة المفتاح"
 #: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_vendor_import__kind
 #: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_search_log__kind
 #: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_search_log_filter__kind
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_chat_thread__kind
 msgid "Kind"
 msgstr "النوع"
 
@@ -10496,6 +10517,8 @@ msgstr "القائمة"
 #. module: leaders_marketplace
 #: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_contact_request__message
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_import_job
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_chat_new
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_chat_ask_vendor__text
 msgid "Message"
 msgstr "الرسالة"
 
@@ -11035,6 +11058,9 @@ msgstr "أبدًا"
 #: model:ir.model.fields.selection,name:leaders_marketplace.selection__product_template__leaders_condition__new
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_equipment_requests
 #: code:addons/leaders_marketplace/models/subscription_plan.py:0
+#: code:addons/leaders_marketplace/models/chat_notify.py:0
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_chat_thread_search
+#: model:ir.model.fields.selection,name:leaders_marketplace.selection__leaders_chat_thread__state__new
 msgid "New"
 msgstr "جديد"
 
@@ -11279,7 +11305,11 @@ msgid "No keys yet."
 msgstr "لا توجد مفاتيح بعد."
 
 #. module: leaders_marketplace
+#. odoo-javascript
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_dispute_conversation
+#: code:addons/leaders_marketplace/models/chat.py:0
+#: code:addons/leaders_marketplace/static/src/js/chat_backend/chat_form.xml:0
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_chat
 msgid "No messages yet."
 msgstr "لا توجد رسائل حتى الآن."
 
@@ -12403,6 +12433,7 @@ msgid "Only when the customer has documents"
 msgstr "فقط عندما يكون لدى العميل مستندات"
 
 #. module: leaders_marketplace
+#. odoo-javascript
 #: model:ir.model.fields.selection,name:leaders_marketplace.selection__leaders_vendor_dispute__state__open
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_my_home_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_disputes
@@ -12411,6 +12442,7 @@ msgstr "فقط عندما يكون لدى العميل مستندات"
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_vendor_dispute_search
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_customer_request_search
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_equipment_requests
+#: code:addons/leaders_marketplace/static/src/js/chat_backend/chat_alerts.js:0
 msgid "Open"
 msgstr "مفتوح"
 
@@ -13401,6 +13433,7 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_vendor_delivery_zone_list
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_vendor_delivery_zone_search
 #: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_push_device__platform
+#: model:ir.model.fields.selection,name:leaders_marketplace.selection__leaders_chat_thread__seller_type__platform
 msgid "Platform"
 msgstr "المنصة"
 
@@ -13851,6 +13884,8 @@ msgstr "قيد المعالجة"
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_product_question_search
 #: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_inspection_mismatch_wizard__product_tmpl_id
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_product_template_marketplace_base
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_chat_thread_search
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_chat_thread__product_tmpl_id
 msgid "Product"
 msgstr "المنتج"
 
@@ -15068,6 +15103,10 @@ msgstr "حل"
 
 #. module: leaders_marketplace
 #: model:ir.model.fields.selection,name:leaders_marketplace.selection__leaders_vendor_dispute__state__resolved
+#: code:addons/leaders_marketplace/models/chat_notify.py:0
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_chat_thread_form
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_chat_thread_search
+#: model:ir.model.fields.selection,name:leaders_marketplace.selection__leaders_chat_thread__state__resolved
 msgid "Resolved"
 msgstr "تم الحل"
 
@@ -15713,7 +15752,10 @@ msgid "Selling existing catalog products is not enabled."
 msgstr "بيع منتجات الكتالوج الحالية غير مفعّل."
 
 #. module: leaders_marketplace
+#. odoo-javascript
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_customer_marketplace_order_detail
+#: code:addons/leaders_marketplace/static/src/js/chat_backend/chat_form.xml:0
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_chat_ask_vendor_form
 msgid "Send"
 msgstr "إرسال"
 
@@ -16625,6 +16667,7 @@ msgstr "يبدأ (اختياري)"
 #: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_wallet_transaction__state
 #: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_push_message__state
 #: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_vendor_service__state
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_chat_thread__state
 msgid "State"
 msgstr "الحالة"
 
@@ -16697,6 +16740,7 @@ msgstr "كشف الحساب <i class=\"fa fa-angle-right lm-flip\" aria-hidden=\
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_equipment_requests
 #: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_subscription_order__state
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_own_services
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_chat_thread_search
 msgid "Status"
 msgstr "الحالة"
 
@@ -16944,6 +16988,7 @@ msgstr "تم التقديم عبر النموذج العام من %(ip)s. قبو
 
 #. module: leaders_marketplace
 #: model:ir.model.fields.selection,name:leaders_marketplace.selection__leaders_auth_reset_code__state__superseded
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_chat_thread__superseded
 msgid "Superseded"
 msgstr "تم استبداله"
 
@@ -18546,6 +18591,7 @@ msgstr "تركي"
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_customer_request_search
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_public_category_marketplace_form
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_equipment_requests
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_chat_thread__owner_type
 msgid "Type"
 msgstr "النوع"
 
@@ -18857,6 +18903,7 @@ msgstr "يُستخدم في رابط Webhook: /api/v1/shipping/webhook/<code>."
 #: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_wishlist_item__user_id
 #: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_push_device__user_id
 #: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_push_message__user_id
+#: model:ir.model.fields.selection,name:leaders_marketplace.selection__leaders_chat_thread__owner_type__user
 msgid "User"
 msgstr "المستخدم"
 
@@ -19027,6 +19074,17 @@ msgstr "متغيرات"
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_vendor_order_search
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_vendor_penalty_search
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_vendor_return_search
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_chat_thread_product_admin_form
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_chat_thread_product_admin_list
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_chat_thread_product_vendor_form
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_chat_thread_product_vendor_list
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_chat_thread_search
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_chat_thread_vendors_form
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_chat_thread_vendors_list
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_chat_thread__vendor_id
+#: model:ir.model.fields.selection,name:leaders_marketplace.selection__leaders_chat_message__side__vendor
+#: model:ir.model.fields.selection,name:leaders_marketplace.selection__leaders_chat_thread__answered_by__vendor
+#: model:ir.model.fields.selection,name:leaders_marketplace.selection__leaders_chat_thread__owner_type__vendor
 msgid "Vendor"
 msgstr "البائع"
 
@@ -19867,6 +19925,7 @@ msgstr "البائع: تم دفع التسوية"
 #. module: leaders_marketplace
 #: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_commission_rule__vendor_ids
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_vendor_delivery_zone_search
+#: model:ir.ui.menu,name:leaders_marketplace.menu_chat_vendors
 msgid "Vendors"
 msgstr "البائعون"
 
@@ -23060,6 +23119,8 @@ msgstr "تاريخ الاتفاق على سعر الإيجار"
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_leaders_rental_form
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_product_template_leaders_rent
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_equipment_request_form
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_chat_thread_search
+#: model:ir.model.fields.selection,name:leaders_marketplace.selection__leaders_chat_thread__seller_type__rental
 msgid "Rental"
 msgstr "الإيجار"
 
@@ -23476,6 +23537,8 @@ msgstr "قدّم الآن"
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.vendor_join_page
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_welcome
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_chat_thread_search
+#: model:ir.model.fields.selection,name:leaders_marketplace.selection__leaders_chat_thread__seller_type__free
 msgid "Free period"
 msgstr "المهلة المجانية"
 
@@ -23509,6 +23572,8 @@ msgstr "مفتاح ثابت يُرسل للموقع: subscription أو commissio
 #: model:leaders.vendor.join.model,name:leaders_marketplace.vendor_join_subscription
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_leaders_vendor_join_model_form
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_welcome
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_chat_thread_search
+#: model:ir.model.fields.selection,name:leaders_marketplace.selection__leaders_chat_thread__seller_type__subscription
 msgid "Subscription"
 msgstr "الاشتراك"
 
@@ -23704,6 +23769,7 @@ msgstr "عميل أم مورد"
 
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_leaders_platform_users_search
+#: model:ir.ui.menu,name:leaders_marketplace.menu_chat_customers
 msgid "Customers"
 msgstr "العملاء"
 
@@ -30950,3 +31016,904 @@ msgstr "المكان الذي تُستلم فيه أموال اشتراك الت
 #: model:product.template,name:leaders_marketplace.product_subscription_product_template
 msgid "Marketplace Subscription"
 msgstr "اشتراك السوق"
+
+#. module: leaders_marketplace
+#. odoo-python
+#: code:addons/leaders_marketplace/models/chat_notify.py:0
+msgid "%(count)s file(s) attached"
+msgstr "%(count)s ملف مرفق"
+
+#. module: leaders_marketplace
+#. odoo-python
+#: code:addons/leaders_marketplace/models/chat_notify.py:0
+msgid "%(count)s new messages"
+msgstr "%(count)s رسائل جديدة"
+
+#. module: leaders_marketplace
+#. odoo-python
+#: code:addons/leaders_marketplace/models/chat_notify.py:0
+msgid "%(name)s sent you a message about %(product)s. Open the chat to reply."
+msgstr "أرسل لك %(name)s رسالة عن %(product)s. افتح المحادثة للرد."
+
+#. module: leaders_marketplace
+#. odoo-python
+#: code:addons/leaders_marketplace/models/chat_notify.py:0
+msgid "%(name)s sent you a message. Open the chat to reply."
+msgstr "أرسل لك %(name)s رسالة. افتح المحادثة للرد."
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_chat
+msgid "<i class=\"fa fa-arrow-left lm-flip\" aria-hidden=\"true\"/> Messages"
+msgstr "<i class=\"fa fa-arrow-left lm-flip\" aria-hidden=\"true\"/> الرسائل"
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_chat
+msgid "<i class=\"fa fa-eye\" aria-hidden=\"true\"/> Sparkfu management can view this chat"
+msgstr "<i class=\"fa fa-eye\" aria-hidden=\"true\"/> إدارة سباركفو يمكنها الاطلاع على هذه المحادثة"
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_messages
+msgid "<i class=\"fa fa-headphones\" aria-hidden=\"true\"/> Sparkfu management"
+msgstr "<i class=\"fa fa-headphones\" aria-hidden=\"true\"/> إدارة سباركفو"
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_chat
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_chat_new
+msgid "<i class=\"fa fa-paper-plane\" aria-hidden=\"true\"/> Send"
+msgstr "<i class=\"fa fa-paper-plane\" aria-hidden=\"true\"/> إرسال"
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_chat
+msgid "<i class=\"fa fa-paperclip\" aria-hidden=\"true\"/> Attach a file"
+msgstr "<i class=\"fa fa-paperclip\" aria-hidden=\"true\"/> إرفاق ملف"
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_messages
+msgid "<i class=\"fa fa-plus\" aria-hidden=\"true\"/> New chat"
+msgstr "<i class=\"fa fa-plus\" aria-hidden=\"true\"/> محادثة جديدة"
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_messages
+msgid "<i class=\"fa fa-question-circle\" aria-hidden=\"true\"/> Buyers' questions"
+msgstr "<i class=\"fa fa-question-circle\" aria-hidden=\"true\"/> أسئلة المشترين"
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_chat
+msgid "<span data-key=\"too_long\">Maximum 1000 characters</span>\n                        <span data-key=\"not_sent\">Not sent. Try again</span>\n                        <span data-key=\"sending\">Sending...</span>\n                        <span data-key=\"too_big\">The file is larger than 10 MB</span>\n                        <span data-key=\"type\">File type not allowed. Allowed: JPG, PNG, PDF, Word, Excel</span>\n                        <span data-key=\"too_many\">Up to 5 files in a message</span>\n                        <span data-key=\"rate\">Too many messages. Wait a minute and try again</span>\n                        <span data-key=\"retry\">Try again</span>\n                        <span data-key=\"remove\">Remove</span>"
+msgstr "<span data-key=\"too_long\">الحد الأقصى 1000 حرف</span>\n                        <span data-key=\"not_sent\">لم تُرسل. إعادة المحاولة</span>\n                        <span data-key=\"sending\">جارٍ الإرسال...</span>\n                        <span data-key=\"too_big\">حجم الملف أكبر من 10 ميجابايت</span>\n                        <span data-key=\"type\">نوع الملف غير مسموح. المسموح: JPG وPNG وPDF وWord وExcel</span>\n                        <span data-key=\"too_many\">حتى 5 ملفات في الرسالة</span>\n                        <span data-key=\"rate\">أرسلت رسائل كثيرة. انتظر دقيقة ثم حاول</span>\n                        <span data-key=\"retry\">إعادة المحاولة</span>\n                        <span data-key=\"remove\">حذف</span>"
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_chat
+msgid "<span id=\"lm_chat_count\">0</span>/"
+msgstr "<span id=\"lm_chat_count\">0</span>/"
+
+#. module: leaders_marketplace
+#. odoo-python
+#: code:addons/leaders_marketplace/models/chat_notify.py:0
+msgid "A message has been waiting for your reply for 24 hours"
+msgstr "رسالة تنتظر ردك منذ 24 ساعة"
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_chat_ask_vendor_form
+msgid "A new chat opens with the vendor of this product. The buyer's name and messages are not sent."
+msgstr "تُفتح محادثة جديدة مع مورد هذا المنتج. لا يُرسل اسم المشتري ولا رسائله."
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_chat_thread__admin_read_id
+msgid "Admin Read"
+msgstr "قراءة الإدارة"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_chat_thread__admin_seen
+msgid "Admin Seen"
+msgstr "آخر ظهور للإدارة"
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_chat_thread_search
+msgid "Answered by management"
+msgstr "يرد عليها الأدمن"
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_chat_thread_search
+msgid "Answered by vendor"
+msgstr "يرد عليها المورد"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_chat_thread__answered_label
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_chat_thread_form
+msgid "Answers"
+msgstr "من يرد"
+
+#. module: leaders_marketplace
+#: model:ir.model,name:leaders_marketplace.model_leaders_chat_ask_vendor
+msgid "Ask the Vendor"
+msgstr "اسأل المورد"
+
+#. module: leaders_marketplace
+#. odoo-python
+#: code:addons/leaders_marketplace/models/chat.py:0
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_chat_thread_form
+msgid "Ask the vendor"
+msgstr "اسأل المورد"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_chat_thread__source_thread_id
+msgid "Asked from"
+msgstr "سُئل من"
+
+#. module: leaders_marketplace
+#. odoo-python
+#: code:addons/leaders_marketplace/models/chat.py:0
+#: code:addons/leaders_marketplace/models/chat_notify.py:0
+msgid "Attachment"
+msgstr "مرفق"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_chat_message__author_id
+msgid "Author"
+msgstr "الكاتب"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_chat_thread__auto_replied
+msgid "Auto Replied"
+msgstr "تم الرد التلقائي"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_chat_message__auto
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.res_config_settings_view_form_chat
+msgid "Automatic reply"
+msgstr "الرد التلقائي"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,field_description:leaders_marketplace.field_res_config_settings__chat_auto_reply_ar
+msgid "Automatic reply (Arabic)"
+msgstr "الرد التلقائي (عربي)"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,field_description:leaders_marketplace.field_res_config_settings__chat_auto_reply_en
+msgid "Automatic reply (English)"
+msgstr "الرد التلقائي (إنجليزي)"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_chat_thread__awaiting_since
+msgid "Awaiting Since"
+msgstr "في انتظار الرد منذ"
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_chat_thread_form
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_chat_thread_product_list
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_chat_thread_product_admin_form
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_chat_thread_product_admin_list
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_chat_thread_product_vendor_form
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_chat_thread_product_vendor_list
+msgid "Buyer"
+msgstr "المشتري"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_chat_thread__user_id
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_chat_thread_search
+msgid "Buyer / sender"
+msgstr "المشتري / المرسل"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_chat_thread__can_reply
+msgid "Can Reply"
+msgstr "يمكنه الرد"
+
+#. module: leaders_marketplace
+#. odoo-python
+#: code:addons/leaders_marketplace/models/portal_nav.py:0
+#: model:ir.model,name:leaders_marketplace.model_leaders_chat_thread
+#: model:ir.ui.menu,name:leaders_marketplace.menu_chat
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.res_config_settings_view_form_chat
+msgid "Chat"
+msgstr "محادثة"
+
+#. module: leaders_marketplace
+#: model:res.groups,name:leaders_marketplace.group_chat_agent
+msgid "Chat Agent"
+msgstr "الرد على المحادثات"
+
+#. module: leaders_marketplace
+#: model:ir.model,name:leaders_marketplace.model_leaders_chat_message
+msgid "Chat Message"
+msgstr "رسالة محادثة"
+
+#. module: leaders_marketplace
+#: model:ir.model,name:leaders_marketplace.model_leaders_chat_reply
+msgid "Chat Reply"
+msgstr "رد على محادثة"
+
+#. module: leaders_marketplace
+#: model:res.groups,name:leaders_marketplace.group_chat_viewer
+msgid "Chat Viewer"
+msgstr "الاطلاع على المحادثات"
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_chat_new
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_messages
+msgid "Chat is for questions. For complaints and disputes, open a support ticket."
+msgstr "الشات للأسئلة. للشكاوى والنزاعات افتح تذكرة دعم."
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_chat_thread__chat_message_ids
+msgid "Chat messages"
+msgstr "رسائل المحادثة"
+
+#. module: leaders_marketplace
+#: model:ir.model,name:leaders_marketplace.model_leaders_chat_notify
+msgid "Chat notifications"
+msgstr "إشعارات المحادثات"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_chat_message__client_uid
+msgid "Client Uid"
+msgstr "معرّف الرسالة من التطبيق"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_chat_thread__conversation
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_chat_thread_form
+msgid "Conversation"
+msgstr "المحادثة"
+
+#. module: leaders_marketplace
+#. odoo-python
+#: code:addons/leaders_marketplace/models/chat_settings.py:0
+msgid "Every file is scanned by %s."
+msgstr "يُفحص كل ملف بواسطة %s."
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.res_config_settings_view_form_chat
+msgid "Every file sent in a chat is scanned when a scanner is installed on the server."
+msgstr "يُفحص كل ملف يُرسل في المحادثة عند تثبيت برنامج فحص على الخادم."
+
+#. module: leaders_marketplace
+#. odoo-python
+#. odoo-javascript
+#: code:addons/leaders_marketplace/tools/api_messages.py:0
+#: code:addons/leaders_marketplace/static/src/js/chat_backend/chat_form.js:0
+msgid "File type not allowed. Allowed: JPG, PNG, PDF, Word, Excel"
+msgstr "نوع الملف غير مسموح. المسموح: JPG وPNG وPDF وWord وExcel"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_chat_ask_vendor__attachment_ids
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_chat_message__attachment_ids
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_chat_reply__attachment_ids
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_chat_new
+msgid "Files"
+msgstr "الملفات"
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_chat_new
+msgid "JPG, PNG, PDF, Word or Excel, up to 10 MB each."
+msgstr "JPG أو PNG أو PDF أو Word أو Excel، حتى 10 ميجابايت للملف."
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_chat_thread__last_message_id
+msgid "Last Message"
+msgstr "آخر رسالة"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_chat_thread__last_message_date
+msgid "Last Message Date"
+msgstr "تاريخ آخر رسالة"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_chat_thread__last_text
+msgid "Last message"
+msgstr "آخر رسالة"
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_chat_thread_search
+msgid "Last message this week"
+msgstr "آخر رسالة هذا الأسبوع"
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_chat_thread_search
+msgid "Last message today"
+msgstr "آخر رسالة اليوم"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields.selection,name:leaders_marketplace.selection__leaders_chat_message__side__admin
+#: model:ir.model.fields.selection,name:leaders_marketplace.selection__leaders_chat_thread__answered_by__admin
+msgid "Management"
+msgstr "الإدارة"
+
+#. module: leaders_marketplace
+#. odoo-python
+#: code:addons/leaders_marketplace/models/chat.py:0
+#: model:ir.model.fields.selection,name:leaders_marketplace.selection__leaders_chat_thread__kind__admin
+msgid "Management chat"
+msgstr "محادثة الإدارة"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,help:leaders_marketplace.field_leaders_chat_thread__vendor_id
+msgid "Management chat: the vendor company the chat belongs to. Product chat: the vendor who sells the product."
+msgstr "محادثة الإدارة: المورد صاحب المحادثة. محادثة المنتج: المورد الذي يبيع المنتج."
+
+#. module: leaders_marketplace
+#: model:ir.actions.act_window,name:leaders_marketplace.action_chat_admin_threads
+#: model:ir.ui.menu,name:leaders_marketplace.menu_chat_admin
+msgid "Management chats"
+msgstr "محادثات الإدارة"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,help:leaders_marketplace.field_leaders_chat_thread__state
+msgid "Management chats only; a product chat has no status."
+msgstr "لمحادثات الإدارة فقط؛ محادثة المنتج ليس لها حالة."
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,field_description:leaders_marketplace.field_res_config_settings__chat_admin_email
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.res_config_settings_view_form_chat
+msgid "Management email"
+msgstr "بريد الإدارة"
+
+#. module: leaders_marketplace
+#: model:ir.actions.server,name:leaders_marketplace.cron_chat_no_reply_ir_actions_server
+msgid "Marketplace: chat messages without an answer"
+msgstr "السوق: رسائل المحادثات بدون رد"
+
+#. module: leaders_marketplace
+#. odoo-python
+#: code:addons/leaders_marketplace/tools/api_messages.py:0
+msgid "Maximum 1000 characters"
+msgstr "الحد الأقصى 1000 حرف"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_chat_thread__message_count
+msgid "Message Count"
+msgstr "عدد الرسائل"
+
+#. module: leaders_marketplace
+#. odoo-python
+#: code:addons/leaders_marketplace/tools/api_messages.py:0
+msgid "Must be a message id."
+msgstr "يجب أن يكون رقم رسالة."
+
+#. module: leaders_marketplace
+#. odoo-python
+#: code:addons/leaders_marketplace/models/portal_nav.py:0
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_chat
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_chat_new
+msgid "New chat"
+msgstr "محادثة جديدة"
+
+#. module: leaders_marketplace
+#. odoo-python
+#: code:addons/leaders_marketplace/models/chat_notify.py:0
+msgid "New chat message"
+msgstr "رسالة محادثة جديدة"
+
+#. module: leaders_marketplace
+#. odoo-python
+#: code:addons/leaders_marketplace/models/chat_notify.py:0
+msgid "New message from %(name)s"
+msgstr "رسالة جديدة من %(name)s"
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_messages
+msgid "No chats yet"
+msgstr "لا توجد محادثات بعد"
+
+#. module: leaders_marketplace
+#: model_terms:ir.actions.act_window,help:leaders_marketplace.action_chat_product_threads
+msgid "No matching chats"
+msgstr "لا توجد محادثات مطابقة"
+
+#. module: leaders_marketplace
+#: model_terms:ir.actions.act_window,help:leaders_marketplace.action_chat_admin_threads
+msgid "No messages"
+msgstr "لا توجد رسائل"
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_messages
+msgid "No questions about your products yet"
+msgstr "لا توجد أسئلة على منتجاتك بعد"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_chat_thread__no_reply
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_chat_thread_search
+msgid "No reply"
+msgstr "بدون رد"
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_chat_thread_form
+msgid "No reply for more than 24 hours."
+msgstr "لا يوجد رد منذ أكثر من 24 ساعة."
+
+#. module: leaders_marketplace
+#. odoo-python
+#: code:addons/leaders_marketplace/models/chat_settings.py:0
+msgid "No virus scanner (ClamAV) is installed on the server: only JPG, PNG, PDF, Word and Excel files are accepted, but they are not scanned."
+msgstr "لا يوجد برنامج فحص فيروسات (ClamAV) على الخادم: تُقبل ملفات JPG وPNG وPDF وWord وExcel فقط، لكنها لا تُفحص."
+
+#. module: leaders_marketplace
+#. odoo-python
+#: code:addons/leaders_marketplace/models/chat.py:0
+msgid "Only a management chat has a status."
+msgstr "محادثة الإدارة فقط لها حالة."
+
+#. module: leaders_marketplace
+#. odoo-python
+#: code:addons/leaders_marketplace/models/chat_notify.py:0
+msgid "Open the chat"
+msgstr "فتح المحادثة"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_chat_thread__owner_name
+msgid "Owner Name"
+msgstr "اسم صاحب المحادثة"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_chat_thread__owner_read_id
+msgid "Owner Read"
+msgstr "قراءة صاحب المحادثة"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_chat_thread__owner_seen
+msgid "Owner Seen"
+msgstr "آخر ظهور لصاحب المحادثة"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields.selection,name:leaders_marketplace.selection__leaders_chat_thread__kind__product
+msgid "Product chat"
+msgstr "محادثة منتج"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,help:leaders_marketplace.field_leaders_chat_thread__answered_by
+msgid "Product chat: who has to answer."
+msgstr "محادثة المنتج: من عليه الرد."
+
+#. module: leaders_marketplace
+#: model:ir.actions.act_window,name:leaders_marketplace.action_chat_product_threads
+#: model:ir.ui.menu,name:leaders_marketplace.menu_chat_product
+msgid "Product chats"
+msgstr "محادثات المنتجات"
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_messages
+msgid "Questions of buyers on your products, and your chats with Sparkfu management."
+msgstr "أسئلة المشترين على منتجاتك، ومحادثاتك مع إدارة سباركفو."
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_chat_thread__closed_reason
+msgid "Read only because"
+msgstr "للقراءة فقط بسبب"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_chat_thread__reminder_sent
+msgid "Reminder Sent"
+msgstr "تم إرسال التذكير"
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_chat_thread_form
+msgid "Reopen"
+msgstr "إعادة فتح"
+
+#. module: leaders_marketplace
+#. odoo-python
+#: code:addons/leaders_marketplace/models/chat.py:0
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_chat_thread_form
+msgid "Reply"
+msgstr "رد"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_chat_thread__seller_type
+msgid "Seller Type"
+msgstr "نوع البائع"
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_chat_thread_search
+msgid "Seller type"
+msgstr "نوع البائع"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields.selection,name:leaders_marketplace.selection__leaders_chat_message__side__owner
+msgid "Sender"
+msgstr "المرسل"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,help:leaders_marketplace.field_res_config_settings__chat_auto_reply_en
+msgid "Sent once, after the first message of a management chat. Empty: the standard text."
+msgstr "يُرسل مرة واحدة بعد أول رسالة في محادثة الإدارة. فارغ: النص المعتاد."
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.res_config_settings_view_form_chat
+msgid "Shown above the management chats."
+msgstr "تظهر أعلى محادثات الإدارة."
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_chat_message__side
+msgid "Side"
+msgstr "الطرف"
+
+#. module: leaders_marketplace
+#. odoo-python
+#: code:addons/leaders_marketplace/models/chat.py:0
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_chat
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_messages
+msgid "Sparkfu Support"
+msgstr "إدارة سباركفو"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_chat_thread__state_changed_by
+msgid "State Changed By"
+msgstr "غيّر الحالة"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_chat_thread__state_changed_on
+msgid "State Changed On"
+msgstr "وقت تغيير الحالة"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields.selection,name:leaders_marketplace.selection__leaders_chat_message__side__system
+msgid "System"
+msgstr "النظام"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,help:leaders_marketplace.field_leaders_chat_message__client_uid
+msgid "The app's own id of the message: sending it twice saves it once."
+msgstr "معرّف الرسالة من التطبيق: إرسالها مرتين يحفظها مرة واحدة."
+
+#. module: leaders_marketplace
+#. odoo-python
+#: code:addons/leaders_marketplace/tools/api_messages.py:0
+msgid "The file is larger than 10 MB"
+msgstr "حجم الملف أكبر من 10 ميجابايت"
+
+#. module: leaders_marketplace
+#. odoo-python
+#: code:addons/leaders_marketplace/tools/api_messages.py:0
+msgid "The file was rejected because it is not safe"
+msgstr "لم يُقبل الملف لأنه غير آمن"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,help:leaders_marketplace.field_leaders_chat_thread__source_thread_id
+msgid "The product chat the management asked the vendor about. Never shown to the vendor."
+msgstr "محادثة المنتج التي سألت الإدارة المورد بسببها. لا تظهر للمورد."
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.res_config_settings_view_form_chat
+msgid "The reply a person gets after the first message of a management chat. Empty: the standard text."
+msgstr "الرد الذي يصل بعد أول رسالة في محادثة الإدارة. فارغ: النص المعتاد."
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,help:leaders_marketplace.field_leaders_chat_thread__superseded
+msgid "The seller changed after this chat started: it is kept for reading only."
+msgstr "تغيّر البائع بعد بدء المحادثة: تبقى للقراءة فقط."
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_chat_thread_form
+#: code:addons/leaders_marketplace/controllers/chat_backend.py:0
+msgid "The vendor answers this chat from the vendor portal. You can read it; you cannot write in it."
+msgstr "المورد يرد على هذه المحادثة من بوابة المورد. يمكنك قراءتها ولا يمكنك الكتابة فيها."
+
+#. module: leaders_marketplace
+#. odoo-python
+#: code:addons/leaders_marketplace/models/chat.py:0
+msgid "There is no vendor to ask about this chat."
+msgstr "لا يوجد مورد لسؤاله عن هذه المحادثة."
+
+#. module: leaders_marketplace
+#. odoo-python
+#: code:addons/leaders_marketplace/tools/api_messages.py:0
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_chat
+msgid "This chat is closed. Start a new chat with management"
+msgstr "هذه المحادثة مغلقة. ابدأ محادثة جديدة مع الإدارة"
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_chat_thread_form
+msgid "This chat is read only:"
+msgstr "هذه المحادثة للقراءة فقط:"
+
+#. module: leaders_marketplace
+#: model:ir.model.constraint,message:leaders_marketplace.constraint_leaders_chat_message_client_uid_unique
+msgid "This message was already sent."
+msgstr "أُرسلت هذه الرسالة من قبل."
+
+#. module: leaders_marketplace
+#. odoo-python
+#: code:addons/leaders_marketplace/tools/api_messages.py:0
+msgid "This offer is not available."
+msgstr "هذا العرض غير متاح."
+
+#. module: leaders_marketplace
+#. odoo-python
+#: code:addons/leaders_marketplace/tools/api_messages.py:0
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_chat
+msgid "This product is no longer available. The chat is read-only"
+msgstr "المنتج لم يعد متاحًا، والمحادثة للقراءة فقط"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_chat_ask_vendor__thread_id
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_chat_message__thread_id
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_chat_reply__thread_id
+msgid "Thread"
+msgstr "المحادثة"
+
+#. module: leaders_marketplace
+#. odoo-python
+#: code:addons/leaders_marketplace/tools/api_messages.py:0
+msgid "Too many messages. Wait a minute and try again"
+msgstr "أرسلت رسائل كثيرة. انتظر دقيقة ثم حاول"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_chat_thread__unread_admin
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_messages
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_chat_thread_admin_list
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_chat_thread_product_list
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_chat_thread_search
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_chat_thread_customers_list
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_chat_thread_product_admin_list
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_chat_thread_vendors_list
+msgid "Unread"
+msgstr "غير مقروء"
+
+#. module: leaders_marketplace
+#. odoo-python
+#. odoo-javascript
+#: code:addons/leaders_marketplace/tools/api_messages.py:0
+#: code:addons/leaders_marketplace/static/src/js/chat_backend/chat_form.js:0
+msgid "Up to 5 files in a message"
+msgstr "حتى 5 ملفات في الرسالة"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_chat_thread__vendor_read_id
+msgid "Vendor Read"
+msgstr "قراءة المورد"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_chat_thread__vendor_seen
+msgid "Vendor Seen"
+msgstr "آخر ظهور للمورد"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_chat_thread__seller_name
+msgid "Vendor name"
+msgstr "اسم المورد"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,field_description:leaders_marketplace.field_res_config_settings__chat_virus_scan_status
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.res_config_settings_view_form_chat
+msgid "Virus scan"
+msgstr "فحص الفيروسات"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,help:leaders_marketplace.field_leaders_chat_thread__awaiting_since
+msgid "When the oldest message without an answer was sent."
+msgstr "وقت أقدم رسالة بدون رد."
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.res_config_settings_view_form_chat
+msgid "Where the email goes when a message to the management waits 24 hours without an answer."
+msgstr "العنوان الذي يصله البريد عندما تنتظر رسالة للإدارة 24 ساعة بدون رد."
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,help:leaders_marketplace.field_res_config_settings__chat_admin_email
+msgid "Where the email goes when a message to the management waits 24 hours without an answer. Empty: the company's email."
+msgstr "العنوان الذي يصله البريد عندما تنتظر رسالة للإدارة 24 ساعة بدون رد. فارغ: بريد الشركة."
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,help:leaders_marketplace.field_leaders_chat_message__author_id
+msgid "Who really wrote it. Management staff are only known by name inside Odoo."
+msgstr "من كتبها فعلًا. يُعرف موظف الإدارة بالاسم داخل Odoo فقط."
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,help:leaders_marketplace.field_leaders_chat_thread__user_id
+msgid "Who started the chat. Empty when the management started it with a vendor."
+msgstr "من بدأ المحادثة. فارغ عندما تبدأها الإدارة مع مورد."
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.res_config_settings_view_form_chat
+msgid "Working hours"
+msgstr "ساعات العمل"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,field_description:leaders_marketplace.field_res_config_settings__chat_working_hours_ar
+msgid "Working hours (Arabic)"
+msgstr "ساعات العمل (عربي)"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,field_description:leaders_marketplace.field_res_config_settings__chat_working_hours_en
+msgid "Working hours (English)"
+msgstr "ساعات العمل (إنجليزي)"
+
+#. module: leaders_marketplace
+#. odoo-python
+#: code:addons/leaders_marketplace/tools/api_messages.py:0
+msgid "Write a message or attach a file."
+msgstr "اكتب رسالة أو أرفق ملفًا."
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_chat_new
+msgid "Write to Sparkfu management. A member of the team will answer you."
+msgstr "اكتب لإدارة سباركفو. سيرد عليك أحد أفراد الفريق."
+
+#. module: leaders_marketplace
+#. odoo-javascript
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_chat
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_chat_new
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_chat_ask_vendor_form
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_chat_reply_form
+#: code:addons/leaders_marketplace/static/src/js/chat_backend/chat_form.xml:0
+msgid "Write your message"
+msgstr "اكتب رسالتك"
+
+#. module: leaders_marketplace
+#. odoo-python
+#: code:addons/leaders_marketplace/tools/api_messages.py:0
+msgid "You cannot write about your own product."
+msgstr "لا يمكنك الكتابة عن منتجك."
+
+#. module: leaders_marketplace
+#. odoo-python
+#: code:addons/leaders_marketplace/models/chat.py:0
+#: code:addons/leaders_marketplace/tools/api_messages.py:0
+msgid "You cannot write in this chat."
+msgstr "لا يمكنك الكتابة في هذه المحادثة."
+
+#. module: leaders_marketplace
+#. odoo-python
+#: code:addons/leaders_marketplace/models/chat_notify.py:0
+msgid "Your chat status is now: %(status)s"
+msgstr "تغيرت حالة محادثتك إلى: %(status)s"
+
+#. module: leaders_marketplace
+#. odoo-python
+#: code:addons/leaders_marketplace/tools/api_messages.py:0
+msgid "filter must be all, unread or read."
+msgstr "filter يجب أن يكون all أو unread أو read."
+
+#. module: leaders_marketplace
+#. odoo-python
+#: code:addons/leaders_marketplace/tools/api_messages.py:0
+msgid "kind must be admin or product."
+msgstr "kind يجب أن يكون admin أو product."
+
+#. module: leaders_marketplace
+#. odoo-python
+#: code:addons/leaders_marketplace/tools/api_messages.py:0
+msgid "limit must be between 1 and 100."
+msgstr "limit يجب أن يكون بين 1 و100."
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_chat_thread_vendors_form
+msgid "<i class=\"fa fa-building me-2\"/>Vendor and management"
+msgstr "<i class=\"fa fa-building me-2\"/>شات المورد مع الإدارة"
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_chat_thread_product_vendor_form
+msgid "<i class=\"fa fa-eye me-2\"/>Buyer and vendor, about a product. You can read it, the vendor answers."
+msgstr "<i class=\"fa fa-eye me-2\"/>المشتري والمورد بخصوص منتج. تقدر تقراه، والمورد هو اللي بيرد."
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_chat_thread_product_admin_form
+msgid "<i class=\"fa fa-shopping-bag me-2\"/>Buyer question about a product, answered by the management"
+msgstr "<i class=\"fa fa-shopping-bag me-2\"/>سؤال مشتري عن منتج، والإدارة هي اللي بترد"
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_chat_thread_customers_form
+msgid "<i class=\"fa fa-user me-2\"/>Customer and management"
+msgstr "<i class=\"fa fa-user me-2\"/>شات العميل مع الإدارة"
+
+#. module: leaders_marketplace
+#. odoo-javascript
+#: code:addons/leaders_marketplace/static/src/js/chat_backend/chat_form.xml:0
+msgid "Attach a file"
+msgstr "إرفاق ملف"
+
+#. module: leaders_marketplace
+#: model:res.groups,name:leaders_marketplace.group_chat_viewer
+msgid "Chat Viewer (all chats)"
+msgstr "مشاهد الشات (كل الشاتات)"
+
+#. module: leaders_marketplace
+#: model:res.groups,name:leaders_marketplace.group_chat_customers
+msgid "Chat: Customers"
+msgstr "الشات: العملاء"
+
+#. module: leaders_marketplace
+#: model:res.groups,name:leaders_marketplace.group_chat_product_admin
+msgid "Chat: Product questions (management)"
+msgstr "الشات: أسئلة المنتجات (الإدارة)"
+
+#. module: leaders_marketplace
+#: model:res.groups,name:leaders_marketplace.group_chat_product_vendor
+msgid "Chat: Product questions (vendors)"
+msgstr "الشات: أسئلة المنتجات (الموردين)"
+
+#. module: leaders_marketplace
+#: model:res.groups,name:leaders_marketplace.group_chat_vendors
+msgid "Chat: Vendors"
+msgstr "الشات: الموردين"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields.selection,name:leaders_marketplace.selection__leaders_chat_thread__chat_type__customers
+msgid "Customer chat"
+msgstr "شات عميل"
+
+#. module: leaders_marketplace
+#: model:ir.actions.act_window,name:leaders_marketplace.action_chat_customers
+msgid "Customer chats"
+msgstr "شاتات العملاء"
+
+#. module: leaders_marketplace
+#. odoo-javascript
+#: code:addons/leaders_marketplace/static/src/js/chat_backend/chat_form.js:0
+msgid "Each file up to 10 MB"
+msgstr "كل ملف بحد أقصى 10 ميجا"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_chat_thread__chat_type
+msgid "Kind of chat"
+msgstr "نوع الشات"
+
+#. module: leaders_marketplace
+#. odoo-python
+#: code:addons/leaders_marketplace/controllers/chat_portal.py:0
+msgid "New message"
+msgstr "رسالة جديدة"
+
+#. module: leaders_marketplace
+#: model_terms:ir.actions.act_window,help:leaders_marketplace.action_chat_customers model_terms:ir.actions.act_window,help:leaders_marketplace.action_chat_product_admin model_terms:ir.actions.act_window,help:leaders_marketplace.action_chat_product_vendor
+#: model_terms:ir.actions.act_window,help:leaders_marketplace.action_chat_vendors
+msgid "No chats"
+msgstr "مفيش شاتات"
+
+#. module: leaders_marketplace
+#: model:ir.actions.act_window,name:leaders_marketplace.action_chat_product_admin
+msgid "Product chats - management"
+msgstr "شاتات المنتجات - الإدارة"
+
+#. module: leaders_marketplace
+#: model:ir.actions.act_window,name:leaders_marketplace.action_chat_product_vendor
+msgid "Product chats - vendors"
+msgstr "شاتات المنتجات - الموردين"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields.selection,name:leaders_marketplace.selection__leaders_chat_thread__chat_type__product_admin
+msgid "Product question (management)"
+msgstr "سؤال عن منتج (الإدارة)"
+
+#. module: leaders_marketplace
+#: model:ir.model.fields.selection,name:leaders_marketplace.selection__leaders_chat_thread__chat_type__product_vendor
+msgid "Product question (vendor)"
+msgstr "سؤال عن منتج (المورد)"
+
+#. module: leaders_marketplace
+#: model:ir.ui.menu,name:leaders_marketplace.menu_chat_product_admin
+msgid "Product questions - management"
+msgstr "أسئلة المنتجات - الإدارة"
+
+#. module: leaders_marketplace
+#: model:ir.ui.menu,name:leaders_marketplace.menu_chat_product_vendor
+msgid "Product questions - vendors"
+msgstr "أسئلة المنتجات - الموردين"
+
+#. module: leaders_marketplace
+#. odoo-javascript
+#: code:addons/leaders_marketplace/static/src/js/chat_backend/chat_form.js:0
+msgid "The message was not sent. Try again."
+msgstr "الرسالة ماتبعتتش. جرّب تاني."
+
+#. module: leaders_marketplace
+#: model:ir.model.fields.selection,name:leaders_marketplace.selection__leaders_chat_thread__chat_type__vendors
+msgid "Vendor chat"
+msgstr "شات مورد"
+
+#. module: leaders_marketplace
+#: model:ir.actions.act_window,name:leaders_marketplace.action_chat_vendors
+msgid "Vendor chats"
+msgstr "شاتات الموردين"
+
+#. module: leaders_marketplace
+#. odoo-python
+#: code:addons/leaders_marketplace/controllers/chat_backend.py:0
+msgid "You can read this chat. Only the chat agents write in it."
+msgstr "تقدر تقرا الشات ده. اللي بيكتب فيه موظفو الشات بس."
+
+#. module: leaders_marketplace
+#. odoo-python
+#: code:addons/leaders_marketplace/models/chat.py:0
+msgid "You need access to the vendor chats to ask a vendor."
+msgstr "محتاج صلاحية شاتات الموردين عشان تسأل مورد."

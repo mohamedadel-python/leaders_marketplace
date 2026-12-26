@@ -1,0 +1,363 @@
+<odoo>
+    <!-- customers and vendors with the management: a chat each, with a status -->
+    <record id="view_chat_thread_customers_list" model="ir.ui.view">
+        <field name="name">leaders.chat.thread.customers.list</field>
+        <field name="model">leaders.chat.thread</field>
+        <field name="arch" type="xml">
+            <list create="0" delete="0" decoration-bf="unread_admin &gt; 0" decoration-danger="no_reply">
+                <field name="owner_name" string="Customer"/>
+                <field name="state" widget="badge" decoration-success="state == 'resolved'" decoration-warning="state == 'new'"
+                       decoration-info="state == 'in_progress'" decoration-muted="state == 'closed'"/>
+                <field name="last_text"/>
+                <field name="last_message_date"/>
+                <field name="unread_admin" string="Unread"/>
+                <field name="no_reply" widget="boolean" optional="show"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_chat_thread_vendors_list" model="ir.ui.view">
+        <field name="name">leaders.chat.thread.vendors.list</field>
+        <field name="model">leaders.chat.thread</field>
+        <field name="arch" type="xml">
+            <list create="0" delete="0" decoration-bf="unread_admin &gt; 0" decoration-danger="no_reply">
+                <field name="owner_name" string="Vendor"/>
+                <field name="product_tmpl_id" optional="show"/>
+                <field name="state" widget="badge" decoration-success="state == 'resolved'" decoration-warning="state == 'new'"
+                       decoration-info="state == 'in_progress'" decoration-muted="state == 'closed'"/>
+                <field name="last_text"/>
+                <field name="last_message_date"/>
+                <field name="unread_admin" string="Unread"/>
+                <field name="no_reply" widget="boolean" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- product questions: the management answers some, the vendors answer the others (read only here) -->
+    <record id="view_chat_thread_product_admin_list" model="ir.ui.view">
+        <field name="name">leaders.chat.thread.product.admin.list</field>
+        <field name="model">leaders.chat.thread</field>
+        <field name="arch" type="xml">
+            <list create="0" delete="0" decoration-bf="unread_admin &gt; 0" decoration-danger="no_reply">
+                <field name="owner_name" string="Buyer"/>
+                <field name="seller_name" string="Vendor"/>
+                <field name="product_tmpl_id"/>
+                <field name="seller_type" widget="badge" decoration-info="seller_type in ('commission', 'rental', 'platform')"
+                       decoration-success="seller_type in ('subscription', 'free')"/>
+                <field name="last_text"/>
+                <field name="last_message_date"/>
+                <field name="unread_admin" string="Unread"/>
+                <field name="no_reply" widget="boolean"/>
+                <field name="superseded" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_chat_thread_product_vendor_list" model="ir.ui.view">
+        <field name="name">leaders.chat.thread.product.vendor.list</field>
+        <field name="model">leaders.chat.thread</field>
+        <field name="arch" type="xml">
+            <list create="0" delete="0" decoration-danger="no_reply">
+                <field name="owner_name" string="Buyer"/>
+                <field name="seller_name" string="Vendor"/>
+                <field name="product_tmpl_id"/>
+                <field name="seller_type" widget="badge" decoration-success="seller_type in ('subscription', 'free')"/>
+                <field name="last_text"/>
+                <field name="last_message_date"/>
+                <field name="no_reply" widget="boolean"/>
+                <field name="superseded" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- the form: the conversation with its box to write is in the screen, the screens of the four kinds differ in what
+         is above it -->
+    <record id="view_chat_thread_form" model="ir.ui.view">
+        <field name="name">leaders.chat.thread.form</field>
+        <field name="model">leaders.chat.thread</field>
+        <field name="arch" type="xml">
+            <form create="0" delete="0" class="o_lm_chat_form">
+                <header>
+                    <field name="kind" invisible="1"/>
+                    <field name="answered_by" invisible="1"/>
+                    <field name="can_reply" invisible="1"/>
+                    <button name="action_ask_vendor" type="object" string="Ask the vendor"
+                            invisible="kind != 'product' or answered_by != 'admin' or not vendor_id"/>
+                    <button name="action_set_state" type="object" string="In progress" context="{'chat_state': 'in_progress'}"
+                            invisible="kind != 'admin' or state != 'new'"/>
+                    <button name="action_set_state" type="object" string="Resolved" context="{'chat_state': 'resolved'}"
+                            invisible="kind != 'admin' or state not in ('new', 'in_progress')"/>
+                    <button name="action_set_state" type="object" string="Closed" context="{'chat_state': 'closed'}"
+                            invisible="kind != 'admin' or state in (False, 'closed')"/>
+                    <button name="action_set_state" type="object" string="Reopen" context="{'chat_state': 'in_progress'}"
+                            invisible="kind != 'admin' or state not in ('resolved', 'closed')"/>
+                    <field name="state" widget="statusbar" invisible="kind != 'admin'"/>
+                </header>
+                <sheet>
+                    <div name="banner"/>
+                    <div class="alert alert-warning" role="alert" invisible="not no_reply">No reply for more than 24 hours.</div>
+                    <group name="info"/>
+                    <field name="no_reply" invisible="1"/>
+                    <field name="message_count" widget="leaders_chat" nolabel="1"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_chat_thread_customers_form" model="ir.ui.view">
+        <field name="name">leaders.chat.thread.customers.form</field>
+        <field name="model">leaders.chat.thread</field>
+        <field name="mode">primary</field>
+        <field name="inherit_id" ref="view_chat_thread_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="attributes"><attribute name="class">o_lm_chat_form o_lm_chat_customers</attribute></xpath>
+            <xpath expr="//div[@name='banner']" position="inside">
+                <div class="o_lm_chat_banner"><i class="fa fa-user me-2"/>Customer and management</div>
+            </xpath>
+            <xpath expr="//group[@name='info']" position="inside">
+                <group>
+                    <field name="owner_name" string="Customer"/>
+                    <field name="user_id" string="Account"/>
+                </group>
+                <group>
+                    <field name="state_changed_by" invisible="not state_changed_by"/>
+                    <field name="awaiting_since" invisible="not awaiting_since"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_chat_thread_vendors_form" model="ir.ui.view">
+        <field name="name">leaders.chat.thread.vendors.form</field>
+        <field name="model">leaders.chat.thread</field>
+        <field name="mode">primary</field>
+        <field name="inherit_id" ref="view_chat_thread_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="attributes"><attribute name="class">o_lm_chat_form o_lm_chat_vendors</attribute></xpath>
+            <xpath expr="//div[@name='banner']" position="inside">
+                <div class="o_lm_chat_banner"><i class="fa fa-building me-2"/>Vendor and management</div>
+            </xpath>
+            <xpath expr="//group[@name='info']" position="inside">
+                <group>
+                    <field name="vendor_id" string="Vendor"/>
+                    <field name="product_tmpl_id" invisible="not product_tmpl_id"/>
+                    <field name="source_thread_id" invisible="not source_thread_id"/>
+                </group>
+                <group>
+                    <field name="state_changed_by" invisible="not state_changed_by"/>
+                    <field name="awaiting_since" invisible="not awaiting_since"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_chat_thread_product_admin_form" model="ir.ui.view">
+        <field name="name">leaders.chat.thread.product.admin.form</field>
+        <field name="model">leaders.chat.thread</field>
+        <field name="mode">primary</field>
+        <field name="inherit_id" ref="view_chat_thread_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="attributes"><attribute name="class">o_lm_chat_form o_lm_chat_product_admin</attribute></xpath>
+            <xpath expr="//div[@name='banner']" position="inside">
+                <div class="o_lm_chat_banner"><i class="fa fa-shopping-bag me-2"/>Buyer question about a product, answered by the management</div>
+            </xpath>
+            <xpath expr="//group[@name='info']" position="inside">
+                <group>
+                    <field name="owner_name" string="Buyer"/>
+                    <field name="vendor_id" string="Vendor"/>
+                    <field name="product_tmpl_id"/>
+                </group>
+                <group>
+                    <field name="seller_type"/>
+                    <field name="awaiting_since" invisible="not awaiting_since"/>
+                    <field name="superseded" invisible="not superseded"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_chat_thread_product_vendor_form" model="ir.ui.view">
+        <field name="name">leaders.chat.thread.product.vendor.form</field>
+        <field name="model">leaders.chat.thread</field>
+        <field name="mode">primary</field>
+        <field name="inherit_id" ref="view_chat_thread_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="attributes"><attribute name="class">o_lm_chat_form o_lm_chat_product_vendor</attribute></xpath>
+            <xpath expr="//div[@name='banner']" position="inside">
+                <div class="o_lm_chat_banner"><i class="fa fa-eye me-2"/>Buyer and vendor, about a product. You can read it, the vendor answers.</div>
+            </xpath>
+            <xpath expr="//group[@name='info']" position="inside">
+                <group>
+                    <field name="owner_name" string="Buyer"/>
+                    <field name="vendor_id" string="Vendor"/>
+                    <field name="product_tmpl_id"/>
+                </group>
+                <group>
+                    <field name="seller_type"/>
+                    <field name="awaiting_since" invisible="not awaiting_since"/>
+                    <field name="superseded" invisible="not superseded"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_chat_thread_search" model="ir.ui.view">
+        <field name="name">leaders.chat.thread.search</field>
+        <field name="model">leaders.chat.thread</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="user_id" string="Buyer / sender"/>
+                <field name="vendor_id" string="Vendor"/>
+                <field name="product_tmpl_id"/>
+                <filter name="unread" string="Unread" domain="[('unread_admin', '&gt;', 0)]"/>
+                <filter name="no_reply" string="No reply" domain="[('no_reply', '=', True)]"/>
+                <separator/>
+                <filter name="state_new" string="New" domain="[('state', '=', 'new')]"/>
+                <filter name="state_in_progress" string="In progress" domain="[('state', '=', 'in_progress')]"/>
+                <filter name="state_resolved" string="Resolved" domain="[('state', '=', 'resolved')]"/>
+                <filter name="state_closed" string="Closed" domain="[('state', '=', 'closed')]"/>
+                <separator/>
+                <filter name="by_admin" string="Answered by management" domain="[('answered_by', '=', 'admin')]"/>
+                <filter name="by_vendor" string="Answered by vendor" domain="[('answered_by', '=', 'vendor')]"/>
+                <separator/>
+                <filter name="type_commission" string="Commission" domain="[('seller_type', '=', 'commission')]"/>
+                <filter name="type_rental" string="Rental" domain="[('seller_type', '=', 'rental')]"/>
+                <filter name="type_subscription" string="Subscription" domain="[('seller_type', '=', 'subscription')]"/>
+                <filter name="type_free" string="Free period" domain="[('seller_type', '=', 'free')]"/>
+                <separator/>
+                <filter name="today" string="Last message today" domain="[('last_message_date', '&gt;=', context_today().strftime('%Y-%m-%d'))]"/>
+                <filter name="week" string="Last message this week" domain="[('last_message_date', '&gt;=', (context_today() - datetime.timedelta(days=7)).strftime('%Y-%m-%d'))]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_vendor" string="Vendor" context="{'group_by': 'vendor_id'}"/>
+                    <filter name="group_product" string="Product" context="{'group_by': 'product_tmpl_id'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_type" string="Seller type" context="{'group_by': 'seller_type'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_chat_customers" model="ir.actions.act_window">
+        <field name="name">Customer chats</field>
+        <field name="res_model">leaders.chat.thread</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('kind', '=', 'admin'), ('vendor_id', '=', False)]</field>
+        <field name="search_view_id" ref="view_chat_thread_search"/>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No chats</p></field>
+    </record>
+    <record id="action_chat_customers_list" model="ir.actions.act_window.view">
+        <field name="sequence">1</field><field name="view_mode">list</field>
+        <field name="view_id" ref="view_chat_thread_customers_list"/><field name="act_window_id" ref="action_chat_customers"/>
+    </record>
+    <record id="action_chat_customers_form" model="ir.actions.act_window.view">
+        <field name="sequence">2</field><field name="view_mode">form</field>
+        <field name="view_id" ref="view_chat_thread_customers_form"/><field name="act_window_id" ref="action_chat_customers"/>
+    </record>
+
+    <record id="action_chat_vendors" model="ir.actions.act_window">
+        <field name="name">Vendor chats</field>
+        <field name="res_model">leaders.chat.thread</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('kind', '=', 'admin'), ('vendor_id', '!=', False)]</field>
+        <field name="search_view_id" ref="view_chat_thread_search"/>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No chats</p></field>
+    </record>
+    <record id="action_chat_vendors_list" model="ir.actions.act_window.view">
+        <field name="sequence">1</field><field name="view_mode">list</field>
+        <field name="view_id" ref="view_chat_thread_vendors_list"/><field name="act_window_id" ref="action_chat_vendors"/>
+    </record>
+    <record id="action_chat_vendors_form" model="ir.actions.act_window.view">
+        <field name="sequence">2</field><field name="view_mode">form</field>
+        <field name="view_id" ref="view_chat_thread_vendors_form"/><field name="act_window_id" ref="action_chat_vendors"/>
+    </record>
+
+    <record id="action_chat_product_admin" model="ir.actions.act_window">
+        <field name="name">Product chats - management</field>
+        <field name="res_model">leaders.chat.thread</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('kind', '=', 'product'), ('answered_by', '=', 'admin')]</field>
+        <field name="search_view_id" ref="view_chat_thread_search"/>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No chats</p></field>
+    </record>
+    <record id="action_chat_product_admin_list" model="ir.actions.act_window.view">
+        <field name="sequence">1</field><field name="view_mode">list</field>
+        <field name="view_id" ref="view_chat_thread_product_admin_list"/><field name="act_window_id" ref="action_chat_product_admin"/>
+    </record>
+    <record id="action_chat_product_admin_form" model="ir.actions.act_window.view">
+        <field name="sequence">2</field><field name="view_mode">form</field>
+        <field name="view_id" ref="view_chat_thread_product_admin_form"/><field name="act_window_id" ref="action_chat_product_admin"/>
+    </record>
+
+    <record id="action_chat_product_vendor" model="ir.actions.act_window">
+        <field name="name">Product chats - vendors</field>
+        <field name="res_model">leaders.chat.thread</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('kind', '=', 'product'), ('answered_by', '=', 'vendor')]</field>
+        <field name="search_view_id" ref="view_chat_thread_search"/>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No chats</p></field>
+    </record>
+    <record id="action_chat_product_vendor_list" model="ir.actions.act_window.view">
+        <field name="sequence">1</field><field name="view_mode">list</field>
+        <field name="view_id" ref="view_chat_thread_product_vendor_list"/><field name="act_window_id" ref="action_chat_product_vendor"/>
+    </record>
+    <record id="action_chat_product_vendor_form" model="ir.actions.act_window.view">
+        <field name="sequence">2</field><field name="view_mode">form</field>
+        <field name="view_id" ref="view_chat_thread_product_vendor_form"/><field name="act_window_id" ref="action_chat_product_vendor"/>
+    </record>
+
+    <record id="view_chat_ask_vendor_form" model="ir.ui.view">
+        <field name="name">leaders.chat.ask.vendor.form</field>
+        <field name="model">leaders.chat.ask.vendor</field>
+        <field name="arch" type="xml">
+            <form>
+                <p class="text-muted">A new chat opens with the vendor of this product. The buyer's name and messages are not sent.</p>
+                <group>
+                    <field name="thread_id" invisible="1"/>
+                    <field name="text" placeholder="Write your message" maxlength="1000"/>
+                    <field name="attachment_ids" widget="many2many_binary"/>
+                </group>
+                <footer>
+                    <button name="action_send" type="object" string="Send" class="btn-primary" data-hotkey="q"/>
+                    <button string="Cancel" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- menus -->
+    <record id="menu_marketplace_root" model="ir.ui.menu">
+        <field name="groups_id" eval="[(4, ref('leaders_marketplace.group_chat_customers')), (4, ref('leaders_marketplace.group_chat_vendors')),
+                                       (4, ref('leaders_marketplace.group_chat_product_admin')), (4, ref('leaders_marketplace.group_chat_product_vendor'))]"/>
+    </record>
+    <menuitem id="menu_chat" name="Chat" parent="menu_marketplace_root" sequence="12"
+              groups="leaders_marketplace.group_chat_customers,leaders_marketplace.group_chat_vendors,leaders_marketplace.group_chat_product_admin,leaders_marketplace.group_chat_product_vendor"/>
+    <menuitem id="menu_chat_customers" name="Customers" parent="menu_chat" action="action_chat_customers" sequence="10"
+              groups="leaders_marketplace.group_chat_customers"/>
+    <menuitem id="menu_chat_vendors" name="Vendors" parent="menu_chat" action="action_chat_vendors" sequence="20"
+              groups="leaders_marketplace.group_chat_vendors"/>
+    <menuitem id="menu_chat_product_admin" name="Product questions - management" parent="menu_chat" action="action_chat_product_admin" sequence="30"
+              groups="leaders_marketplace.group_chat_product_admin"/>
+    <menuitem id="menu_chat_product_vendor" name="Product questions - vendors" parent="menu_chat" action="action_chat_product_vendor" sequence="40"
+              groups="leaders_marketplace.group_chat_product_vendor"/>
+
+    <!-- settings -->
+    <record id="res_config_settings_view_form_chat" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.chat</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="res_config_settings_view_form_marketplace"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='leaders_marketplace']" position="inside">
+                <block title="Chat">
+                    <setting string="Automatic reply" help="The reply a person gets after the first message of a management chat. Empty: the standard text.">
+                        <div class="content-group"><field name="chat_auto_reply_en" placeholder="English"/></div>
+                        <div class="content-group"><field name="chat_auto_reply_ar" placeholder="Arabic"/></div>
+                    </setting>
+                    <setting string="Management email" help="Where the email goes when a message to the management waits 24 hours without an answer.">
+                        <field name="chat_admin_email"/>
+                    </setting>
+                    <setting string="Working hours" help="Shown above the management chats.">
+                        <div class="content-group"><field name="chat_working_hours_en" placeholder="English"/></div>
+                        <div class="content-group"><field name="chat_working_hours_ar" placeholder="Arabic"/></div>
+                    </setting>
+                    <setting string="Virus scan" help="Every file sent in a chat is scanned when a scanner is installed on the server.">
+                        <field name="chat_virus_scan_status" readonly="1"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

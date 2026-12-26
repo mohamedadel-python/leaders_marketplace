@@ -1,0 +1,99 @@
+<odoo>
+    <!-- chat: which chats a person of the back office reads (one group for each kind of chat) and who may answer -->
+    <record id="group_chat_customers" model="res.groups">
+        <field name="name">Chat: Customers</field>
+        <field name="category_id" ref="leaders_marketplace.module_category_marketplace"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+    <record id="group_chat_vendors" model="res.groups">
+        <field name="name">Chat: Vendors</field>
+        <field name="category_id" ref="leaders_marketplace.module_category_marketplace"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+    <record id="group_chat_product_admin" model="res.groups">
+        <field name="name">Chat: Product questions (management)</field>
+        <field name="category_id" ref="leaders_marketplace.module_category_marketplace"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+    <record id="group_chat_product_vendor" model="res.groups">
+        <field name="name">Chat: Product questions (vendors)</field>
+        <field name="category_id" ref="leaders_marketplace.module_category_marketplace"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+    <record id="group_chat_viewer" model="res.groups">
+        <field name="name">Chat Viewer (all chats)</field>
+        <field name="category_id" ref="leaders_marketplace.module_category_marketplace"/>
+        <field name="implied_ids" eval="[(6, 0, [ref('leaders_marketplace.group_chat_customers'), ref('leaders_marketplace.group_chat_vendors'),
+                                               ref('leaders_marketplace.group_chat_product_admin'), ref('leaders_marketplace.group_chat_product_vendor')])]"/>
+    </record>
+    <!-- the agent writes in the chats the person can read; the management chats are answered, the vendors' are only read -->
+    <record id="group_chat_agent" model="res.groups">
+        <field name="name">Chat Agent</field>
+        <field name="category_id" ref="leaders_marketplace.module_category_marketplace"/>
+        <field name="implied_ids" eval="[(6, 0, [ref('base.group_user')])]"/>
+    </record>
+    <record id="leaders_marketplace.group_marketplace_manager" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('leaders_marketplace.group_chat_agent')), (4, ref('leaders_marketplace.group_chat_viewer'))]"/>
+    </record>
+    <record id="base.group_system" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('leaders_marketplace.group_chat_agent')), (4, ref('leaders_marketplace.group_chat_viewer'))]"/>
+    </record>
+
+    <!-- each group reads only its kind of chat -->
+    <record id="rule_chat_thread_customers" model="ir.rule">
+        <field name="name">Chat: customers' chats</field>
+        <field name="model_id" ref="model_leaders_chat_thread"/>
+        <field name="groups" eval="[(4, ref('leaders_marketplace.group_chat_customers'))]"/>
+        <field name="domain_force">[('kind', '=', 'admin'), ('vendor_id', '=', False)]</field>
+        <field name="perm_write" eval="False"/><field name="perm_create" eval="False"/><field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="rule_chat_thread_vendors" model="ir.rule">
+        <field name="name">Chat: vendors' chats</field>
+        <field name="model_id" ref="model_leaders_chat_thread"/>
+        <field name="groups" eval="[(4, ref('leaders_marketplace.group_chat_vendors'))]"/>
+        <field name="domain_force">[('kind', '=', 'admin'), ('vendor_id', '!=', False)]</field>
+        <field name="perm_write" eval="False"/><field name="perm_create" eval="False"/><field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="rule_chat_thread_product_admin" model="ir.rule">
+        <field name="name">Chat: product questions of the management</field>
+        <field name="model_id" ref="model_leaders_chat_thread"/>
+        <field name="groups" eval="[(4, ref('leaders_marketplace.group_chat_product_admin'))]"/>
+        <field name="domain_force">[('kind', '=', 'product'), ('answered_by', '=', 'admin')]</field>
+        <field name="perm_write" eval="False"/><field name="perm_create" eval="False"/><field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="rule_chat_thread_product_vendor" model="ir.rule">
+        <field name="name">Chat: product questions of the vendors</field>
+        <field name="model_id" ref="model_leaders_chat_thread"/>
+        <field name="groups" eval="[(4, ref('leaders_marketplace.group_chat_product_vendor'))]"/>
+        <field name="domain_force">[('kind', '=', 'product'), ('answered_by', '=', 'vendor')]</field>
+        <field name="perm_write" eval="False"/><field name="perm_create" eval="False"/><field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="rule_chat_message_customers" model="ir.rule">
+        <field name="name">Chat: messages of the customers' chats</field>
+        <field name="model_id" ref="model_leaders_chat_message"/>
+        <field name="groups" eval="[(4, ref('leaders_marketplace.group_chat_customers'))]"/>
+        <field name="domain_force">[('thread_id.kind', '=', 'admin'), ('thread_id.vendor_id', '=', False)]</field>
+        <field name="perm_write" eval="False"/><field name="perm_create" eval="False"/><field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="rule_chat_message_vendors" model="ir.rule">
+        <field name="name">Chat: messages of the vendors' chats</field>
+        <field name="model_id" ref="model_leaders_chat_message"/>
+        <field name="groups" eval="[(4, ref('leaders_marketplace.group_chat_vendors'))]"/>
+        <field name="domain_force">[('thread_id.kind', '=', 'admin'), ('thread_id.vendor_id', '!=', False)]</field>
+        <field name="perm_write" eval="False"/><field name="perm_create" eval="False"/><field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="rule_chat_message_product_admin" model="ir.rule">
+        <field name="name">Chat: messages of the product questions of the management</field>
+        <field name="model_id" ref="model_leaders_chat_message"/>
+        <field name="groups" eval="[(4, ref('leaders_marketplace.group_chat_product_admin'))]"/>
+        <field name="domain_force">[('thread_id.kind', '=', 'product'), ('thread_id.answered_by', '=', 'admin')]</field>
+        <field name="perm_write" eval="False"/><field name="perm_create" eval="False"/><field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="rule_chat_message_product_vendor" model="ir.rule">
+        <field name="name">Chat: messages of the product questions of the vendors</field>
+        <field name="model_id" ref="model_leaders_chat_message"/>
+        <field name="groups" eval="[(4, ref('leaders_marketplace.group_chat_product_vendor'))]"/>
+        <field name="domain_force">[('thread_id.kind', '=', 'product'), ('thread_id.answered_by', '=', 'vendor')]</field>
+        <field name="perm_write" eval="False"/><field name="perm_create" eval="False"/><field name="perm_unlink" eval="False"/>
+    </record>
+</odoo>

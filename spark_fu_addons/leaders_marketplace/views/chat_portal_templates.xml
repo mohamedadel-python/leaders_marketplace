@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Vendor portal: the vendor's messages. Buyers' questions on the products the vendor answers, and the vendor's
+         chats with the platform's management (the same chats are in the website and the app). -->
+
+    <template id="lm_chat_state_badge" name="Chat Status Badge">
+        <t t-set="lm_tone" t-value="{'new': 'warning', 'in_progress': 'info', 'resolved': 'success', 'closed': 'secondary'}.get(lm_state, 'secondary')"/>
+        <span t-attf-class="lm-badge lm-badge--#{lm_tone}" t-att-data-state="lm_state" t-out="states.get(lm_state, lm_state)"/>
+    </template>
+
+    <template id="portal_vendor_messages" name="Vendor Messages">
+        <t t-call="leaders_marketplace.portal_vendor_layout">
+            <div class="lm-vendor-page" id="lm_vendor_messages">
+                <div class="lm-page-header">
+                    <div>
+                        <h1 class="lm-page-title">Messages</h1>
+                        <p class="lm-page-subtitle">Questions of buyers on your products, and your chats with Sparkfu management.</p>
+                    </div>
+                </div>
+
+                <section class="lm-panel mb-4" id="lm_chat_questions">
+                    <div class="lm-panel-header">
+                        <h2 class="lm-panel-title"><i class="fa fa-question-circle" aria-hidden="true"/> Buyers' questions</h2>
+                    </div>
+                    <div class="lm-panel-body">
+                        <div class="lm-chips" id="lm_chat_filters">
+                            <a href="/my/vendor/messages" t-attf-class="lm-chip #{'active' if lm_flt == 'all' else ''}">All <span class="lm-chip-count" t-esc="q_total"/></a>
+                            <a href="/my/vendor/messages?filter=unread" t-attf-class="lm-chip #{'active' if lm_flt == 'unread' else ''}">Unread <span class="lm-chip-count" t-esc="len(q_unread)"/></a>
+                            <a href="/my/vendor/messages?filter=read" t-attf-class="lm-chip #{'active' if lm_flt == 'read' else ''}">Read <span class="lm-chip-count" t-esc="q_total - len(q_unread)"/></a>
+                        </div>
+                        <div t-if="questions" class="lm-chat-list">
+                            <a t-foreach="questions" t-as="q" t-attf-href="/my/vendor/messages/#{q.id}"
+                               t-attf-class="lm-chat-row #{'is-unread' if q_unread.get(q.id) else ''}" t-att-id="'lm_chat_%s' % q.id">
+                                <div class="lm-chat-row-main">
+                                    <div class="lm-chat-row-title" t-esc="q.product_tmpl_id.display_name"/>
+                                    <div class="lm-chat-row-sub"><span t-esc="q.owner_name"/> · <span t-esc="q.last_text"/></div>
+                                </div>
+                                <div class="lm-chat-row-side">
+                                    <span t-if="q.last_message_date" class="small text-muted" t-esc="q.last_message_date" t-options="{'widget': 'datetime'}"/>
+                                    <span t-if="q_unread.get(q.id)" class="lm-badge lm-badge--primary" t-esc="q_unread[q.id]"/>
+                                    <span t-if="q._leaders_closed_reason()" class="lm-badge lm-badge--secondary">Read only</span>
+                                </div>
+                            </a>
+                        </div>
+                        <t t-else="">
+                            <t t-call="leaders_marketplace.lm_empty_state">
+                                <t t-set="lm_icon" t-value="'fa-comments-o'"/>
+                                <t t-set="lm_message">No questions about your products yet</t>
+                            </t>
+                        </t>
+                    </div>
+                </section>
+
+                <section class="lm-panel" id="lm_chat_admin">
+                    <div class="lm-panel-header">
+                        <h2 class="lm-panel-title"><i class="fa fa-headphones" aria-hidden="true"/> Sparkfu management</h2>
+                        <a href="/my/vendor/messages/new" class="btn btn-primary" id="lm_chat_new"><i class="fa fa-plus" aria-hidden="true"/> New chat</a>
+                    </div>
+                    <div class="lm-panel-body">
+                        <p class="lm-help" id="lm_chat_vs_tickets">Chat is for questions. For complaints and disputes, open a support ticket.</p>
+                        <p t-if="working_hours" class="lm-help" id="lm_chat_hours"><i class="fa fa-clock-o" aria-hidden="true"/> <t t-esc="working_hours"/></p>
+                        <div t-if="admin_chats" class="lm-chat-list">
+                            <a t-foreach="admin_chats" t-as="c" t-attf-href="/my/vendor/messages/#{c.id}"
+                               t-attf-class="lm-chat-row #{'is-unread' if a_unread.get(c.id) else ''}" t-att-id="'lm_chat_%s' % c.id">
+                                <div class="lm-chat-row-main">
+                                    <div class="lm-chat-row-title">Sparkfu Support <t t-if="c.product_tmpl_id">- <t t-esc="c.product_tmpl_id.display_name"/></t></div>
+                                    <div class="lm-chat-row-sub" t-esc="c.last_text"/>
+                                </div>
+                                <div class="lm-chat-row-side">
+                                    <span t-if="c.last_message_date" class="small text-muted" t-esc="c.last_message_date" t-options="{'widget': 'datetime'}"/>
+                                    <span t-if="a_unread.get(c.id)" class="lm-badge lm-badge--primary" t-esc="a_unread[c.id]"/>
+                                    <t t-set="lm_state" t-value="c.state"/>
+                                    <t t-call="leaders_marketplace.lm_chat_state_badge"/>
+                                </div>
+                            </a>
+                        </div>
+                        <t t-else="">
+                            <t t-call="leaders_marketplace.lm_empty_state">
+                                <t t-set="lm_icon" t-value="'fa-comments-o'"/>
+                                <t t-set="lm_message">No chats yet</t>
+                            </t>
+                        </t>
+                    </div>
+                </section>
+            </div>
+        </t>
+    </template>
+
+    <template id="portal_vendor_chat_new" name="Vendor New Management Chat">
+        <t t-call="leaders_marketplace.portal_vendor_layout">
+            <div class="lm-vendor-page" id="lm_vendor_chat_new">
+                <div class="lm-page-header">
+                    <div>
+                        <h1 class="lm-page-title">New chat</h1>
+                        <p class="lm-page-subtitle">Write to Sparkfu management. A member of the team will answer you.</p>
+                    </div>
+                </div>
+                <div t-if="error" class="alert alert-danger" role="alert" id="lm_form_error" t-esc="error"/>
+                <form action="/my/vendor/messages/new" method="post" enctype="multipart/form-data" class="lm-panel lm-validate" id="lm_chat_new_form">
+                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                    <div class="lm-panel-body">
+                        <p class="lm-help">Chat is for questions. For complaints and disputes, open a support ticket.</p>
+                        <div class="lm-form-field">
+                            <label class="form-label" for="lm_chat_new_text">Message</label>
+                            <textarea id="lm_chat_new_text" name="text" class="form-control" rows="5" placeholder="Write your message" t-att-maxlength="max_text" t-esc="text"/>
+                        </div>
+                        <div class="lm-form-field mt-2">
+                            <label class="form-label" for="lm_chat_new_files">Files</label>
+                            <input id="lm_chat_new_files" type="file" name="files" class="form-control" multiple="multiple" accept=".jpg,.jpeg,.png,.pdf,.doc,.docx,.xls,.xlsx"/>
+                            <div class="lm-help">JPG, PNG, PDF, Word or Excel, up to 10 MB each.</div>
+                        </div>
+                        <button class="btn btn-primary mt-3" data-lm-loading="1"><i class="fa fa-paper-plane" aria-hidden="true"/> Send</button>
+                        <a href="/my/vendor/messages" class="btn btn-outline-secondary mt-3">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </t>
+    </template>
+
+    <!-- one message; the script of the page builds the same markup for the ones that arrive -->
+    <template id="lm_chat_message" name="Chat Message">
+        <div t-attf-class="lm-chat-msg #{'lm-chat-msg--system' if m['auto'] else ('lm-chat-msg--mine' if m['mine'] else 'lm-chat-msg--other')}"
+             t-att-data-id="m['id']">
+            <img t-if="not m['auto']" class="lm-chat-avatar" t-att-src="m['avatarUrl']" alt=""/>
+            <div class="lm-chat-bubble">
+                <div class="lm-chat-meta"><strong t-out="m['senderName']"/> · <time t-att-datetime="m['createdAt']" t-att-data-iso="m['createdAt']" t-out="m['createdAt']"/></div>
+                <div t-if="m['text']" class="lm-chat-text" t-out="m['text']"/>
+                <div t-if="m['files']" class="lm-chat-files">
+                    <t t-foreach="m['files']" t-as="f">
+                        <a t-att-href="f['url']" target="_blank" rel="noopener" class="lm-chat-file">
+                            <img t-if="f['isImage']" t-att-src="f['url']" t-att-alt="f['name']" class="lm-chat-image"/>
+                            <span t-else=""><i class="fa fa-paperclip" aria-hidden="true"/> <t t-out="f['name']"/></span>
+                        </a>
+                    </t>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <template id="portal_vendor_chat" name="Vendor Chat">
+        <t t-call="leaders_marketplace.portal_vendor_layout">
+            <div class="lm-vendor-page" id="lm_vendor_chat">
+                <div class="lm-page-header">
+                    <div>
+                        <a href="/my/vendor/messages" class="small"><i class="fa fa-arrow-left lm-flip" aria-hidden="true"/> Messages</a>
+                        <div class="lm-page-heading">
+                            <h1 class="lm-page-title" t-if="thread.kind == 'product'" t-esc="view['counterpart']['name']"/>
+                            <h1 class="lm-page-title" t-else="">Sparkfu Support</h1>
+                            <t t-if="thread.kind == 'admin'">
+                                <t t-set="lm_state" t-value="thread.state"/>
+                                <t t-call="leaders_marketplace.lm_chat_state_badge"/>
+                            </t>
+                        </div>
+                        <p t-if="working_hours" class="lm-page-subtitle"><i class="fa fa-clock-o" aria-hidden="true"/> <t t-esc="working_hours"/></p>
+                    </div>
+                </div>
+
+                <div t-if="view.get('product')" class="lm-panel mb-3 lm-chat-product" id="lm_chat_product">
+                    <div class="lm-panel-body d-flex align-items-center gap-3">
+                        <img t-if="view['product'].get('image')" t-att-src="view['product']['image']" alt="" class="lm-chat-product-image"/>
+                        <div>
+                            <div class="fw-bold" t-esc="view['product']['name']"/>
+                            <div t-if="view['product'].get('price') or view['product'].get('rentPrice')" class="small text-muted"
+                                 t-esc="'%.2f' % ((view['product'].get('price') or view['product'].get('rentPrice')) / 100.0)"/>
+                            <div t-if="not view['product'].get('available', True)" class="small text-danger">This product is no longer available. The chat is read-only</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div t-if="thread.kind == 'product'" class="alert alert-light border" id="lm_chat_monitor_note" role="note">
+                    <i class="fa fa-eye" aria-hidden="true"/> Sparkfu management can view this chat
+                </div>
+
+                <div id="lm_chat" class="lm-panel"
+                     t-att-data-poll-url="'/my/vendor/messages/%s/poll' % thread.id"
+                     t-att-data-send-url="'/my/vendor/messages/%s/send' % thread.id"
+                     t-att-data-csrf="request.csrf_token()" t-att-data-last-id="last_id"
+                     t-att-data-readonly="'1' if view['readOnly'] else '0'" t-att-data-status="thread.state or ''"
+                     t-att-data-max-text="max_text" t-att-data-max-files="max_files" data-max-bytes="10485760" data-interval="3000">
+                    <div class="d-none" id="lm_chat_i18n" aria-hidden="true">
+                        <span data-key="too_long">Maximum 1000 characters</span>
+                        <span data-key="not_sent">Not sent. Try again</span>
+                        <span data-key="sending">Sending...</span>
+                        <span data-key="too_big">The file is larger than 10 MB</span>
+                        <span data-key="type">File type not allowed. Allowed: JPG, PNG, PDF, Word, Excel</span>
+                        <span data-key="too_many">Up to 5 files in a message</span>
+                        <span data-key="rate">Too many messages. Wait a minute and try again</span>
+                        <span data-key="retry">Try again</span>
+                        <span data-key="remove">Remove</span>
+                    </div>
+                    <div class="lm-chat-messages" id="lm_chat_messages" aria-live="polite">
+                        <t t-foreach="messages" t-as="m"><t t-call="leaders_marketplace.lm_chat_message"/></t>
+                        <p t-if="not messages" class="text-muted text-center" id="lm_chat_empty">No messages yet.</p>
+                    </div>
+                    <div class="lm-chat-footer">
+                        <div t-if="view['readOnly']" class="alert alert-secondary mb-0" id="lm_chat_readonly" role="status">
+                            <t t-if="view.get('readOnlyReason') == 'closed'">This chat is closed. Start a new chat with management</t>
+                            <t t-else="">This product is no longer available. The chat is read-only</t>
+                            <a t-if="thread.kind == 'admin'" href="/my/vendor/messages/new" class="btn btn-primary btn-sm ms-2">New chat</a>
+                        </div>
+                        <form t-else="" id="lm_chat_form" class="lm-chat-composer" autocomplete="off">
+                            <div id="lm_chat_error" class="text-danger small d-none" role="alert"/>
+                            <textarea id="lm_chat_text" name="text" class="form-control" rows="2" placeholder="Write your message" aria-label="Write your message"/>
+                            <ul id="lm_chat_picked" class="lm-chat-picked list-unstyled small"/>
+                            <div class="d-flex flex-wrap align-items-center gap-2 mt-2">
+                                <label class="btn btn-outline-secondary mb-0" for="lm_chat_files"><i class="fa fa-paperclip" aria-hidden="true"/> Attach a file</label>
+                                <input id="lm_chat_files" type="file" class="d-none" multiple="multiple" accept=".jpg,.jpeg,.png,.pdf,.doc,.docx,.xls,.xlsx"/>
+                                <span class="small text-muted ms-auto"><span id="lm_chat_count">0</span>/<t t-esc="max_text"/></span>
+                                <button type="submit" id="lm_chat_send" class="btn btn-primary" disabled="disabled"><i class="fa fa-paper-plane" aria-hidden="true"/> Send</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

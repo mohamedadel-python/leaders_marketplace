@@ -65,3 +65,6 @@ from . import vendor_service
 from . import service_provider
 from . import analytics
 from . import country_state
+from . import chat
+from . import chat_notify
+from . import chat_settings

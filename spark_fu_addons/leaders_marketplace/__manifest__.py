@@ -1,6 +1,6 @@
 {
     "name": "Leaders Marketplace",
-    "version": "18.0.4.0.235",
+    "version": "18.0.4.0.237",
     "summary": "Multi-vendor marketplace core for Odoo 18 Community",
     "category": "Sales/Marketplace",
     "author": "Mohamed Adel M&M",
@@ -11,6 +11,7 @@
     ],
     "data": [
         "security/leaders_marketplace_groups.xml",
+        "security/chat_security.xml",
         "security/ir.model.access.csv",
         "security/leaders_marketplace_rules.xml",
         "data/sequence_data.xml",
@@ -100,6 +101,9 @@
         "views/service_page_views.xml",
         "views/marketplace_product_menus.xml",
         "views/marketplace_category_views.xml",
+        "data/chat_data.xml",
+        "views/chat_views.xml",
+        "views/chat_portal_templates.xml",
     ],
     "demo": ["data/demo_catalog.xml"],
     "assets": {
@@ -107,6 +111,11 @@
             "leaders_marketplace/static/src/js/commission_plan_graph/commission_plan_graph.js",
             "leaders_marketplace/static/src/js/commission_plan_graph/commission_plan_graph.xml",
             "leaders_marketplace/static/src/js/commission_plan_graph/commission_plan_graph.scss",
+            "leaders_marketplace/static/src/js/chat_backend/chat_sound.js",
+            "leaders_marketplace/static/src/js/chat_backend/chat_alerts.js",
+            "leaders_marketplace/static/src/js/chat_backend/chat_form.js",
+            "leaders_marketplace/static/src/js/chat_backend/chat_form.xml",
+            "leaders_marketplace/static/src/js/chat_backend/chat_form.scss",
         ],
         "web.assets_frontend": [
             "leaders_marketplace/static/src/scss/portal/_tokens.scss",
@@ -115,10 +124,12 @@
             "leaders_marketplace/static/src/scss/portal/_vendor.scss",
             "leaders_marketplace/static/src/scss/portal/_vendor_apply.scss",
             "leaders_marketplace/static/src/scss/portal/_vendor_welcome.scss",
+            "leaders_marketplace/static/src/scss/portal/_chat.scss",
             "leaders_marketplace/static/src/scss/portal.scss",
             "leaders_marketplace/static/src/scss/portal/_spark_theme.scss",
             "leaders_marketplace/static/src/js/portal_actions.js",
             "leaders_marketplace/static/src/js/vendor_product_spec.js",
+            "leaders_marketplace/static/src/js/chat_portal.js",
         ]
     },
     "installable": True,

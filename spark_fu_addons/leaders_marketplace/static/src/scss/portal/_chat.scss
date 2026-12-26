@@ -1,0 +1,69 @@
+// Chat pages of the vendor portal: the list of chats and one conversation.
+.lm-chat-list { display: flex; flex-direction: column; gap: var(--lm-space-2); }
+.lm-chat-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--lm-space-3);
+    min-block-size: var(--lm-tap-size);
+    padding: var(--lm-space-2) var(--lm-space-3);
+    border: 1px solid var(--lm-border);
+    border-radius: var(--lm-radius);
+    color: inherit;
+    text-decoration: none;
+    background: var(--lm-surface);
+    &:hover { background: var(--lm-surface-muted); }
+    &.is-unread { border-color: var(--lm-primary); .lm-chat-row-title { font-weight: 700; } }
+    .lm-chat-row-main { min-inline-size: 0; flex: 1 1 auto; }
+    .lm-chat-row-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .lm-chat-row-sub { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--lm-text-muted); font-size: .85rem; }
+    .lm-chat-row-side { display: flex; align-items: center; gap: var(--lm-space-2); flex: 0 0 auto; }
+}
+
+.lm-chat-product-image { inline-size: 56px; block-size: 56px; object-fit: cover; border-radius: var(--lm-radius-sm); }
+
+#lm_chat {
+    display: flex;
+    flex-direction: column;
+    .lm-chat-messages {
+        display: flex;
+        flex-direction: column;
+        gap: var(--lm-space-2);
+        padding: var(--lm-space-3);
+        min-block-size: 220px;
+        max-block-size: 60vh;
+        overflow-y: auto;
+        background: var(--lm-surface-muted);
+    }
+    .lm-chat-footer { padding: var(--lm-space-3); border-block-start: 1px solid var(--lm-border); }
+}
+.lm-chat-msg {
+    display: flex;
+    &.lm-chat-msg--mine { justify-content: flex-start; .lm-chat-bubble { background: rgba(var(--lm-tone-primary-rgb), .14); } }
+    &.lm-chat-msg--other { justify-content: flex-start; .lm-chat-bubble { background: var(--lm-surface); border: 1px solid var(--lm-border); } }
+    &.lm-chat-msg--system { justify-content: center; .lm-chat-bubble { background: rgba(var(--lm-tone-warning-rgb), .16); font-size: .9rem; } }
+    align-items: flex-end;
+    gap: var(--lm-space-2);
+    &.lm-chat-msg--mine { flex-direction: row-reverse; }
+    .lm-chat-avatar { inline-size: 2.2rem; block-size: 2.2rem; border-radius: 50%; object-fit: cover; flex: none; background: var(--lm-border); }
+    .lm-chat-bubble { max-inline-size: 75%; padding: var(--lm-space-2) var(--lm-space-3); border-radius: var(--lm-radius); overflow-wrap: anywhere; }
+    .lm-chat-meta { font-size: .75rem; color: var(--lm-text-muted); margin-block-end: 2px; }
+    .lm-chat-text { white-space: pre-wrap; }
+    .lm-chat-files { display: flex; flex-direction: column; gap: var(--lm-space-1); margin-block-start: var(--lm-space-1); }
+    .lm-chat-image { max-inline-size: 100%; max-block-size: 220px; border-radius: var(--lm-radius-sm); }
+}
+.lm-chat-picked li { padding-block: 2px; }
+
+// the note that a message came, on the pages of the portal that are not a chat
+.lm-chat-toast {
+    position: fixed;
+    inset-block-end: 1.25rem;
+    inset-inline-end: 1.25rem;
+    z-index: 1080;
+    padding: 0.7rem 1.1rem;
+    border-radius: 0.6rem;
+    color: #fff;
+    background: var(--lm-primary, #031c6e);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    text-decoration: none;
+}

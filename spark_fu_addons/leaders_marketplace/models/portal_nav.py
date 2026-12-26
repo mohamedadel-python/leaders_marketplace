@@ -158,6 +158,8 @@ class LeadersPortalNav(models.AbstractModel):
             # Product Q&A (D3): only while its master switch is on.
             {"key": "questions", "url": "/my/vendor/questions", "icon": "fa-question-circle",
              "label": _("Questions"), "enabled": self.env["leaders.product.question"]._leaders_enabled()},
+            {"key": "messages", "url": "/my/vendor/messages", "icon": "fa-comments", "label": _("Messages"),
+             "badge": self._leaders_chat_unread()},
             {"key": "performance", "url": "/my/vendor/performance", "icon": "fa-line-chart",
              "label": _("Performance")},
             # Owner-only, mirroring what the routes enforce.
@@ -182,6 +184,17 @@ class LeadersPortalNav(models.AbstractModel):
             result.append(entry)
         return result
 
+    @api.model
+    def _leaders_chat_unread(self):
+        """Messages the signed-in vendor has not opened: buyers' questions and the management's answers."""
+        Thread = self.env["leaders.chat.thread"].sudo()
+        vendor = Thread._leaders_vendor_of(self.env.user)
+        if not vendor:
+            return 0
+        questions = Thread.search(Thread._leaders_visible_domain(self.env.user, "vendor"))
+        admin = Thread.search([("kind", "=", "admin"), ("vendor_id", "=", vendor.id)])
+        return sum(questions._leaders_unread("vendor").values()) + sum(admin._leaders_unread("owner").values())
+
     _DETAIL_LABELS = (
         (r"^/my/vendor/products/new", lambda s: _("New product")),
         (r"^/my/vendor/products/sell-existing", lambda s: _("Sell an existing product")),
@@ -193,6 +206,8 @@ class LeadersPortalNav(models.AbstractModel):
         (r"^/my/vendor/own-services/\d+", lambda s: _("Service details")),
         (r"^/my/vendor/returns/\d+", lambda s: _("Return details")),
         (r"^/my/vendor/disputes/\d+", lambda s: _("Dispute details")),
+        (r"^/my/vendor/messages/new", lambda s: _("New chat")),
+        (r"^/my/vendor/messages/\d+", lambda s: _("Chat")),
         (r"^/my/vendor/import/\d+", lambda s: _("Import job")),
         (r"^/my/vendor/finance/statement", lambda s: _("Statement of account")),
         (r"^/my/vendor/finance/settlement", lambda s: _("Settlement")),

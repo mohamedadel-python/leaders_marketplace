@@ -26,3 +26,6 @@ from . import vendor_join
 from . import storefront_item_requests
 from . import storefront_analytics
 from . import vendor_import_admin
+from . import chat_api
+from . import chat_portal
+from . import chat_backend
