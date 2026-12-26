@@ -1,6 +1,8 @@
 """Rentals of the project guide (feature 4): the platform rents the vendor's machine and re-rents it in its
 own name. The customer sees the platform's price (vendor price + margin), the vendor never sees the renter,
 every machine has an asset state and a movement log, and a rented machine leaves the website until returned."""
+from datetime import timedelta
+
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError, ValidationError
 
@@ -70,13 +72,16 @@ class ProductTemplateRent(models.Model):
 
     def _leaders_booked_periods(self, exclude=None):
         """The periods a machine is taken, from today on: [(from, to, with_customer)], oldest first. A period ends on
-        the day the machine comes back, which is also the first day the next renter may start."""
+        the day the machine comes back, which is also the first day the next renter may start. A machine still with
+        the customer after its end date is taken until it is returned: its period runs at least to tomorrow."""
         self.ensure_one()
         today = fields.Date.context_today(self)
+        tomorrow = today + timedelta(days=1)
         rentals = self.env["leaders.rental"].sudo().search([
-            ("product_tmpl_id", "=", self.id), ("state", "in", ("reserved", "with_customer")),
-            ("date_end", ">", today), ("id", "not in", exclude.ids if exclude else [])], order="date_start, id")
-        return [(r.date_start, r.date_end, r.state == "with_customer") for r in rentals]
+            ("product_tmpl_id", "=", self.id), ("id", "not in", exclude.ids if exclude else []), "|",
+            "&", ("state", "=", "reserved"), ("date_end", ">", today), ("state", "=", "with_customer")], order="date_start, id")
+        return [(r.date_start, max(r.date_end, tomorrow) if r.state == "with_customer" else r.date_end, r.state == "with_customer")
+                for r in rentals]
 
     def _leaders_available_from(self, exclude=None):
         """The first day the machine is free to start a rental (today when nobody has it)."""
@@ -158,6 +163,7 @@ class LeadersRental(models.Model):
 
     @api.constrains("date_start", "date_end", "product_tmpl_id")
     def _check_rental(self):
+        today = fields.Date.context_today(self)
         for rec in self:
             if rec.date_end < rec.date_start:
                 raise ValidationError(_("The rental cannot end before it starts."))
@@ -168,6 +174,10 @@ class LeadersRental(models.Model):
             clash = self.search_count([("id", "!=", rec.id), ("product_tmpl_id", "=", rec.product_tmpl_id.id),
                                        ("state", "in", ("reserved", "with_customer")),
                                        ("date_start", "<", rec.date_end), ("date_end", ">", rec.date_start)])
+            if not clash and rec.state == "reserved" and rec.date_start <= today:
+                # a machine that is still with its customer after the end date is not back yet
+                clash = self.search_count([("id", "!=", rec.id), ("product_tmpl_id", "=", rec.product_tmpl_id.id),
+                                           ("state", "=", "with_customer"), ("date_end", "<=", today)])
             if clash and rec.state in ("reserved", "with_customer"):
                 free = rec.product_tmpl_id._leaders_available_from(exclude=rec)
                 raise ValidationError(_("This machine is already rented over these dates. It is free from %s.", free))

@@ -914,6 +914,16 @@ class TestStorefrontBuyListingAndPayment(TestStorefrontApi):
         self.assertIn(str(today + timedelta(days=8)), str(clash))  # the back-to-back day is taken too
         self.assertEqual(rental._leaders_vendor_view()[0]["area"], cairo.name)
         self.assertNotIn("renter", str(rental._leaders_vendor_view()))
+        # the customer keeps the machine after the end date: it is not free until it comes back
+        rental.write({"date_start": today - timedelta(days=10), "date_end": today - timedelta(days=3)})
+        status, late = self.get("/products/%s" % self.eq.leaders_slug)
+        self.assertTrue(late["rentedNow"])
+        self.assertEqual(late["availableFrom"], str(today + timedelta(days=1)))
+        self.assertEqual(late["bookedPeriods"][0], {"from": str(today - timedelta(days=10)), "to": str(today + timedelta(days=1)),
+                                                     "status": "withCustomer"})
+        r, today_booking = self.send("POST", "/equipment-requests", dict(
+            book, contractAccepted=True, rentPeriod="day", startDate=str(today)), token=token)
+        self.assertEqual(r.status_code, 422, today_booking)  # not back yet: it cannot start today
         rental.return_photo_ids = [(0, 0, {"name": "r.png", "datas": base64.b64encode(PNG)})]
         rental.action_return()
         self.assertEqual(self.eq.leaders_asset_state, "available")
