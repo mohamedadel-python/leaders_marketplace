@@ -69,7 +69,7 @@ DEMO_EQUIPMENT = [
     ("light_towers", "Generac Lighting Tower Used", "برج إنارة جنراك مستعمل", "Generac", "MLT6", "original", "used", 6, "kw", "diesel", 260000, dict(hours=3100, year=2018, eng="Kubota D1105", size=1.1, insp=True, city="alexandria")),
     ("light_towers", "Kipor Hybrid Lighting Tower", "برج إنارة كيبور هجين", "Kipor", "KLT-4", "china", "new", 4, "kw", "hybrid", 185000, dict(city="giza")),
     ("load_banks", "Crestchic 1000 kW Load Bank", "بنك أحمال كريستشيك 1000 كيلووات", "Crestchic", "LB1000", "original", "new", 1000, "kw", "electric", 0, dict(rent=6000)),
-    ("load_banks", "Crestchic 400 kW Load Bank Refurbished", "بنك أحمال كريستشيك 400 كيلووات مجدد", "Crestchic", "LB400", "original", "refurbished", 400, "kw", "electric", 310000, dict(hours=900, year=2016, insp=True)),
+    ("load_banks", "Crestchic 400 kW Load Bank Refurbished", "بنك أحمال كريستشيك 400 كيلووات مجدد", "Crestchic", "LB400", "original", "used", 400, "kw", "electric", 310000, dict(hours=900, year=2016, insp=True)),
     ("load_banks", "Crestchic 200 kW Load Bank", "بنك أحمال كريستشيك 200 كيلووات", "Crestchic", "LB200", "original", "new", 200, "kw", "electric", 240000, dict(rent=2500)),
     ("loaders", "Komatsu WA320 Loader", "لودر كوماتسو WA320", "Komatsu", "WA320-8", "original", "used", 3.2, "m3", "diesel", 0, dict(hours=8200, year=2017, eng="Komatsu SAA6D107", size=6.7, insp=True, rent=9000, feat=True)),
     ("loaders", "JCB 3CX Backhoe Loader", "لودر حفار جي سي بي 3CX", "JCB", "3CX", "original", "new", 1.0, "m3", "diesel", 2400000, dict(eng="JCB Ecomax", size=4.4, rent=7000)),

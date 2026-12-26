@@ -1,8 +1,10 @@
 import os
 
+from lxml import etree
+
 from odoo import Command, fields
 from odoo.exceptions import UserError
-from odoo.tests import tagged
+from odoo.tests import Form, tagged
 from odoo.tests.common import TransactionCase
 
 
@@ -428,3 +430,49 @@ class TestVendorSplit(MarketplaceVendorCommon):
             ("partner_id", "=", self.customer.id), ("account_id", "=", receivable.id),
             ("parent_state", "=", "posted")]).mapped("balance"))
         self.assertAlmostEqual(balance, 0.0)
+
+
+@tagged("post_install", "-at_install")
+class TestOfferFormAutoFill(MarketplaceVendorCommon):
+    """The offer opened from a product asks only for what the team has to decide."""
+
+    def _offer_form(self, tmpl):
+        Offer = self.env["leaders.marketplace.offer"].with_context(default_product_tmpl_id=tmpl.id)
+        return Form(Offer, view="leaders_marketplace.view_marketplace_offer_form")
+
+    def test_the_product_and_the_vendor_location_fill_themselves(self):
+        tmpl = self.env["product.template"].create({"name": "Platform Truck", "type": "consu", "is_storable": True})
+        other = self.env["res.partner"].create({
+            "name": "Second Vendor", "is_marketplace_vendor": True, "vendor_state": "approved"})
+        form = self._offer_form(tmpl)
+        self.assertEqual(form.product_id, tmpl.product_variant_id)
+        form.vendor_id = self.vendor
+        self.assertEqual(form.stock_location_id, self.vendor.vendor_location_id)
+        form.vendor_id = other
+        self.assertEqual(form.stock_location_id, other.vendor_location_id)
+        self.assertTrue(other.vendor_location_id)
+        form.price = 10.0
+        offer = form.save()
+        self.assertEqual((offer.product_id, offer.vendor_id), (tmpl.product_variant_id, other))
+
+    def test_a_product_with_several_variants_is_still_chosen_by_hand(self):
+        attribute = self.env["product.attribute"].create({"name": "Power"})
+        values = self.env["product.attribute.value"].create(
+            [{"name": name, "attribute_id": attribute.id} for name in ("10", "20")])
+        tmpl = self.env["product.template"].create({
+            "name": "Two Sizes", "type": "consu", "is_storable": True,
+            "attribute_line_ids": [Command.create({"attribute_id": attribute.id,
+                                                   "value_ids": [Command.set(values.ids)]})]})
+        self.assertFalse(self._offer_form(tmpl).product_id)
+
+    def test_the_generated_sku_does_not_block_saving_from_the_product(self):
+        """The web client checks required fields of the list and the pop-up together; the code is made on save."""
+        for xmlid, model, path in (
+                ("view_marketplace_offer_form", "leaders.marketplace.offer", "//field[@name='seller_sku']"),
+                ("view_product_template_marketplace_base", "product.template",
+                 "//field[@name='marketplace_offer_ids']//field[@name='seller_sku']")):
+            view = self.env.ref("leaders_marketplace.%s" % xmlid)
+            arch = etree.fromstring(self.env[model].get_view(view_id=view.id, view_type="form")["arch"])
+            nodes = arch.xpath(path)
+            self.assertTrue(nodes, model)
+            self.assertEqual({node.get("required") for node in nodes}, {"0"}, model)

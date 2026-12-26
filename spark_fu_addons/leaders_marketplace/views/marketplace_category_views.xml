@@ -10,7 +10,19 @@
         <field name="priority">90</field>
         <field name="arch" type="xml">
             <form string="Category">
+                <header groups="leaders_marketplace.group_marketplace_manager">
+                    <button name="action_leaders_approve" type="object" string="Approve" class="btn-primary"
+                            invisible="not leaders_pending_review"
+                            help="The name is right: the category joins the website."/>
+                    <button name="action_leaders_merge" type="object" string="Merge into another category"
+                            invisible="not leaders_pending_review"
+                            help="The vendor wrote an existing category differently: move its products to that one and remove this one."/>
+                </header>
                 <sheet>
+                    <div class="alert alert-warning" role="alert" invisible="not leaders_pending_review">
+                        A vendor's sheet introduced this category. It stays hidden from the website until you approve it or merge it into the right category.
+                    </div>
+                    <field name="leaders_pending_review" invisible="1"/>
                     <field name="image_1920" widget="image" class="oe_avatar" options="{'preview_image': 'image_128'}"
                            help="The category picture: the photo on the category card of the website. One image is enough; the small icon below is optional."/>
                     <div class="oe_title">
@@ -31,7 +43,7 @@
                             <field name="leaders_can_rent" string="Can be rented"
                                    help="On: the products of this category can be offered for rent. Off: sale only."/>
                             <field name="leaders_accepts_used" string="Accepts used products"
-                                   help="On: vendors may list used or refurbished products in this category."/>
+                                   help="On: vendors may list used products in this category."/>
                             <field name="leaders_inspection_required" string="Inspection before publishing" invisible="not leaders_accepts_used"
                                    help="On: a used product of this category is published only after the platform inspects it; the vendor pays the inspection."/>
                         </group>
@@ -79,9 +91,10 @@
         <field name="model">product.public.category</field>
         <field name="priority">90</field>
         <field name="arch" type="xml">
-            <list decoration-muted="leaders_hidden">
+            <list decoration-muted="leaders_hidden and not leaders_pending_review" decoration-warning="leaders_pending_review">
                 <field name="sequence" widget="handle"/>
                 <field name="display_name" string="Category"/>
+                <field name="leaders_pending_review" string="Waiting for review" optional="show"/>
                 <field name="leaders_can_rent" string="Can be rented" optional="show"/>
                 <field name="leaders_accepts_used" string="Accepts used" optional="show"/>
                 <field name="leaders_inspection_required" string="Inspection" optional="show"/>
@@ -123,6 +136,35 @@
         <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'view_mode': 'list', 'view_id': ref('view_public_category_marketplace_list')}), (0, 0, {'view_mode': 'form', 'view_id': ref('view_public_category_marketplace_form')})]"/>
     </record>
 
+    <record id="view_leaders_category_merge_wizard" model="ir.ui.view">
+        <field name="name">leaders.category.merge.wizard.form</field>
+        <field name="model">leaders.category.merge.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Merge a category">
+                <group>
+                    <field name="source_id" readonly="1" options="{'no_open': True}"/>
+                    <field name="product_count"/>
+                    <field name="target_id" options="{'no_create': True}"/>
+                </group>
+                <div class="text-muted">The products of the first category move to the second one and the first category is removed.</div>
+                <footer>
+                    <button name="action_merge" type="object" string="Merge" class="btn-primary"/>
+                    <button string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_marketplace_categories_review" model="ir.actions.act_window">
+        <field name="name">Categories to Review</field>
+        <field name="res_model">product.public.category</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('leaders_pending_review', '=', True)]</field>
+        <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'view_mode': 'list', 'view_id': ref('view_public_category_marketplace_list')}), (0, 0, {'view_mode': 'form', 'view_id': ref('view_public_category_marketplace_form')})]"/>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No category is waiting for review</p>
+            <p>A category a vendor adds from an import sheet appears here until you approve it or merge it into an existing one.</p></field>
+    </record>
+
     <!-- Categories becomes a menu of the four sections (it opened every category in one list before) -->
     <record id="menu_leaders_category" model="ir.ui.menu">
         <field name="action" eval="False"/>
@@ -135,4 +177,6 @@
               action="action_marketplace_categories_parts" sequence="30"/>
     <menuitem id="menu_marketplace_categories_services" name="Services" parent="menu_leaders_category"
               action="action_marketplace_categories_services" sequence="40"/>
+    <menuitem id="menu_marketplace_categories_review" name="Categories to Review" parent="menu_leaders_category"
+              action="action_marketplace_categories_review" sequence="50"/>
 </odoo>

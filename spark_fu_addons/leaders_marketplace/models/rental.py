@@ -6,7 +6,7 @@ from odoo.exceptions import UserError, ValidationError
 
 ASSET_STATES = [("available", "Available"), ("reserved", "Reserved"), ("rented", "With a customer"),
                 ("inspection", "In inspection"), ("maintenance", "In maintenance"), ("out_of_service", "Out of service")]
-HIDDEN_ASSET_STATES = ("rented", "out_of_service")  # not shown on the storefront
+HIDDEN_ASSET_STATES = ("out_of_service",)  # not shown on the storefront (a rented machine stays: it shows when it is free)
 LONG_RENT_MONTHS = 24  # over two years: new equipment only
 
 
@@ -67,6 +67,25 @@ class ProductTemplateRent(models.Model):
         if self._leaders_rent_margin() or minimum:
             margin = max(margin, minimum)
         return round(vendor_price + margin, 2)
+
+    def _leaders_booked_periods(self, exclude=None):
+        """The periods a machine is taken, from today on: [(from, to, with_customer)], oldest first. A period ends on
+        the day the machine comes back, which is also the first day the next renter may start."""
+        self.ensure_one()
+        today = fields.Date.context_today(self)
+        rentals = self.env["leaders.rental"].sudo().search([
+            ("product_tmpl_id", "=", self.id), ("state", "in", ("reserved", "with_customer")),
+            ("date_end", ">", today), ("id", "not in", exclude.ids if exclude else [])], order="date_start, id")
+        return [(r.date_start, r.date_end, r.state == "with_customer") for r in rentals]
+
+    def _leaders_available_from(self, exclude=None):
+        """The first day the machine is free to start a rental (today when nobody has it)."""
+        self.ensure_one()
+        day = fields.Date.context_today(self)
+        for start, end, _with_customer in self._leaders_booked_periods(exclude):
+            if start <= day < end:
+                day = end
+        return day
 
     def _leaders_set_asset_state(self, state, rental=False, note=False):
         for tmpl in self:
@@ -145,11 +164,13 @@ class LeadersRental(models.Model):
             months = (rec.date_end - rec.date_start).days / 30.0
             if months > LONG_RENT_MONTHS and rec.product_tmpl_id.leaders_condition != "new":
                 raise ValidationError(_("Rentals over two years are for new equipment only."))
+            # the day a rental ends is the day the next one may start
             clash = self.search_count([("id", "!=", rec.id), ("product_tmpl_id", "=", rec.product_tmpl_id.id),
                                        ("state", "in", ("reserved", "with_customer")),
-                                       ("date_start", "<=", rec.date_end), ("date_end", ">=", rec.date_start)])
+                                       ("date_start", "<", rec.date_end), ("date_end", ">", rec.date_start)])
             if clash and rec.state in ("reserved", "with_customer"):
-                raise ValidationError(_("This machine is already rented over these dates."))
+                free = rec.product_tmpl_id._leaders_available_from(exclude=rec)
+                raise ValidationError(_("This machine is already rented over these dates. It is free from %s.", free))
 
     def action_hand_over(self):
         self._leaders_check_backoffice("manager")

@@ -2,8 +2,8 @@
  *
  * The category option carries its field set (data-field-set: "equipment" or "part"); the
  * equipment block shows for equipment, the spare-part block for parts, and the used-equipment
- * block only when the condition is used or refurbished; the choices "for rent", "for sale", "used" and
- * "refurbished" are offered only when the chosen category accepts them; the inspection notice only when the category
+ * block only when the condition is used; the choices "for rent", "for sale" and "used"
+ * are offered only when the chosen category accepts them; the inspection notice only when the category
  * also asks for an inspection (data-inspection). Without this file every block shows.
  *
  * Also: "Other" in the brand list opens a text box; the model list follows the chosen
@@ -45,12 +45,15 @@
             return;
         }
         Array.prototype.forEach.call(select.options, function (option) {
+            if (!option.value) {
+                return; // the "Choose ..." text stays a text: never offered in the list
+            }
             var ok = allowed[option.value] !== false;
             option.hidden = !ok;
             option.disabled = !ok;
         });
         var current = select.options[select.selectedIndex];
-        if (current && current.disabled) {
+        if (current && current.disabled && current.value) { // nothing chosen yet stays unchosen
             var target = fallback && Array.prototype.some.call(select.options, function (o) {
                 return o.value === fallback && !o.disabled;
             }) ? fallback : null;
@@ -71,8 +74,8 @@
         // review applies later: rent, buy, used). No category chosen yet: everything is offered.
         var allows = function (name) { return !option || option.getAttribute(name) !== "0"; };
         restrict(form.querySelector("#lm_sp_listing"), {rent: allows("data-can-rent"), sale: allows("data-can-buy")}, null);
-        restrict(condition, {used: allows("data-accepts-used"), refurbished: allows("data-accepts-used")}, "new");
-        var used = condition && (condition.value === "used" || condition.value === "refurbished");
+        restrict(condition, {used: allows("data-accepts-used")}, "new");
+        var used = condition && condition.value === "used";
         form.querySelectorAll("[data-lm-spec]").forEach(function (block) {
             var kind = block.getAttribute("data-lm-spec");
             var visible = kind === "used" ? used : kind === fieldSet;

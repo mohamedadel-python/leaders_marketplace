@@ -14,8 +14,10 @@ from odoo import _, api, fields, models
 from odoo.exceptions import UserError, ValidationError
 from odoo.tools import html2plaintext
 
-CONDITIONS = [("new", "New"), ("used", "Used"), ("refurbished", "Refurbished")]
-USED_LIKE = ("used", "refurbished")
+from .name_match import fold
+
+CONDITIONS = [("new", "New"), ("used", "Used")]  # the project document: new or used only
+USED_LIKE = ("used",)
 CAPACITY_UNITS = [
     ("kva", "KVA"), ("kw", "kW"), ("ton", "Ton"), ("m3", "Cubic metre"),
     ("amp", "Ampere"), ("m", "Metre"), ("l", "Litre"),
@@ -123,9 +125,56 @@ class LeadersSource(models.Model):
                                                    "Empty: the source is not offered as an order source.")
     is_original = fields.Boolean("Original", help="Parts of this source are the maker's original parts "
                                                   "(the others are shown as aftermarket).")
+    # the list writes each language in its own column, whatever the language of the admin's screen
+    name_en = fields.Char("English name", compute="_compute_name_languages", inverse="_inverse_name_languages")
+    name_ar = fields.Char("Arabic name", compute="_compute_name_languages", inverse="_inverse_name_languages")
 
     def _product_field(self):
         return "leaders_source_id"
+
+    @api.model
+    def _leaders_arabic_lang(self):
+        return next((code for code, _name in self.env["res.lang"].get_installed() if code.startswith("ar")), False)
+
+    @api.depends("name")
+    def _compute_name_languages(self):
+        arabic = self._leaders_arabic_lang()
+        for rec in self:
+            stored = (rec.id and rec._fields["name"]._get_stored_translations(rec)) or {}
+            rec.name_en = stored.get("en_US") or False
+            rec.name_ar = stored.get(arabic) or False
+
+    def _inverse_name_languages(self):
+        arabic = self._leaders_arabic_lang()
+        wanted = [(rec, rec.name_en, rec.name_ar) for rec in self]
+        for rec, english, arabic_name in wanted:
+            values = {"en_US": english} if english else {}
+            if arabic:
+                values[arabic] = arabic_name or False  # empty: the English name shows in Arabic too
+            rec.update_field_translations("name", values)
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            label = vals.get("name_en") or vals.get("name") or vals.get("name_ar")
+            if not vals.get("name"):
+                vals["name"] = label
+            if not vals.get("code"):
+                vals["code"] = self._leaders_free_code(label)
+            # a source typed on screen is offered on the web and the app at once; data files say their own code
+            if not vals.get("api_code") and not self.env.context.get("install_mode"):
+                vals["api_code"] = vals["code"]
+        return super(LeadersSource, self.with_context(lang="en_US")).create(vals_list).with_env(self.env)
+
+    @api.model
+    def _leaders_free_code(self, label):
+        base = slug_ascii(label)[:40].strip("-") or "source"
+        code, number = base, 1
+        Source = self.sudo().with_context(active_test=False)
+        while Source.search_count(["|", ("code", "=", code), ("api_code", "=", code)]):
+            number += 1
+            code = "%s-%s" % (base, number)
+        return code
 
 
 class LeadersEnergySource(models.Model):
@@ -225,6 +274,8 @@ class LeadersEquipmentModel(models.Model):
             if not key:
                 continue
             found = self.with_context(active_test=False).search([("key", "=", key)], limit=1)
+            if not found:   # the same name written with another hamza, ta marbuta or diacritics
+                found = next((m for m in self.with_context(active_test=False).search([]) if fold(m.name) == fold(name)), found)
             result |= found or self.create({"name": name})
         return result
 
@@ -472,6 +523,8 @@ class ProductTemplate(models.Model):
         """The back-office form follows what the chosen subcategory accepts, like the vendor's form: a category
         that takes new products only does not keep 'used'; one that cannot be rented does not keep 'for rent'."""
         for tmpl in self:
+            # the view shows the sale price or the price per day by leaders_rentable: follow the choice before saving
+            tmpl.leaders_rentable = tmpl.leaders_listing_type == "rent"
             categs = tmpl.public_categ_ids.filtered(lambda c: c.leaders_slug or c.parent_id) or tmpl.public_categ_ids
             effective = categs[:1]._leaders_effective() if categs else False
             if not effective:
@@ -482,6 +535,7 @@ class ProductTemplate(models.Model):
                 fixed.append(_("The category %s accepts new products only: the condition is set to New.", effective.name))
             if tmpl.leaders_listing_type == "rent" and not effective.leaders_can_rent:
                 tmpl.leaders_listing_type = "sale"
+                tmpl.leaders_rentable = False
                 fixed.append(_("The category %s cannot be rented: the product is set for sale.", effective.name))
             if fixed:
                 return {"warning": {"title": _("The category does not allow this"), "message": "\n".join(fixed)}}

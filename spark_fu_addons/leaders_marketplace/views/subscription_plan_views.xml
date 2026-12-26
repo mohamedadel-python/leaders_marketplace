@@ -39,6 +39,7 @@
                 <field name="currency_id" column_invisible="1"/>
                 <field name="date_start"/>
                 <field name="date_end"/>
+                <field name="invoice_id" optional="show"/>
                 <field name="state" widget="badge" decoration-info="state == 'pending'" decoration-success="state == 'paid'"/>
                 <field name="create_date" string="Requested on"/>
             </list>
@@ -53,6 +54,7 @@
                     <button name="action_mark_paid" type="object" string="Payment received" class="btn-primary"
                             invisible="state != 'pending'" confirm="Confirm that the vendor paid this subscription? Their products stay on the website for the plan's period."/>
                     <button name="action_cancel" type="object" string="Cancel" invisible="state != 'pending'"/>
+                    <button name="action_open_invoice" type="object" string="Open the invoice" invisible="not invoice_id"/>
                     <field name="state" widget="statusbar"/>
                 </header>
                 <sheet>
@@ -69,6 +71,8 @@
                             <field name="date_start"/>
                             <field name="date_end"/>
                             <field name="paid_on"/>
+                            <field name="invoice_id"/>
+                            <field name="payment_id"/>
                         </group>
                     </group>
                 </sheet>

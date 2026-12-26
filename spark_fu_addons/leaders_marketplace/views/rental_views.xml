@@ -138,7 +138,7 @@
                     <group>
                         <group string="Asset">
                             <field name="leaders_asset_code" help="The platform&#x27;s number for this rental machine, used on rental papers and the asset log."/>
-                            <field name="leaders_asset_state" help="Where the machine is now: available, reserved, with a customer, in inspection, in maintenance or out of service. With a customer or out of service hides it from the website."/>
+                            <field name="leaders_asset_state" help="Where the machine is now: available, reserved, with a customer, in inspection, in maintenance or out of service. Out of service hides it from the website; a machine with a customer stays, with the days it is taken."/>
                         </group>
                         <group string="Vendor price agreement">
                             <field name="leaders_rent_margin_percent" help="The platform&#x27;s margin added to the vendor&#x27;s rent per day for this machine only. 0: the subcategory&#x27;s margin, else the platform&#x27;s margin from the settings."/>

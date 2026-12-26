@@ -33,10 +33,10 @@
                                 <field name="marketplace_rent_margin_min"/>
                             </div>
                         </setting>
-                        <setting string="Inspection cost billed to the vendor" help="Off (default): the inspection cost is added to the price the buyer sees. On: the price stays the vendor's own and the inspection cost is billed to the vendor when the inspection matches the listing.">
+                        <setting string="Inspection cost kept out of the price" help="The vendor always pays the inspection when it matches the listing. Off (default): the cost is also added to the price the buyer sees. On: the price stays the vendor's own.">
                             <field name="marketplace_inspection_separate"/>
                         </setting>
-                        <setting string="Inspection that does not match" help="The vendor pays the inspection when it shows the product does not match its listing: deducted from the next settlement, or billed on its own invoice. The reviewer can change the amount and the way for one case.">
+                        <setting string="How the vendor pays an inspection" help="Deducted from the next settlement, or billed on its own invoice. For a product that does not match its listing, the reviewer can change the amount and the way for one case.">
                             <field name="marketplace_inspection_fee_mode" widget="radio"/>
                             <div class="mt-2">
                                 <label for="marketplace_inspection_fee_amount" class="o_light_label"/>
@@ -191,6 +191,9 @@
                         <setting string="Import: Download Images from URLs" invisible="not marketplace_vendor_bulk_import_enabled" help="Off (default): image_url cells are ignored with a warning. On: the server downloads public http/https images (ports 80/443, no redirects, size limit).">
                             <field name="marketplace_vendor_import_allow_image_urls"/>
                         </setting>
+                        <setting string="Import: Vendors May Add New Categories" invisible="not marketplace_vendor_bulk_import_enabled" help="On: a new category written in a sheet is created hidden and waits for your review (a near spelling of an existing category is never created, the vendor is asked 'did you mean'). Off: only existing categories are accepted.">
+                            <field name="marketplace_vendor_import_new_categories"/>
+                        </setting>
                         <setting string="Vendor Write API" help="Let vendor owners create API keys (portal page /my/vendor/api) and manage offers, orders, returns and read finance through /api/v1/vendor with a bearer key. Documentation: /api/v1/openapi.json.">
                             <field name="marketplace_vendor_api_write_enabled"/>
                         </setting>
@@ -215,6 +218,9 @@
                         </setting>
                         <setting string="Vendor Image Max Size (MB)" help="Largest product image a vendor may upload from the portal. Non-image files are always refused.">
                             <field name="marketplace_vendor_image_max_mb"/>
+                        </setting>
+                        <setting string="Subscription Payments Journal" help="Where the money of a vendor's subscription is received. Empty: the first bank journal.">
+                            <field name="marketplace_subscription_payment_journal_id"/>
                         </setting>
                         <setting string="COD Cash Journal" invisible="not marketplace_fbl_enabled" help="Where the cash collected on delivery is received for platform-delivered (FBL) orders. Empty, nothing is booked and a chatter note is left instead.">
                             <field name="marketplace_cod_cash_journal_id"/>

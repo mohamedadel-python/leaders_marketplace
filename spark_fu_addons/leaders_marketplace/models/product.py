@@ -16,10 +16,13 @@ class ProductTemplate(models.Model):
     marketplace_state = fields.Selection([
         ("draft","Draft"),("pending","Pending Review"),("published","Published"),
         ("rejected","Rejected"),("suspended","Suspended")
-    ], default="draft", tracking=True, index=True)
-    marketplace_reject_reason = fields.Text()
-    marketplace_publish_date = fields.Datetime()
+    ], default="draft", tracking=True, index=True, copy=False)  # a duplicate waits for its own approval
+    marketplace_reject_reason = fields.Text(copy=False)
+    marketplace_publish_date = fields.Datetime(copy=False)
     marketplace_offer_ids = fields.One2many("leaders.marketplace.offer","product_tmpl_id")
+    leaders_vendor_price = fields.Monetary(
+        "Vendor's price", currency_field="currency_id", compute="_compute_leaders_vendor_price",
+        help="The price the vendor asked for on the submitted offer. The product's own price is set when it is approved.")
     marketplace_owner_vendor_id = fields.Many2one(
         "res.partner", string="Marketplace Content Owner", readonly=True, index=True,
         help="Vendor who created this product through the vendor portal. Only that "
@@ -92,6 +95,13 @@ class ProductTemplate(models.Model):
         if waiting:
             waiting._leaders_notify_reviewers_pending()
         return res
+
+    @api.depends("marketplace_owner_vendor_id", "marketplace_offer_ids.price", "marketplace_offer_ids.vendor_id")
+    def _compute_leaders_vendor_price(self):
+        for tmpl in self:
+            offers = tmpl.sudo().marketplace_offer_ids.filtered(
+                lambda o: o.vendor_id == tmpl.marketplace_owner_vendor_id)
+            tmpl.leaders_vendor_price = offers[:1].price
 
     def action_marketplace_publish_selected(self):
         """Publish the selected products that wait for review, in one go. A product that cannot be published yet
@@ -452,6 +462,23 @@ class MarketplaceOffer(models.Model):
         while "%s-%05d" % (code, number) in taken:
             number += 1
         return "%s-%05d" % (code, number)
+
+    @api.onchange("product_tmpl_id")
+    def _onchange_leaders_product(self):
+        """Opened from a product, the offer already knows what it sells; one of several variants is chosen by hand."""
+        for offer in self:
+            tmpl = offer.product_tmpl_id._origin
+            if offer.product_id._origin.product_tmpl_id != tmpl:
+                variants = tmpl.product_variant_ids
+                offer.product_id = variants if len(variants) == 1 else False
+
+    @api.onchange("vendor_id", "fulfillment_type")
+    def _onchange_leaders_stock_location(self):
+        """The stock of an offer sits in its vendor's own location."""
+        for offer in self:
+            vendor = offer.vendor_id._origin.commercial_partner_id
+            if vendor and (offer.fulfillment_type != "fbl" or vendor._leaders_fbl_enabled()):
+                offer.stock_location_id = vendor.sudo()._marketplace_stock_location(offer.fulfillment_type)
 
     @api.model_create_multi
     def create(self, vals_list):

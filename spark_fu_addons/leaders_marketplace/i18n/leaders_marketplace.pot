@@ -2315,11 +2315,17 @@ msgstr ""
 #: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_product_tag__active
 #: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_promo_code__active
 #: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_return_reason__active
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_service_provider__active
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_service_specialty__active
 #: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_shipping_provider__active
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_site_partner__active
 #: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_source__active
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_subscription_plan__active
 #: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_vendor_business_type__active
 #: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_vendor_delivery_zone__active
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_vendor_join_model__active
 #: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_vendor_penalty__active
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_vendor_service__active
 #: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_vendor_terms__active
 #: model:ir.model.fields.selection,name:leaders_marketplace.selection__leaders_marketplace_offer__discount_state__active
 #: model:ir.model.fields.selection,name:leaders_marketplace.selection__leaders_marketplace_offer__state__active
@@ -2327,10 +2333,6 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_products
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_staff
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_marketplace_offer_search
-#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_vendor_join_model__active
-#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_site_partner__active
-#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_subscription_plan__active
-#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_vendor_service__active
 msgid "Active"
 msgstr ""
 
@@ -2850,19 +2852,20 @@ msgid ""
 msgstr ""
 
 #. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_own_services
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_cancel_reason_form
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_cancel_reason_search
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_commission_rule_form
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_leaders_source_search
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_leaders_vendor_service_search
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_product_template_marketplace_base
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_product_template_marketplace_section_search
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_return_reason_form
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_return_reason_search
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_shipping_provider_form
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_vendor_delivery_zone_search
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_vendor_terms_form
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_vendor_terms_search
-#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_product_template_marketplace_base
-#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_product_template_marketplace_section_search
-#: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_own_services
-#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_leaders_vendor_service_search
 msgid "Archived"
 msgstr ""
 
@@ -3814,6 +3817,7 @@ msgid "Card"
 msgstr ""
 
 #. module: leaders_marketplace
+#. odoo-python
 #: model:ir.model.fields,field_description:leaders_marketplace.field_product_product__leaders_service_summary
 #: model:ir.model.fields,field_description:leaders_marketplace.field_product_template__leaders_service_summary
 #: code:addons/leaders_marketplace/models/vendor_service.py:0
@@ -4199,7 +4203,7 @@ msgstr ""
 #. module: leaders_marketplace
 #. odoo-python
 #: code:addons/leaders_marketplace/controllers/storefront_content.py:0
-msgid "Choose new, used or refurbished."
+msgid "Choose new or used."
 msgstr ""
 
 #. module: leaders_marketplace
@@ -6371,6 +6375,7 @@ msgstr ""
 #. module: leaders_marketplace
 #: model:ir.model.fields,field_description:leaders_marketplace.field_product_product__leaders_energy_id
 #: model:ir.model.fields,field_description:leaders_marketplace.field_product_template__leaders_energy_id
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_product_form
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_product_template_leaders_catalog
 msgid "Energy source"
 msgstr ""
@@ -10464,6 +10469,7 @@ msgstr ""
 
 #. module: leaders_marketplace
 #: model:ir.model.fields,help:leaders_marketplace.field_leaders_vendor_import__submit_after_import
+#: model:ir.model.fields,help:leaders_marketplace.field_leaders_vendor_import_wizard__submit_after_import
 msgid ""
 "New offers (and the products they create) are sent for review once created."
 msgstr ""
@@ -13139,6 +13145,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_dictionary__product_count
 #: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_energy_source__product_count
 #: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_source__product_count
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_category_merge_wizard__product_count
 msgid "Product Count"
 msgstr ""
 
@@ -13253,11 +13260,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/leaders_marketplace/models/portal_nav.py:0
 #: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_ship_wizard__line_ids
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_subscription_plan__max_products
+#: model:ir.ui.menu,name:leaders_marketplace.menu_marketplace_products
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_customer_marketplace_order_detail
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_my_home_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_leaders_source_list
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_vendor_return_form
-#: model:ir.ui.menu,name:leaders_marketplace.menu_marketplace_products
-#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_subscription_plan__max_products
 msgid "Products"
 msgstr ""
 
@@ -13277,8 +13285,9 @@ msgid "Products sold and invoiced by marketplace vendors."
 msgstr ""
 
 #. module: leaders_marketplace
+#: model:ir.actions.act_window,name:leaders_marketplace.action_marketplace_products_to_review
 #: model:ir.actions.act_window,name:leaders_marketplace.action_product_marketplace_review
-#: model:ir.ui.menu,name:leaders_marketplace.menu_products_to_review
+#: model:ir.ui.menu,name:leaders_marketplace.menu_marketplace_products_to_review
 msgid "Products to Review"
 msgstr ""
 
@@ -15058,6 +15067,7 @@ msgid "Serial number %s already exists."
 msgstr ""
 
 #. module: leaders_marketplace
+#. odoo-python
 #: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_customer_request__service
 #: model:ir.model.fields,field_description:leaders_marketplace.field_product_product__leaders_service_page
 #: model:ir.model.fields,field_description:leaders_marketplace.field_product_template__leaders_service_page
@@ -16151,6 +16161,7 @@ msgstr ""
 
 #. module: leaders_marketplace
 #: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_vendor_import__submit_after_import
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_vendor_import_wizard__submit_after_import
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_import
 msgid "Submit for review after import"
 msgstr ""
@@ -18144,23 +18155,31 @@ msgstr ""
 #. odoo-python
 #: code:addons/leaders_marketplace/models/portal_nav.py:0
 #: code:addons/leaders_marketplace/models/vendor_statement.py:0
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_change_request__vendor_id
 #: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_commission_achievement__vendor_id
 #: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_commission_line__vendor_id
 #: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_commission_plan_vendor__vendor_id
 #: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_commission_rule__vendor_id
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_contract_switch__vendor_id
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_customer_request__vendor_id
 #: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_fulfillment_group__vendor_id
 #: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_fulfillment_inbound__vendor_id
 #: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_fulfillment_inbound_line__vendor_id
 #: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_fulfillment_policy__vendor_id
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_inspection_mismatch_wizard__vendor_id
 #: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_marketplace_offer__vendor_id
 #: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_marketplace_offer_publish_log__vendor_id
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_rental__vendor_id
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_service_provider__vendor_id
 #: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_settlement__vendor_id
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_subscription_order__vendor_id
 #: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_vendor_api_key__vendor_id
 #: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_vendor_bank_change__vendor_id
 #: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_vendor_contract__vendor_id
 #: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_vendor_delivery_zone__vendor_id
 #: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_vendor_dispute__vendor_id
 #: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_vendor_import__vendor_id
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_vendor_import_wizard__vendor_id
 #: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_vendor_invoice__vendor_id
 #: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_vendor_invoice_line__vendor_id
 #: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_vendor_kpi__vendor_id
@@ -18169,18 +18188,26 @@ msgstr ""
 #: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_vendor_penalty__vendor_id
 #: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_vendor_reserve__vendor_id
 #: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_vendor_return__vendor_id
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_vendor_service__vendor_id
 #: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_vendor_statement_wizard__vendor_id
 #: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_wallet_transaction__vendor_id
+#: model:ir.model.fields,field_description:leaders_marketplace.field_res_users__leaders_is_vendor
 #: model:ir.model.fields,field_description:leaders_marketplace.field_sale_order_line__vendor_id
 #: model:ir.model.fields.selection,name:leaders_marketplace.selection__leaders_commission_rule__scope__vendor
 #: model:ir.model.fields.selection,name:leaders_marketplace.selection__leaders_vendor_order__cancelled_by_type__vendor
 #: model:ir.model.fields.selection,name:leaders_marketplace.selection__leaders_vendor_return__approved_by__vendor
+#: model:ir.model.fields.selection,name:leaders_marketplace.selection__product_template__leaders_warranty_provider__vendor
 #: model:ir.model.fields.selection,name:leaders_marketplace.selection__sale_order__leaders_cancelled_by_type__vendor
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.report_vendor_contract_document
-#: model_terms:ir.ui.view,arch_db:leaders_marketplace.report_vendor_invoice_document
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_cod_vendor_order_search
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_customer_request_form_equipment
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_leaders_vendor_service_search
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_marketplace_offer_search
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_product_template_marketplace_base
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_product_template_marketplace_search
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_product_template_marketplace_section_search
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_service_request_form
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_service_request_list
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_vendor_bank_change_search
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_vendor_contract_search
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_vendor_delivery_zone_search
@@ -18189,15 +18216,6 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_vendor_order_search
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_vendor_penalty_search
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_vendor_return_search
-#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_inspection_mismatch_wizard__vendor_id
-#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_product_template_marketplace_section_search
-#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_product_template_marketplace_base
-#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_customer_request__vendor_id
-#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_subscription_order__vendor_id
-#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_vendor_service__vendor_id
-#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_leaders_vendor_service_search
-#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_service_request_form
-#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_service_request_list
 msgid "Vendor"
 msgstr ""
 
@@ -19155,6 +19173,7 @@ msgstr ""
 
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.product_page_questions
+#: model:ir.model.fields,field_description:leaders_marketplace.field_product_public_category__leaders_pending_review
 msgid "Waiting for review"
 msgstr ""
 
@@ -19209,6 +19228,7 @@ msgstr ""
 
 #. module: leaders_marketplace
 #: model:ir.model.fields.selection,name:leaders_marketplace.selection__leaders_vendor_penalty__level__warning
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_import_job
 msgid "Warning"
 msgstr ""
 
@@ -21446,14 +21466,6 @@ msgid "The product is rejected and the vendor pays the inspection."
 msgstr ""
 
 #. module: leaders_marketplace
-#: model_terms:ir.ui.view,arch_db:leaders_marketplace.res_config_settings_view_form_marketplace
-msgid ""
-"The vendor pays the inspection when it shows the product does not match its "
-"listing: deducted from the next settlement, or billed on its own invoice. The"
-" reviewer can change the amount and the way for one case."
-msgstr ""
-
-#. module: leaders_marketplace
 #. odoo-python
 #: code:addons/leaders_marketplace/models/inspection_fee.py:0
 msgid "This product has no vendor to charge the inspection to."
@@ -21467,14 +21479,6 @@ msgstr ""
 #. module: leaders_marketplace
 #: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_inspection_mismatch_wizard__reason
 msgid "What does not match"
-msgstr ""
-
-#. module: leaders_marketplace
-#: model:ir.model.fields,help:leaders_marketplace.field_res_config_settings__marketplace_inspection_fee_mode
-msgid ""
-"When an inspection finds that a product does not match its listing, the "
-"vendor pays the inspection. The reviewer can still pick the other way for one"
-" case."
 msgstr ""
 
 #. module: leaders_marketplace
@@ -22255,7 +22259,7 @@ msgstr ""
 #. module: leaders_marketplace
 #. odoo-python
 #: code:addons/leaders_marketplace/models/rental.py:0
-msgid "This machine is already rented over these dates."
+msgid "This machine is already rented over these dates. It is free from %s."
 msgstr ""
 
 #. module: leaders_marketplace
@@ -22516,15 +22520,6 @@ msgid ""
 msgstr ""
 
 #. module: leaders_marketplace
-#: model:ir.model.fields,help:leaders_marketplace.field_product_product__leaders_inspection_cost
-#: model:ir.model.fields,help:leaders_marketplace.field_product_template__leaders_inspection_cost
-msgid ""
-"The pre-listing inspection the vendor paid. It is added to the price the "
-"buyer sees (never shown as an inspection fee), so the vendor gets it back "
-"when the machine sells. Only the platform sees it."
-msgstr ""
-
-#. module: leaders_marketplace
 #: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_customer_request__unit_price
 msgid "Unit price"
 msgstr ""
@@ -22712,8 +22707,11 @@ msgid "Auth API: sign-up email code"
 msgstr ""
 
 #. module: leaders_marketplace
+#: model:ir.model.fields,field_description:leaders_marketplace.field_product_product__leaders_offered_service_ids
 #: model:ir.model.fields,field_description:leaders_marketplace.field_product_product__leaders_service_ids
+#: model:ir.model.fields,field_description:leaders_marketplace.field_product_template__leaders_offered_service_ids
 #: model:ir.model.fields,field_description:leaders_marketplace.field_product_template__leaders_service_ids
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_product_template_leaders_catalog
 msgid "Available services"
 msgstr ""
 
@@ -23080,8 +23078,7 @@ msgstr ""
 
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_product_form
-msgid ""
-"Required for used and refurbished machines. Spare parts may fill them in too."
+msgid "Required for used machines. Spare parts may fill them in too."
 msgstr ""
 
 #. module: leaders_marketplace
@@ -23666,11 +23663,7 @@ msgstr ""
 
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_product_template_leaders_catalog
-msgid ""
-"New, used or refurbished. A used or refurbished machine also needs the year, "
-"the operating hours, the operation video and the meter and data plate photos,"
-" and may need an inspection before it is published. Oils and filters are new "
-"only. Required."
+msgid "New or used. A used machine also needs the year, the operating hours, the operation video and the meter and data plate photos, and may need an inspection before it is published. Oils and filters are new only. Required."
 msgstr ""
 
 #. module: leaders_marketplace
@@ -23795,16 +23788,12 @@ msgstr ""
 
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_product_template_leaders_catalog
-msgid ""
-"The year the machine was made. A filter on the website. Required for used and"
-" refurbished machines."
+msgid "The year the machine was made. A filter on the website. Required for used machines."
 msgstr ""
 
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_product_template_leaders_catalog
-msgid ""
-"How many hours the machine has run, as read on its hour meter. A filter on "
-"the website. Required for used and refurbished machines."
+msgid "How many hours the machine has run, as read on its hour meter. A filter on the website. Required for used machines."
 msgstr ""
 
 #. module: leaders_marketplace
@@ -23945,13 +23934,6 @@ msgstr ""
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_product_template_leaders_inspection
 msgid ""
-"What the vendor paid for the pre-listing inspection. It is added to the price"
-" the buyer sees."
-msgstr ""
-
-#. module: leaders_marketplace
-#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_product_template_leaders_inspection
-msgid ""
 "Other listings with the same model, capacity, year and hours: maybe the same "
 "machine listed twice. Check before approving."
 msgstr ""
@@ -23967,8 +23949,8 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_product_template_leaders_rent
 msgid ""
 "Where the machine is now: available, reserved, with a customer, in "
-"inspection, in maintenance or out of service. With a customer or out of "
-"service hides it from the website."
+"inspection, in maintenance or out of service. Out of service hides it from "
+"the website; a machine with a customer stays, with the days it is taken."
 msgstr ""
 
 #. module: leaders_marketplace
@@ -24362,9 +24344,7 @@ msgstr ""
 
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_product_form
-msgid ""
-"<i class=\"fa fa-search\" aria-hidden=\"true\"/> A used or refurbished "
-"product is inspected by the platform before it is published on the website."
+msgid "<i class=\"fa fa-search\" aria-hidden=\"true\"/> A used product is inspected by the platform before it is published on the website."
 msgstr ""
 
 #. module: leaders_marketplace
@@ -24642,7 +24622,7 @@ msgstr ""
 
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_public_category_marketplace_form
-msgid "On: vendors may list used or refurbished products in this category."
+msgid "On: vendors may list used products in this category."
 msgstr ""
 
 #. module: leaders_marketplace
@@ -25329,6 +25309,8 @@ msgstr ""
 
 #. module: leaders_marketplace
 #: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_customer_request__vendor_quote_price
+#: model:ir.model.fields,field_description:leaders_marketplace.field_product_product__leaders_vendor_price
+#: model:ir.model.fields,field_description:leaders_marketplace.field_product_template__leaders_vendor_price
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_equipment_request_form
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_service_request_form
 msgid "Vendor's price"
@@ -26594,6 +26576,7 @@ msgstr ""
 
 #. module: leaders_marketplace
 #: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_push_message__error
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_import_job
 msgid "Error"
 msgstr ""
 
@@ -27758,6 +27741,7 @@ msgid "Spare parts"
 msgstr ""
 
 #. module: leaders_marketplace
+#. odoo-python
 #: code:addons/leaders_marketplace/models/service_provider.py:0
 msgid "%(vendor)s offered to provide the service %(name)s."
 msgstr ""
@@ -27796,11 +27780,13 @@ msgid "<option value=\"\">Choose a service</option>"
 msgstr ""
 
 #. module: leaders_marketplace
+#. odoo-python
 #: code:addons/leaders_marketplace/models/service_provider.py:0
 msgid "A provider is the platform itself or one vendor."
 msgstr ""
 
 #. module: leaders_marketplace
+#. odoo-python
 #: code:addons/leaders_marketplace/models/service_provider.py:0
 msgid "A vendor offers to provide a service"
 msgstr ""
@@ -27812,6 +27798,7 @@ msgid "All governorates"
 msgstr ""
 
 #. module: leaders_marketplace
+#. odoo-python
 #: code:addons/leaders_marketplace/controllers/storefront_services.py:0
 msgid "At most 100 characters."
 msgstr ""
@@ -27822,26 +27809,31 @@ msgid "Change your offer"
 msgstr ""
 
 #. module: leaders_marketplace
+#. odoo-python
 #: code:addons/leaders_marketplace/models/service_provider.py:0
 msgid "Choose one of the platform's services, not a vendor's own service."
 msgstr ""
 
 #. module: leaders_marketplace
+#. odoo-python
 #: code:addons/leaders_marketplace/controllers/portal.py:0
 msgid "Choose one of the platform's services."
 msgstr ""
 
 #. module: leaders_marketplace
+#. odoo-python
 #: code:addons/leaders_marketplace/controllers/storefront_quotes.py:0
 msgid "Choose one of the providers of this service."
 msgstr ""
 
 #. module: leaders_marketplace
+#. odoo-python
 #: code:addons/leaders_marketplace/models/service_provider.py:0
 msgid "Choose the service and where you carry it out."
 msgstr ""
 
 #. module: leaders_marketplace
+#. odoo-python
 #: code:addons/leaders_marketplace/controllers/portal.py:0
 msgid "Choose where you carry it out, or tick all governorates."
 msgstr ""
@@ -27910,6 +27902,7 @@ msgid "Marketplace: Provider offer refused"
 msgstr ""
 
 #. module: leaders_marketplace
+#. odoo-python
 #: code:addons/leaders_marketplace/controllers/storefront_services.py:0
 msgid "Must be 1 or more."
 msgstr ""
@@ -27940,21 +27933,25 @@ msgid "One of the platform's services."
 msgstr ""
 
 #. module: leaders_marketplace
+#. odoo-python
 #: code:addons/leaders_marketplace/controllers/storefront_quotes.py:0
 msgid "Only a service request takes a provider."
 msgstr ""
 
 #. module: leaders_marketplace
+#. odoo-python
 #: code:addons/leaders_marketplace/models/service_provider.py:0
 msgid "Only a vendor's offer is sent for approval."
 msgstr ""
 
 #. module: leaders_marketplace
+#. odoo-python
 #: code:addons/leaders_marketplace/models/service_provider.py:0
 msgid "Only an offer waiting for approval can be approved."
 msgstr ""
 
 #. module: leaders_marketplace
+#. odoo-python
 #: code:addons/leaders_marketplace/models/service_provider.py:0
 msgid "Only an offer waiting for approval can be refused."
 msgstr ""
@@ -28100,6 +28097,7 @@ msgid "Text (English)"
 msgstr ""
 
 #. module: leaders_marketplace
+#. odoo-python
 #: code:addons/leaders_marketplace/models/service_provider.py:0
 msgid "The code is lower-case letters, digits and dashes only."
 msgstr ""
@@ -28127,16 +28125,19 @@ msgid "The number the customer knows (SF-1042); empty when the event has none."
 msgstr ""
 
 #. module: leaders_marketplace
+#. odoo-python
 #: code:addons/leaders_marketplace/models/service_provider.py:0
 msgid "The offer was approved: the vendor is a provider of the service."
 msgstr ""
 
 #. module: leaders_marketplace
+#. odoo-python
 #: code:addons/leaders_marketplace/models/service_provider.py:0
 msgid "The offer was refused: %s"
 msgstr ""
 
 #. module: leaders_marketplace
+#. odoo-python
 #: code:addons/leaders_marketplace/models/service_provider.py:0
 msgid "The platform is already a provider of this service."
 msgstr ""
@@ -28164,11 +28165,13 @@ msgid ""
 msgstr ""
 
 #. module: leaders_marketplace
+#. odoo-python
 #: code:addons/leaders_marketplace/controllers/portal.py:0
 msgid "The response time is a number of hours, from 1 to 1440."
 msgstr ""
 
 #. module: leaders_marketplace
+#. odoo-python
 #: code:addons/leaders_marketplace/models/service_provider.py:0
 msgid "The response time is a number of hours, up to 1440."
 msgstr ""
@@ -28237,6 +28240,7 @@ msgid ""
 msgstr ""
 
 #. module: leaders_marketplace
+#. odoo-python
 #: code:addons/leaders_marketplace/controllers/portal.py:0
 msgid "You already provide this service. Stop it first to change it."
 msgstr ""
@@ -28264,6 +28268,7 @@ msgid "Your offer to provide {{ object.service_id.name }} was refused"
 msgstr ""
 
 #. module: leaders_marketplace
+#. odoo-python
 #: code:addons/leaders_marketplace/controllers/portal.py:0
 msgid "Your offer was sent for approval."
 msgstr ""
@@ -28428,6 +28433,7 @@ msgid "Marketplace: build the weekly analytics report"
 msgstr ""
 
 #. module: leaders_marketplace
+#. odoo-python
 #: code:addons/leaders_marketplace/models/analytics.py:0
 msgid "New report"
 msgstr ""
@@ -28445,6 +28451,7 @@ msgid "One note per line."
 msgstr ""
 
 #. module: leaders_marketplace
+#. odoo-python
 #: code:addons/leaders_marketplace/models/analytics.py:0
 msgid "Only a draft can be rebuilt."
 msgstr ""
@@ -28470,6 +28477,7 @@ msgid "Rebuild from the data"
 msgstr ""
 
 #. module: leaders_marketplace
+#. odoo-python
 #: code:addons/leaders_marketplace/models/analytics.py:0
 msgid "Report of %s"
 msgstr ""
@@ -28526,6 +28534,7 @@ msgid ""
 msgstr ""
 
 #. module: leaders_marketplace
+#. odoo-python
 #: code:addons/leaders_marketplace/models/analytics.py:0
 msgid ""
 "The report cannot be published:\n"
@@ -28908,12 +28917,6 @@ msgid "Inspection cost %(amount)s billed to %(vendor)s (%(ref)s)."
 msgstr ""
 
 #. module: leaders_marketplace
-#: model:ir.model.fields,field_description:leaders_marketplace.field_res_config_settings__marketplace_inspection_separate
-#: model_terms:ir.ui.view,arch_db:leaders_marketplace.res_config_settings_view_form_marketplace
-msgid "Inspection cost billed to the vendor"
-msgstr ""
-
-#. module: leaders_marketplace
 #. odoo-python
 #: code:addons/leaders_marketplace/models/inspection_fee.py:0
 msgid "Inspection of %s"
@@ -28923,32 +28926,6 @@ msgstr ""
 #. odoo-python
 #: code:addons/leaders_marketplace/models/inspection_fee.py:0
 msgid "Inspection of the listing"
-msgstr ""
-
-#. module: leaders_marketplace
-#: model:ir.model.fields,help:leaders_marketplace.field_product_product__leaders_inspection_billed
-#: model:ir.model.fields,help:leaders_marketplace.field_product_template__leaders_inspection_billed
-msgid ""
-"The inspection cost was already billed to the vendor (when the marketplace "
-"bills it separately)."
-msgstr ""
-
-#. module: leaders_marketplace
-#: model:ir.model.fields,help:leaders_marketplace.field_res_config_settings__marketplace_inspection_separate
-msgid ""
-"Off (default): the inspection cost is added to the price the buyer sees, so "
-"the vendor gets it back when the product sells. On: the price stays the "
-"vendor's own, and the inspection cost is billed to the vendor when the "
-"inspection matches the listing (deducted from the settlement or on an "
-"invoice, as chosen below)."
-msgstr ""
-
-#. module: leaders_marketplace
-#: model_terms:ir.ui.view,arch_db:leaders_marketplace.res_config_settings_view_form_marketplace
-msgid ""
-"Off (default): the inspection cost is added to the price the buyer sees. On: "
-"the price stays the vendor's own and the inspection cost is billed to the "
-"vendor when the inspection matches the listing."
 msgstr ""
 
 #. module: leaders_marketplace
@@ -28974,4 +28951,468 @@ msgstr ""
 #. module: leaders_marketplace
 #: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_product_template_leaders_catalog
 msgid "Price per day"
+msgstr ""
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_product_template_leaders_inspection
+msgid "Charge the inspection cost to the vendor?"
+msgstr ""
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_product_template_leaders_inspection
+msgid "Charge the vendor for the inspection"
+msgstr ""
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.res_config_settings_view_form_marketplace
+msgid "How the vendor pays an inspection"
+msgstr ""
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,help:leaders_marketplace.field_res_config_settings__marketplace_inspection_fee_mode
+msgid ""
+"How the vendor pays an inspection. When the product does not match its "
+"listing, the reviewer can still pick the other way for that case."
+msgstr ""
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,field_description:leaders_marketplace.field_res_config_settings__marketplace_inspection_separate
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.res_config_settings_view_form_marketplace
+msgid "Inspection cost kept out of the price"
+msgstr ""
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,help:leaders_marketplace.field_product_product__leaders_inspection_billed
+#: model:ir.model.fields,help:leaders_marketplace.field_product_template__leaders_inspection_billed
+msgid "The inspection cost was already billed to the vendor."
+msgstr ""
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,help:leaders_marketplace.field_product_product__leaders_inspection_cost
+#: model:ir.model.fields,help:leaders_marketplace.field_product_template__leaders_inspection_cost
+msgid ""
+"The pre-listing inspection the vendor pays. It is added to the price the "
+"buyer sees (never shown as an inspection fee), so the vendor gets it back "
+"when the machine sells. Only the platform sees it."
+msgstr ""
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,help:leaders_marketplace.field_res_config_settings__marketplace_inspection_separate
+msgid ""
+"The vendor always pays the inspection when it matches the listing. Off "
+"(default): the cost is also added to the price the buyer sees, so the vendor"
+" gets it back when the product sells. On: the price stays the vendor's own."
+msgstr ""
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.res_config_settings_view_form_marketplace
+msgid ""
+"The vendor always pays the inspection when it matches the listing. Off "
+"(default): the cost is also added to the price the buyer sees. On: the price"
+" stays the vendor's own."
+msgstr ""
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_product_template_leaders_inspection
+msgid ""
+"What the vendor pays for the pre-listing inspection. It is charged to the "
+"vendor and added to the price the buyer sees."
+msgstr ""
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.res_config_settings_view_form_marketplace
+msgid ""
+"Deducted from the next settlement, or billed on its own invoice. For a "
+"product that does not match its listing, the reviewer can change the amount "
+"and the way for one case."
+msgstr ""
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_source__name_en
+msgid "English name"
+msgstr ""
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_source__name_ar
+msgid "Arabic name"
+msgstr ""
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_product_form
+msgid "Choose the energy source"
+msgstr ""
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,help:leaders_marketplace.field_product_product__leaders_vendor_price
+#: model:ir.model.fields,help:leaders_marketplace.field_product_template__leaders_vendor_price
+msgid ""
+"The price the vendor asked for on the submitted offer. The product's own "
+"price is set when it is approved."
+msgstr ""
+
+#. module: leaders_marketplace
+#: model:ir.model.fields.selection,name:leaders_marketplace.selection__leaders_vendor_import__kind__eq_new_sale
+msgid "New equipment for sale"
+msgstr ""
+
+#. module: leaders_marketplace
+#: model:ir.model.fields.selection,name:leaders_marketplace.selection__leaders_vendor_import__kind__eq_new_rent
+msgid "New equipment for rent"
+msgstr ""
+
+#. module: leaders_marketplace
+#: model:ir.model.fields.selection,name:leaders_marketplace.selection__leaders_vendor_import__kind__eq_used_sale
+msgid "Used equipment for sale"
+msgstr ""
+
+#. module: leaders_marketplace
+#: model:ir.model.fields.selection,name:leaders_marketplace.selection__leaders_vendor_import__kind__eq_used_rent
+msgid "Used equipment for rent"
+msgstr ""
+
+#. module: leaders_marketplace
+#. odoo-python
+#: code:addons/leaders_marketplace/models/vendor_import_catalog.py:0
+msgid "At least 3 image links."
+msgstr ""
+
+#. module: leaders_marketplace
+#. odoo-python
+#: code:addons/leaders_marketplace/models/vendor_import_catalog.py:0
+msgid "Every row is for rent: rent_price_day is required."
+msgstr ""
+
+#. module: leaders_marketplace
+#. odoo-python
+#: code:addons/leaders_marketplace/models/vendor_import_catalog.py:0
+msgid ""
+"Every row is used equipment: year, hours and an operation video are "
+"required."
+msgstr ""
+
+#. module: leaders_marketplace
+#. odoo-python
+#: code:addons/leaders_marketplace/models/vendor_import_catalog.py:0
+msgid "This sheet is for %s equipment only."
+msgstr ""
+
+#. module: leaders_marketplace
+#. odoo-python
+#: code:addons/leaders_marketplace/models/vendor_import_catalog.py:0
+msgid "This sheet is for equipment offered for rent."
+msgstr ""
+
+#. module: leaders_marketplace
+#. odoo-python
+#: code:addons/leaders_marketplace/models/vendor_import_catalog.py:0
+msgid "This sheet is for equipment offered for sale."
+msgstr ""
+
+#. module: leaders_marketplace
+#. odoo-python
+#: code:addons/leaders_marketplace/models/vendor_import_catalog.py:0
+msgid "category: one of the equipment subcategories."
+msgstr ""
+
+#. module: leaders_marketplace
+#. odoo-python
+#: code:addons/leaders_marketplace/models/vendor_import_catalog.py:0
+msgid "new"
+msgstr ""
+
+#. module: leaders_marketplace
+#. odoo-python
+#: code:addons/leaders_marketplace/models/vendor_import_catalog.py:0
+msgid "used"
+msgstr ""
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,help:leaders_marketplace.field_product_product__leaders_offered_service_ids
+#: model:ir.model.fields,help:leaders_marketplace.field_product_template__leaders_offered_service_ids
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_product_template_leaders_catalog
+msgid ""
+"The services a customer can ask with this product: the platform's, and those"
+" of the product's vendor. A vendor's service is priced by the vendor."
+msgstr ""
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_vendor_kpi_list
+msgid "Completion (%)"
+msgstr ""
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_vendor_kpi_list
+msgid "Cancellation (%)"
+msgstr ""
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_vendor_kpi_list
+msgid "Late Shipments (%)"
+msgstr ""
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_contract
+msgid "Your last switch request was rejected:"
+msgstr ""
+
+#. module: leaders_marketplace
+#. odoo-python
+#: code:addons/leaders_marketplace/models/settlement.py:0
+msgid "Reserve used for %s"
+msgstr ""
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_import_job
+msgid "Rows to fix in your file:"
+msgstr ""
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_import_job
+msgid "The number is the row of your sheet: row 1 holds the column titles. Fix these rows, then upload the file again."
+msgstr ""
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_import_job
+msgid "Confirm import of %s valid rows"
+msgstr ""
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_vendor_import_form
+msgid "Sheet row"
+msgstr ""
+
+#. module: leaders_marketplace
+#. odoo-python
+#: code:addons/leaders_marketplace/models/vendor_import.py:0
+msgid "Not recognised in your file: %s."
+msgstr ""
+
+#. module: leaders_marketplace
+#. odoo-python
+#: code:addons/leaders_marketplace/models/vendor_import.py:0
+msgid "Ignored unknown column(s): %s. Check the spelling against the template."
+msgstr ""
+
+#. module: leaders_marketplace
+#. odoo-python
+#: code:addons/leaders_marketplace/models/vendor_import.py:0
+msgid "This row could not be checked (%s). Check its values against the template."
+msgstr ""
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_vendor_import_line__message_text
+msgid "Problems"
+msgstr ""
+
+#. module: leaders_marketplace
+#. odoo-python
+#: code:addons/leaders_marketplace/models/vendor_import_catalog.py:0
+#, python-format
+msgid "Did you mean: %s?"
+msgstr ""
+
+#. module: leaders_marketplace
+#. odoo-python
+#: code:addons/leaders_marketplace/models/vendor_import_catalog.py:0
+#, python-format
+msgid "Category '%(name)s' is not in the list. Did you mean: %(options)s? Write it exactly as it is in the list, or write +%(name)s if it is really a new category."
+msgstr ""
+
+#. module: leaders_marketplace
+#. odoo-python
+#: code:addons/leaders_marketplace/models/vendor_import_catalog.py:0
+msgid "This sheet cannot tell if a new category is equipment or a spare part: add it from the equipment or the spare-parts sheet."
+msgstr ""
+
+#. module: leaders_marketplace
+#. odoo-python
+#: code:addons/leaders_marketplace/models/vendor_import_catalog.py:0
+#, python-format
+msgid "'%s' is a new category: it is created and waits for the marketplace team to review it."
+msgstr ""
+
+#. module: leaders_marketplace
+#. odoo-python
+#: code:addons/leaders_marketplace/models/vendor_import_catalog.py:0
+#, python-format
+msgid "Model '%(name)s' is new; it looks like the existing '%(like)s'. If it is the same model, write it exactly like the existing one."
+msgstr ""
+
+#. module: leaders_marketplace
+#. odoo-python
+#: code:addons/leaders_marketplace/models/category_review.py:0
+msgid "Choose another category to merge into."
+msgstr ""
+
+#. module: leaders_marketplace
+#. odoo-python
+#: code:addons/leaders_marketplace/models/category_review.py:0
+msgid "This category has sub-categories; move them first."
+msgstr ""
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_category_merge_wizard__source_id
+msgid "Category to merge"
+msgstr ""
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,field_description:leaders_marketplace.field_leaders_category_merge_wizard__target_id
+msgid "Merge into"
+msgstr ""
+
+#. module: leaders_marketplace
+#: model:ir.model,name:leaders_marketplace.model_leaders_category_merge_wizard
+msgid "Merge a category into another"
+msgstr ""
+
+#. module: leaders_marketplace
+#: model:ir.actions.act_window,name:leaders_marketplace.action_marketplace_categories_review
+#: model:ir.ui.menu,name:leaders_marketplace.menu_marketplace_categories_review
+msgid "Categories to Review"
+msgstr ""
+
+#. module: leaders_marketplace
+#: model_terms:ir.actions.act_window,help:leaders_marketplace.action_marketplace_categories_review
+msgid "No category is waiting for review"
+msgstr ""
+
+#. module: leaders_marketplace
+#: model_terms:ir.actions.act_window,help:leaders_marketplace.action_marketplace_categories_review
+msgid "A category a vendor adds from an import sheet appears here until you approve it or merge it into an existing one."
+msgstr ""
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_public_category_marketplace_form
+msgid "Merge into another category"
+msgstr ""
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_public_category_marketplace_form
+msgid "A vendor's sheet introduced this category. It stays hidden from the website until you approve it or merge it into the right category."
+msgstr ""
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_leaders_category_merge_wizard
+msgid "Merge a category"
+msgstr ""
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_leaders_category_merge_wizard
+msgid "The products of the first category move to the second one and the first category is removed."
+msgstr ""
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_leaders_category_merge_wizard
+msgid "Merge"
+msgstr ""
+
+#. module: leaders_marketplace
+#: model:ir.model.fields,field_description:leaders_marketplace.field_res_config_settings__marketplace_vendor_import_new_categories
+msgid "Import: Vendors May Add New Categories"
+msgstr ""
+
+#. module: leaders_marketplace
+#. odoo-python
+#: code:addons/leaders_marketplace/models/category_review.py:0
+msgid "A category of equipment can only be merged into a category of equipment, and a spare part category into a spare part category."
+msgstr ""
+
+#. module: leaders_marketplace
+#. odoo-python
+#: code:addons/leaders_marketplace/models/subscription_plan.py:0
+msgid "The vendor already has a subscription waiting for payment."
+msgstr ""
+
+#. module: leaders_marketplace
+#. odoo-python
+#: code:addons/leaders_marketplace/models/subscription_plan.py:0
+msgid "A vendor is on one plan at a time: %(a)s overlaps %(b)s."
+msgstr ""
+
+#. module: leaders_marketplace
+#. odoo-python
+#: code:addons/leaders_marketplace/models/subscription_plan.py:0
+msgid "%(name)s is not waiting for payment: only a subscription waiting for payment can be marked as paid."
+msgstr ""
+
+#. module: leaders_marketplace
+#. odoo-python
+#: code:addons/leaders_marketplace/models/subscription_plan.py:0
+msgid "%(vendor)s sells on commission, not on a subscription. Cancel this subscription, or approve the vendor's switch to a subscription first."
+msgstr ""
+
+#. module: leaders_marketplace
+#. odoo-python
+#: code:addons/leaders_marketplace/models/subscription_plan.py:0
+msgid "You sell on commission. Ask for a switch to a subscription first; then choose a plan."
+msgstr ""
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_contract
+msgid "You are on one plan at a time. A different plan replaces your current one once it is paid, and the days left on the current plan are added to it."
+msgstr ""
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_plan_cards
+msgid "Your current plan"
+msgstr ""
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_plan_cards
+msgid "Renew this plan"
+msgstr ""
+
+#. module: leaders_marketplace
+#. odoo-python
+#: code:addons/leaders_marketplace/models/subscription_plan.py:0
+msgid "No sales journal found: no invoice was made for this subscription."
+msgstr ""
+
+#. module: leaders_marketplace
+#. odoo-python
+#: code:addons/leaders_marketplace/models/subscription_plan.py:0
+msgid "Subscription %(plan)s (%(start)s to %(end)s)"
+msgstr ""
+
+#. module: leaders_marketplace
+#. odoo-python
+#: code:addons/leaders_marketplace/models/subscription_plan.py:0
+msgid "Subscription %s"
+msgstr ""
+
+#. module: leaders_marketplace
+#. odoo-python
+#: code:addons/leaders_marketplace/models/subscription_plan.py:0
+msgid "Invoice %s posted. No bank or cash journal found: register its payment by hand."
+msgstr ""
+
+#. module: leaders_marketplace
+#. odoo-python
+#: code:addons/leaders_marketplace/models/subscription_plan.py:0
+msgid "Invoice %(invoice)s posted and its payment %(payment)s registered."
+msgstr ""
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.portal_vendor_finance
+msgid "Subscription invoices"
+msgstr ""
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.view_leaders_subscription_order_form
+msgid "Open the invoice"
+msgstr ""
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.res_config_settings_view_form_marketplace
+msgid "Subscription Payments Journal"
+msgstr ""
+
+#. module: leaders_marketplace
+#: model_terms:ir.ui.view,arch_db:leaders_marketplace.res_config_settings_view_form_marketplace
+msgid "Where the money of a vendor's subscription is received. Empty: the first bank journal."
+msgstr ""
+
+#. module: leaders_marketplace
+#: model:product.template,name:leaders_marketplace.product_subscription_product_template
+msgid "Marketplace Subscription"
 msgstr ""

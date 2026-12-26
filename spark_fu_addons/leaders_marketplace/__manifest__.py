@@ -1,9 +1,9 @@
 {
     "name": "Leaders Marketplace",
-    "version": "18.0.4.0.215",
+    "version": "18.0.4.0.235",
     "summary": "Multi-vendor marketplace core for Odoo 18 Community",
     "category": "Sales/Marketplace",
-    "author": "MDARJ",
+    "author": "Mohamed Adel M&M",
     "license": "LGPL-3",
     "depends": [
         "base","mail","portal","website","auth_signup","sale_management",

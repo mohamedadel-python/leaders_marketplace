@@ -7,6 +7,7 @@ API, be revocable, have a read/write scope and keep a "last used" date, so it ha
 its own model. Only a SHA-256 of the key and its 8 character prefix are stored;
 the plaintext is shown once at creation.
 """
+import json
 import hashlib
 import hmac
 import re
@@ -195,16 +196,31 @@ class MarketplaceOfferApiHelpers(models.Model):
     def _leaders_vendor_set_price(self, price):
         """A vendor changes the regular price (what the portal edit form does).
 
-        The offer goes back to draft so it is reviewed again, exactly like the
-        portal edit. An unchanged price is a no-op.
+        A live offer stays on sale at its old price and the new one waits for the
+        platform's approval; any other offer takes it and goes back to draft.
+        An unchanged price is a no-op.
         """
         self.ensure_one()
         if price < 0:
             raise UserError(_("The price cannot be negative."))
         if self.currency_id.compare_amounts(price, self.price) == 0:
             return False
+        if self._leaders_is_live():
+            self.env["leaders.change.request"].sudo().leaders_propose(self, {"price": price}, {})
+            return True
         self.sudo().write({"price": price, "state": "draft", "reject_reason": False})
         return True
+
+    def _leaders_is_live(self):
+        self.ensure_one()
+        return self.state == "active" and self.product_tmpl_id.sudo().marketplace_state == "published"
+
+    def _leaders_pending_price(self):
+        """The price waiting for the platform's approval, or None."""
+        self.ensure_one()
+        change = self.env["leaders.change.request"].sudo().search(
+            [("offer_id", "=", self.id), ("state", "=", "pending")], limit=1)
+        return json.loads(change.offer_values or "{}").get("price") if change else None
 
 
 class IrHttp(models.AbstractModel):

@@ -91,12 +91,13 @@ class LeadersCustomerRequestEquipment(models.Model):
         "Services by the platform", compute="_compute_equipment_service_split",
         help="The asked services the platform prices and does.")
 
-    @api.depends("equipment_services", "product_tmpl_id.leaders_own_service_ids.slug")
+    @api.depends("equipment_services", "product_tmpl_id.leaders_own_service_ids.slug",
+                 "product_tmpl_id.leaders_service_ids.leaders_service_vendor_id")
     def _compute_equipment_service_split(self):
         for rec in self:
             asked = [s for s in (rec.equipment_services or "").split(",") if s]
             tmpl = rec.sudo().product_tmpl_id
-            own = set(tmpl.leaders_own_service_ids.mapped("slug"))
+            own = tmpl._leaders_vendor_service_slugs() if tmpl else set()
             rec.equipment_vendor_services = ",".join(s for s in asked if s in own) or False
             rec.equipment_platform_services = ",".join(s for s in asked if s not in own) or False
 

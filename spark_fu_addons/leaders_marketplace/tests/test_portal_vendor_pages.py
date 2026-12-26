@@ -310,3 +310,35 @@ class TestVendorPortalPages(HttpCase, MarketplacePortalUserCommon):
         dom = lxml_html.fromstring("<div>%s</div>" % self.env["ir.qweb"]._render("leaders_marketplace.lm_state_badge", {
             "lm_record": self.env["leaders.vendor.penalty"].new({"level": "ban"}), "lm_field": "level"}))
         self.assertTrue(dom.xpath("//span[contains(@class, 'lm-badge--danger')]"))
+
+    def test_the_vendor_reads_governorates_in_his_language(self):
+        """res.country.state is not translatable: the portal shows Egypt's governorates from our Arabic list."""
+        state = self.env.ref("base.state_eg_ast")
+        self.vendor.leaders_contract_model = "subscription"
+        self.env["leaders.vendor.delivery.zone"].create(
+            {"vendor_id": self.vendor.id, "state_id": state.id, "price": 50.0})
+        request = self.env["leaders.customer.request"].create({
+            "kind": "purchase", "title": "Forklift", "partner_id": self.customer.id, "phone": "+201001234567",
+            "offer_id": self.offer.id, "product_tmpl_id": self.tmpl.id, "shipping_state_id": state.id})
+        platform = self.env["product.template"].search(
+            [("leaders_service_page", "=", True), ("leaders_service_vendor_id", "=", False)], limit=1)
+        self.env["leaders.service.provider"].create({
+            "vendor_id": self.vendor.id, "service_id": platform.id, "all_governorates": False,
+            "governorate_ids": [Command.set(state.ids)]})
+        self.authenticate(self.owner_user.login, PORTAL_PASSWORD)
+        paths = ("/my/vendor/delivery-zones", "/my/vendor/equipment-requests/%s" % request.id,
+                 "/my/vendor/provide-services")
+        for path in paths:  # the session keeps the last language: all in one, then all in the other
+            self.assertIn("Asyut", self._page(path, "en").text_content(), path)
+        for path in paths:
+            arabic = self._page(path, "ar").text_content()
+            self.assertIn("أسيوط", arabic, path)
+            self.assertNotIn("Asyut", arabic, path)
+
+    def test_the_governorate_of_a_service_request_follows_the_language(self):
+        self.env["res.lang"]._activate_lang("ar_001")
+        request = self.env["leaders.customer.request"].create({
+            "kind": "service", "service": "maintenance", "title": "maintenance", "partner_id": self.customer.id,
+            "phone": "+201001234567", "service_details": '{"governorate": "asyut"}'})
+        self.assertEqual(request.with_context(lang="en_US").service_governorate_name, "Asyut")
+        self.assertEqual(request.with_context(lang="ar_001").service_governorate_name, "أسيوط")

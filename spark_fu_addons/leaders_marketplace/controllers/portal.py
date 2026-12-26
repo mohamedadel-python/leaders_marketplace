@@ -267,6 +267,7 @@ class MarketplacePortal(CustomerPortal):
             "spec_tmpl": tmpl.sudo() if tmpl else Template.browse(),
             "spec_brands": env["leaders.brand"].sudo().search([]),
             "spec_sources": env["leaders.source"].sudo().search([]),
+            "spec_energies": env["leaders.energy.source"].sudo().search([]),
             "spec_models": env["leaders.equipment.model"].sudo().search([]),
             "spec_conditions": options["leaders_condition"],
             "spec_units": options["leaders_capacity_unit"],
@@ -332,6 +333,8 @@ class MarketplacePortal(CustomerPortal):
             vals[name] = post.get(name) if post.get(name) in allowed else False
         if vals.get("leaders_listing_type") is False:
             vals.pop("leaders_listing_type")
+        if "leaders_energy_id" in post:  # nothing chosen is not posted: the stored value stays
+            vals["leaders_energy_id"] = record("leaders.energy.source", "leaders_energy_id")
         if "leaders_rent_price_day" in post:
             vals["leaders_rent_price_day"] = number("leaders_rent_price_day", float)
         if vals.get("leaders_listing_type") == "rent" and not vals.get("leaders_rent_price_day"):
@@ -1221,7 +1224,8 @@ class MarketplacePortal(CustomerPortal):
 
     def _import_index_values(self, vendor, **extra):
         values = {
-            "vendor": vendor, "kinds": self._import_kinds(), "error": False,
+            "vendor": vendor, "error": False,
+            "kinds": request.env["leaders.vendor.import"]._leaders_download_kinds(self._import_kinds()),
             "jobs": request.env["leaders.vendor.import"].sudo().search(
                 [("vendor_id", "=", vendor.id)], limit=20),
         }
@@ -1233,7 +1237,7 @@ class MarketplacePortal(CustomerPortal):
         vendor = self._import_vendor()
         return self._vendor_render("leaders_marketplace.portal_vendor_import", self._import_index_values(vendor))
 
-    @http.route("/my/vendor/import/template/<any(new_products,catalog_offers,update,equipment,spare_parts,products):kind>.<any(xlsx,csv):fmt>",
+    @http.route("/my/vendor/import/template/<any(new_products,catalog_offers,update,equipment,spare_parts,products,eq_new_sale,eq_new_rent,eq_used_sale,eq_used_rent):kind>.<any(xlsx,csv):fmt>",
                 type="http", auth="user", website=True)
     def vendor_import_template(self, kind, fmt, **kw):
         self._import_vendor()
@@ -1278,10 +1282,12 @@ class MarketplacePortal(CustomerPortal):
     def vendor_import_job(self, job_id, **kw):
         vendor = self._import_vendor()
         job = self._import_job(job_id, vendor)
-        preview = [r for r in job._leaders_error_rows()][:30]
+        rows = job._leaders_error_rows()
         return self._vendor_render("leaders_marketplace.portal_vendor_import_job", {
-            "vendor": vendor, "job": job, "error_preview": preview,
-            "error_count": len(job._leaders_error_rows()),
+            "vendor": vendor, "job": job, "error_preview": rows[:100],
+            "error_count": len(rows),
+            # the rows of his sheet the vendor has to fix (row 1 is the titles)
+            "bad_rows": sorted({row[0] for row in rows if row[2] == "error"}),
             "error": kw.get("error"),
         })
 
@@ -1576,6 +1582,9 @@ class MarketplacePortal(CustomerPortal):
             "no_plan_commission_percent": (
                 Plan._marketplace_default_percent(vendor) if no_plan_mode == "rate" else 0.0),
             "settlements": settlements,
+            "subscription_orders": request.env["leaders.subscription.order"].sudo().search(
+                [("vendor_id", "=", vendor.id), ("state", "=", "paid")], order="id desc", limit=50).filtered(
+                    lambda o: o.date_end > o.date_start),
             "transactions": txs,
             "plans": plans,
             "achievements": achievements,
@@ -1603,8 +1612,24 @@ class MarketplacePortal(CustomerPortal):
         return request.make_response(pdf, headers=[
             ("Content-Type", "application/pdf"),
             ("Content-Length", len(pdf)),
-            ("Content-Disposition", 'inline; filename="%s.pdf"' % invoice._get_report_base_filename()),
+            ("Content-Disposition", http.content_disposition(invoice._get_report_base_filename() + ".pdf", "inline")),
         ])
+
+    @http.route("/my/vendor/subscription/<int:order_id>/invoice", type="http", auth="user", website=True)
+    def vendor_subscription_invoice_pdf(self, order_id, **kw):
+        """The platform's invoice for a paid subscription, for the vendor owner."""
+        vendor = self._require_vendor(allow_frozen=True)
+        if not self._is_vendor_owner():
+            raise AccessError(_("Only the vendor owner can access financial information."))
+        order = request.env["leaders.subscription.order"].sudo().search([
+            ("id", "=", order_id), ("vendor_id", "=", vendor.id), ("invoice_id", "!=", False)], limit=1)
+        if not order:
+            raise AccessError(_("You cannot access this invoice."))
+        invoice = order.invoice_id
+        pdf, _type = request.env["ir.actions.report"].sudo()._render_qweb_pdf("account.account_invoices", invoice.ids)
+        return request.make_response(pdf, headers=[
+            ("Content-Type", "application/pdf"), ("Content-Length", len(pdf)),
+            ("Content-Disposition", http.content_disposition(invoice._get_report_base_filename() + ".pdf", "inline"))])
 
     @http.route("/my/vendor/finance/settlement/request", type="http", auth="user", website=True,
                 methods=["POST"], csrf=True)
@@ -1785,6 +1810,7 @@ class MarketplacePortal(CustomerPortal):
         ], order="country_id, state_id")
         countries = request.env["res.country"].sudo().search([], order="name")
         states = request.env["res.country.state"].sudo().search([], order="name")
+        states = states.sorted(lambda g: g._leaders_label())
         return self._vendor_render("leaders_marketplace.portal_vendor_delivery_zones", {
             "vendor": vendor,
             "zones": zones,
@@ -2021,7 +2047,7 @@ class MarketplacePortal(CustomerPortal):
             order="sequence, id")
         from .vendor_apply import GOVERNORATES_AR
         states = env["res.country.state"].sudo().search([("country_id.code", "=", "EG"), ("code", "in", list(GOVERNORATES_AR))])
-        return {"services": services, "states": states.sorted("name"),
+        return {"services": services, "states": states.sorted(lambda g: g._leaders_label()),
                 "specialties": env["leaders.service.specialty"].sudo().search([])}
 
     @http.route("/my/vendor/provide-services", type="http", auth="user", website=True, methods=["GET", "POST"])
@@ -2049,7 +2075,7 @@ class MarketplacePortal(CustomerPortal):
         values = {"vendor": vendor, "providers": mine, "edit": edit, "error": error, "post": post,
                   "is_owner": self._is_vendor_owner(),
                   "message": _("Your offer was sent for approval.") if post.get("sent") else False,
-                  "states": dict(Provider._fields["state"]._description_selection(request.env)),
+                  "state_labels": dict(Provider._fields["state"]._description_selection(request.env)),
                   "name_hidden": vendor._leaders_name_hidden()}
         values.update(self._provider_choices())
         return self._vendor_render("leaders_marketplace.portal_vendor_provide_services", values)
@@ -2129,7 +2155,7 @@ class MarketplacePortal(CustomerPortal):
                     order = vendor.leaders_request_plan(plan)
                     message = _("Plan %(plan)s chosen. Pay %(price)s to the platform; your subscription is extended "
                                 "once the payment is confirmed.", plan=order.plan_id.name,
-                                price="%s %s" % (order.price, order.currency_id.symbol or order.currency_id.name))
+                                price="%s %s" % ("{:,.0f}".format(order.price), order.currency_id.symbol or order.currency_id.name))
                 elif post.get("action") == "switch":
                     if not vendor.leaders_contract_model or code == vendor.leaders_contract_model:
                         raise UserError(_("Choose the other model to ask for a switch."))
@@ -2148,9 +2174,11 @@ class MarketplacePortal(CustomerPortal):
         return self._vendor_render("leaders_marketplace.portal_vendor_contract", {
             "vendor": vendor, "join_models": request.env["leaders.vendor.join.model"].sudo().search([]),
             "choice_open": vendor._leaders_contract_choice_open(), "pending_switch": pending,
+            "last_switch": request.env["leaders.contract.switch"].sudo().search([("vendor_id", "=", vendor.id)], limit=1),
             "plans": request.env["leaders.subscription.plan"].sudo().search([]),
             "pending_plan": Order.search([("vendor_id", "=", vendor.id), ("state", "=", "pending")], limit=1),
-            "paid_plans": Order.search([("vendor_id", "=", vendor.id), ("state", "=", "paid")], limit=5),
+            "paid_plans": Order.search([("vendor_id", "=", vendor.id), ("state", "=", "paid")]).filtered(
+                lambda o: o.date_end > o.date_start)[:5],
             "message": message, "error": error})
 
     @http.route("/my/vendor/rentals", type="http", auth="user", website=True)

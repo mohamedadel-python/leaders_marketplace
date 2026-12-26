@@ -223,3 +223,12 @@ class TestAppStoreReadiness(HttpCase):
         self.plain.write({"marketplace_state": "draft", "is_published": False})
         self.plain.leaders_rentable = True
         self.assertIn("Rent per day is required for a rentable product.", self.plain._leaders_listing_problems())
+
+    def test_the_filters_offer_the_source_of_equipment_too(self):
+        china = self.env.ref("leaders_marketplace.leaders_source_china")
+        self.plain.leaders_source_id = china
+        self.env.flush_all()
+        body = self.call("GET", "/products/filters?kind=power")[1]
+        self.assertEqual({o["id"]: o["count"] for o in body["sources"]}, {str(china.id): 1})
+        found = self.call("GET", "/products?kind=power&sourceId=%s&pageSize=48" % china.id)[1]
+        self.assertEqual([i["id"] for i in (found if isinstance(found, list) else found["items"])], [str(self.plain.id)])

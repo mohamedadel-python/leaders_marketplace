@@ -279,8 +279,19 @@ class LeadersContractSwitch(models.Model):
         self._leaders_check_backoffice("manager")
         for rec in self.filtered(lambda r: r.state == "pending"):
             # one model for the vendor: it applies to every product of theirs at once
-            rec.vendor_id.sudo().write({"leaders_contract_model": rec.to_model,
-                                        "leaders_contract_chosen_on": fields.Date.context_today(rec)})
+            vendor = rec.vendor_id.sudo()
+            today = fields.Date.context_today(rec)
+            vals = {"leaders_contract_model": rec.to_model, "leaders_contract_chosen_on": today}
+            until = vendor.leaders_subscription_until
+            if rec.to_model == "subscription" and (not until or until < today):
+                # like a first choice: covered by what is left of the free period, else from today
+                vals["leaders_subscription_until"] = max(vendor.leaders_free_until or today, today)
+            if rec.to_model == "commission":
+                # a commission vendor has no plan: what waits for payment is cancelled (the paid periods stay as history)
+                self.env["leaders.subscription.order"].sudo().search(
+                    [("vendor_id", "=", vendor.id), ("state", "=", "pending")]).write({"state": "cancelled"})
+                vals["leaders_subscription_plan_id"] = False
+            vendor.write(vals)
             rec.state = "approved"
 
     def action_reject(self):

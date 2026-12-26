@@ -44,7 +44,7 @@
                     <field name="marketplace_offer_ids" help="The vendors who sell this product, with their price, fulfillment and state. The Buy Box winner is the offer the website shows first.">
                         <list>
                             <field name="vendor_id"/>
-                            <field name="seller_sku" readonly="1"/>
+                            <field name="seller_sku" readonly="1" required="0"/>
                             <field name="price"/>
                             <field name="fulfillment_type"/>
                             <field name="state"/>

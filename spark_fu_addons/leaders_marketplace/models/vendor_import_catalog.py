@@ -14,8 +14,12 @@ from odoo.exceptions import UserError
 
 from . import vendor_import as base
 from .catalog_spec import normalize_model_name
+from .name_match import closest, digits, fold
 
-KINDS = ("equipment", "spare_parts", "products")
+# the equipment sheet cut in four for the vendor: the sheet itself says (condition, for rent)
+SPLIT = {"eq_new_sale": ("new", False), "eq_new_rent": ("new", True),
+         "eq_used_sale": ("used", False), "eq_used_rent": ("used", True)}
+KINDS = ("equipment", "spare_parts", "products") + tuple(SPLIT)
 # "products": the one sheet of the project guide for every product; each row is an equipment or a spare part
 # by its subcategory, and its images must be more than one
 MIN_IMAGES = {"equipment": 3, "spare_parts": 1, "products": 2}
@@ -82,8 +86,20 @@ base.EXAMPLES["spare_parts"] = [
     "original", "new", "320", "6", "https://example.com/1.jpg", "Specs here", "", "oil filter, فلتر زيت",
     "25", "LF9009-01"]
 
-_CONDITION = {"new": "new", "جديد": "new", "used": "used", "مستعمل": "used",
-              "refurbished": "refurbished", "مجدد": "refurbished"}
+for _kind, (_condition, _rent) in SPLIT.items():
+    _dropped = {"condition", "rentable"}
+    if not _rent:
+        _dropped.add("rent_price_day")
+    if _condition == "new":
+        _dropped |= {"hours", "meter_photo_url", "plate_photo_url"}
+    _needed = ({"rent_price_day"} if _rent else set()) | ({"year", "hours", "video_url"} if _condition == "used" else set())
+    base.COLUMNS[_kind] = [(column, required or column in _needed)
+                           for column, required in _EQUIPMENT if column not in _dropped]
+    _example = dict(zip([column for column, _required in _EQUIPMENT], base.EXAMPLES["equipment"]),
+                    year="2019" if _condition == "used" else "", hours="3000", rent_price_day="4500")
+    base.EXAMPLES[_kind] = [_example[column] for column, _required in base.COLUMNS[_kind]]
+
+_CONDITION = {"new": "new", "جديد": "new", "used": "used", "مستعمل": "used"}
 _UNIT = {"kva": "kva", "kw": "kw", "ton": "ton", "طن": "ton", "m3": "m3", "متر مكعب": "m3",
          "amp": "amp", "أمبير": "amp", "امبير": "amp", "m": "m", "متر": "m", "l": "l", "لتر": "l"}
 _YES = {"yes": True, "y": True, "نعم": True, "true": True, "1": True,
@@ -109,8 +125,19 @@ class VendorImportCatalog(models.Model):
     _inherit = "leaders.vendor.import"
 
     kind = fields.Selection(selection_add=[
-        ("equipment", "Equipment sheet"), ("spare_parts", "Spare parts sheet"), ("products", "All products (one sheet)")],
-        ondelete={"equipment": "cascade", "spare_parts": "cascade", "products": "cascade"})
+        ("equipment", "Equipment sheet"), ("spare_parts", "Spare parts sheet"), ("products", "All products (one sheet)"),
+        ("eq_new_sale", "New equipment for sale"), ("eq_new_rent", "New equipment for rent"),
+        ("eq_used_sale", "Used equipment for sale"), ("eq_used_rent", "Used equipment for rent")],
+        ondelete={kind: "cascade" for kind in KINDS})
+
+    @api.model
+    def _leaders_download_kinds(self, kinds):
+        """The templates the vendor's page offers: the four equipment cases first. The single equipment sheet and
+        the old plain sheet are not offered any more (their download and upload addresses still work)."""
+        hidden = ("equipment", "new_products")
+        order = list(SPLIT) + ["spare_parts", "products", "update"]
+        return sorted((kind for kind in kinds if kind[0] not in hidden),
+                      key=lambda kind: order.index(kind[0]) if kind[0] in order else len(order))
 
     def _leaders_is_example_row(self, raw):
         return self.kind in KINDS and "example.com" in (raw.get("image_urls") or "")
@@ -133,6 +160,18 @@ class VendorImportCatalog(models.Model):
                 _("The operation video must show: the control panel while running, the hour meter, the data plate "
                   "and the machine running under load."),
             ] + common
+        if kind in SPLIT:
+            condition, rent = SPLIT[kind]
+            lines = [_("category: one of the equipment subcategories."),
+                     _("capacity is a number; capacity_unit: kva, kw, ton, m3, amp or m."),
+                     _("At least 3 image links."), _("serial must be unique on the platform.")]
+            if rent:
+                lines.append(_("Every row is for rent: rent_price_day is required."))
+            if condition == "used":
+                lines += [_("Every row is used equipment: year, hours and an operation video are required."),
+                          _("The operation video must show: the control panel while running, the hour meter, the data plate "
+                            "and the machine running under load.")]
+            return lines + common
         if kind == "equipment":
             return [
                 _("category: one of the equipment subcategories. A used product needs year and hours."),
@@ -153,21 +192,23 @@ class VendorImportCatalog(models.Model):
             return super()._leaders_normalize_row(kind, raw)
         if kind == "products":
             return self._leaders_normalize_unified(raw)
+        if kind in SPLIT:
+            return self._leaders_normalize_split(kind, raw)
         errors, payload = [], {}
 
         def number(column, required=False, integer=False):
             text = raw.get(column, "")
             if not text:
                 if required:
-                    errors.append((column, _("%s is required.", column)))
+                    errors.append((column, _("%s is required.", self._leaders_title(column))))
                 return None
             try:
                 value = self._to_number(text)
             except ValueError:
-                errors.append((column, _("%(column)s must be a number, got '%(value)s'.", column=column, value=text)))
+                errors.append((column, _("%(column)s must be a number, got '%(value)s'.", column=self._leaders_title(column), value=text)))
                 return None
             if value < 0:
-                errors.append((column, _("%s cannot be negative.", column)))
+                errors.append((column, _("%s cannot be negative.", self._leaders_title(column))))
                 return None
             return int(value) if integer else value
 
@@ -175,11 +216,11 @@ class VendorImportCatalog(models.Model):
             text = raw.get(column, "")
             if not text:
                 if required:
-                    errors.append((column, _("%s is required.", column)))
+                    errors.append((column, _("%s is required.", self._leaders_title(column))))
                 return False
             value = _pick(mapping, text)
             if not value:
-                errors.append((column, _("%(column)s: '%(value)s' is not one of the allowed values.", column=column, value=text)))
+                errors.append((column, _("%(column)s: '%(value)s' is not one of the allowed values.", column=self._leaders_title(column), value=text)))
             return value or False
 
         payload["similar_names"] = (raw.get("similar_names") or "").strip()
@@ -193,7 +234,7 @@ class VendorImportCatalog(models.Model):
             payload[column] = raw.get(column, "")
         for column in ("name", "category", "brand", "description"):
             if not payload[column]:
-                errors.append((column, _("%s is required.", column)))
+                errors.append((column, _("%s is required.", self._leaders_title(column))))
         payload["price"] = number("price", required=kind == "spare_parts") or 0.0
         payload["origin"] = raw.get("origin", "").strip()
         if not payload["origin"]:
@@ -258,13 +299,34 @@ class VendorImportCatalog(models.Model):
                 errors.append(("compatible", _("compatible is required.")))
         return payload, errors
 
+    def _leaders_normalize_split(self, kind, raw):
+        """A row of one of the four equipment sheets; a column that says the opposite of the sheet is refused."""
+        condition, rent = SPLIT[kind]
+        wrong = []
+        if (raw.get("condition") or "").strip() and _pick(_CONDITION, raw["condition"]) != condition:
+            wrong.append(("condition", _("This sheet is for %s equipment only.",
+                                         _("used") if condition == "used" else _("new"))))
+        if (raw.get("rentable") or "").strip() and _pick(_YES, raw["rentable"]) is not rent:
+            wrong.append(("rentable", _("This sheet is for equipment offered for rent.") if rent
+                          else _("This sheet is for equipment offered for sale.")))
+        payload, errors = self._leaders_normalize_row(
+            "equipment", dict(raw, condition=condition, rentable="yes" if rent else "no"))
+        payload["_kind"] = "equipment"
+        return payload, wrong + errors
+
     def _leaders_normalize_unified(self, raw):
         """A row of the unified sheet: its subcategory decides whether it is read as equipment or as a part."""
-        categs = self._leaders_find_subcategory((raw.get("category") or "").strip())
+        typed = (raw.get("category") or "").strip().lstrip("+").strip()
+        categs, similar = self._leaders_resolve_category(typed)
         field_set = categs._leaders_effective().leaders_field_set if len(categs) == 1 else False
         if not field_set:
-            return {"category": raw.get("category", ""), "_kind": False}, [
-                ("category", _("Category '%s' does not exist or is ambiguous.", raw.get("category", "")))]
+            message = _("Category '%s' does not exist or is ambiguous.", raw.get("category", ""))
+            if similar:
+                message += " " + _("Did you mean: %s?", ", ".join("'%s'" % name for name in similar))
+            elif not categs:
+                message += " " + _("This sheet cannot tell if a new category is equipment or a spare part: "
+                                   "add it from the equipment or the spare-parts sheet.")
+            return {"category": raw.get("category", ""), "_kind": False}, [("category", message)]
         row_kind = "equipment" if field_set == "equipment" else "spare_parts"
         row = dict(raw, _sheet="products")
         listing = (raw.get("listing_type") or "").strip().lower()
@@ -288,16 +350,77 @@ class VendorImportCatalog(models.Model):
     @api.model
     def _leaders_find_by_key(self, model, name):
         key = normalize_model_name(name)
-        return self.env[model].sudo().search([("key", "=", key)], limit=1) if key else self.env[model]
+        if not key:
+            return self.env[model]
+        found = self.env[model].sudo().search([("key", "=", key)], limit=1)
+        if found:
+            return found
+        folded = fold(name)   # the same name with another hamza, ta marbuta or diacritics
+        return next((rec for rec in self.env[model].sudo().search([]) if fold(rec.name) == folded), self.env[model])
 
     def _leaders_find_subcategory(self, name):
         Category = self.env["product.public.category"].sudo()
         found = Category.search([("name", "=ilike", name)])
-        for lang in ("ar_001", "ar", "en_US"):
+        # the name may be written in any language of the website; only a language that is installed can be searched
+        for lang, _label in self.env["res.lang"].get_installed():
             if found:
                 break
             found = Category.with_context(lang=lang).search([("name", "=ilike", name)])
         return found
+
+    def _leaders_category_names(self, ctx=None):
+        """``[(category id, name)]`` of every sub-category in every installed language (kept in ``ctx`` for a file)."""
+        if ctx is not None and "category_names" in ctx:
+            return ctx["category_names"]
+        Category = self.env["product.public.category"].sudo().with_context(active_test=False)
+        categories = Category.search([("parent_id", "!=", False), ("leaders_is_service", "=", False)])
+        names = []
+        for lang, _label in self.env["res.lang"].get_installed():
+            names += [(categ.id, categ.name) for categ in categories.with_context(lang=lang) if categ.name]
+        if ctx is not None:
+            ctx["category_names"] = names
+        return names
+
+    def _leaders_resolve_category(self, name, ctx=None):
+        """``(categories, similar names)``: the category called ``name``, even when it is written a little
+        differently (hamza, ta marbuta, spaces); when there is none, the names it may be a mistake for."""
+        name = (name or "").strip()
+        if not name:
+            return self.env["product.public.category"], []
+        found = self._leaders_find_subcategory(name)
+        names = self._leaders_category_names(ctx) if not found else []
+        if not found:
+            key = fold(name)
+            ids = sorted({cid for cid, label in names if fold(label) == key})
+            found = self.env["product.public.category"].sudo().browse(ids)
+        if found:
+            return found, []
+        return found, closest(name, sorted({label for _cid, label in names}))
+
+    @api.model
+    def _leaders_new_categories_allowed(self):
+        value = self.env["ir.config_parameter"].sudo().get_param("leaders_marketplace.vendor_import_new_categories", "True")
+        return str(value).lower() in ("true", "1")
+
+    def _leaders_create_pending_category(self, name, field_set):
+        """A category a sheet introduced: hidden from the storefront until the team approves it or merges it."""
+        found, _similar = self._leaders_resolve_category(name)   # an earlier row of the same file may have made it
+        if len(found) == 1:
+            return found
+        equipment = field_set == "equipment"
+        root = self.env.ref("leaders_marketplace.leaders_categ_equipment" if equipment else "leaders_marketplace.leaders_categ_parts")
+        return self.env["product.public.category"].sudo().create({
+            "name": name, "parent_id": root.id, "leaders_field_set": field_set, "leaders_hidden": True,
+            "leaders_pending_review": True, "leaders_can_buy": True, "leaders_can_rent": equipment,
+            "leaders_accepts_used": equipment})
+
+    def _leaders_did_you_mean(self, model, name):
+        """`` Did you mean: 'A', 'B'?`` for the names of ``model`` close to ``name``, else nothing."""
+        names = []
+        for lang, _label in self.env["res.lang"].get_installed():
+            names += [rec.name for rec in self.env[model].sudo().with_context(lang=lang, active_test=False).search([]) if rec.name]
+        similar = closest(name, sorted(set(names)))
+        return (" " + _("Did you mean: %s?", ", ".join("'%s'" % n for n in similar))) if similar else ""
 
     def _leaders_check_rules(self, payload, ctx):
         if self.kind not in KINDS:
@@ -308,34 +431,53 @@ class VendorImportCatalog(models.Model):
         if vendor.vendor_state != "approved":
             return [("name", _("Your vendor account is not active."))], [], resolved
         # category and its settings
-        categs = self._leaders_find_subcategory(payload["category"])
-        if len(categs) != 1:
-            errors.append(("category", _("Category '%s' does not exist or is ambiguous.", payload["category"])))
-            categ = False
+        typed = (payload["category"] or "").strip()
+        plus = typed.startswith("+")
+        typed = typed.lstrip("+").strip()
+        categs, similar = self._leaders_resolve_category(typed, ctx)
+        wanted = "equipment" if self._leaders_row_kind(payload) == "equipment" else "part"
+        categ = False
+        if len(categs) > 1:
+            errors.append(("category", _("Category '%s' does not exist or is ambiguous.", typed)))
+        elif not categs:
+            if similar and not plus:
+                errors.append(("category", _(
+                    "Category '%(name)s' is not in the list. Did you mean: %(options)s? Write it exactly as it is in the list, "
+                    "or write +%(name)s if it is really a new category.",
+                    name=typed, options=", ".join("'%s'" % name for name in similar))))
+            elif not self._leaders_new_categories_allowed() or self.kind == "products" or not typed:
+                errors.append(("category", _("Category '%s' does not exist or is ambiguous.", typed)))
+            else:   # genuinely new: it is made hidden, and the team reviews it
+                resolved["new_category"], resolved["new_category_set"] = typed, wanted
+                warnings.append(("category", _("'%s' is a new category: it is created and waits for the marketplace team to review it.", typed)))
         else:
             categ = categs._leaders_effective()
-            wanted = "equipment" if self._leaders_row_kind(payload) == "equipment" else "part"
-            if categ.leaders_field_set != wanted or categ.leaders_is_service or categs.leaders_hidden:
-                errors.append(("category", _("Category '%(name)s' does not belong to this sheet.", name=payload["category"])))
+            if categ.leaders_field_set != wanted or categ.leaders_is_service or \
+                    (categs.leaders_hidden and not categs.leaders_pending_review):
+                errors.append(("category", _("Category '%(name)s' does not belong to this sheet.", name=typed)))
         resolved["category"] = categs if len(categs) == 1 else self.env["product.public.category"]
         source = self.env["leaders.source"].leaders_find(payload["origin"])
         if not source:
-            errors.append(("origin", _("Source '%s' is not in the approved list; ask the admin to add it.", payload["origin"])))
+            errors.append(("origin", _("Source '%s' is not in the approved list; ask the admin to add it.", payload["origin"])
+                           + self._leaders_did_you_mean("leaders.source", payload["origin"])))
         resolved["source"] = source
         resolved["energy"] = self.env["leaders.energy.source"]
         if payload.get("energy"):
             resolved["energy"] = self.env["leaders.energy.source"].leaders_find(payload["energy"])
             if not resolved["energy"]:
-                errors.append(("energy", _("Energy source '%s' is not in the approved list; ask the admin to add it.", payload["energy"])))
+                errors.append(("energy", _("Energy source '%s' is not in the approved list; ask the admin to add it.", payload["energy"])
+                               + self._leaders_did_you_mean("leaders.energy.source", payload["energy"])))
         resolved["sources"] = self.env["leaders.source"]
         for token in payload.get("sources") or []:
             found = self.env["leaders.source"].leaders_find(token)
             if not found:
-                errors.append(("sources", _("Source '%s' is not in the approved list; ask the admin to add it.", token)))
+                errors.append(("sources", _("Source '%s' is not in the approved list; ask the admin to add it.", token)
+                               + self._leaders_did_you_mean("leaders.source", token)))
             resolved["sources"] |= found
         brand = self._leaders_find_by_key("leaders.brand", payload["brand"])
         if not brand:
-            errors.append(("brand", _("Brand '%s' is not in the approved list; ask the admin to add it.", payload["brand"])))
+            errors.append(("brand", _("Brand '%s' is not in the approved list; ask the admin to add it.", payload["brand"])
+                           + self._leaders_did_you_mean("leaders.brand", payload["brand"])))
         resolved["brand"] = brand
         if payload["condition"] in ("used", "refurbished") and categ and not categ.leaders_accepts_used:
             errors.append(("condition", _("'%s' accepts new products only.", payload["category"])))
@@ -363,7 +505,8 @@ class VendorImportCatalog(models.Model):
         else:
             unknown = [t for t in payload["tags"] if not self._leaders_find_by_key("leaders.product.tag", t)]
             if unknown:
-                errors.append(("tags", _("Unknown tag(s): %s. Use the exact approved spelling.", ", ".join(unknown))))
+                hints = "".join(self._leaders_did_you_mean("leaders.product.tag", tag) for tag in unknown[:1])
+                errors.append(("tags", _("Unknown tag(s): %s. Use the exact approved spelling.", ", ".join(unknown)) + hints))
             resolved["tags"] = self.env["leaders.product.tag"].sudo().browse(
                 [self._leaders_find_by_key("leaders.product.tag", t).id for t in payload["tags"]
                  if self._leaders_find_by_key("leaders.product.tag", t)])
@@ -379,7 +522,31 @@ class VendorImportCatalog(models.Model):
         resolved["markets"] = self.env["website"]
         if not errors:
             ctx["extra"] = ctx.get("extra", 0) + 1
+            row_kind = self._leaders_row_kind(payload)
+            names = [payload.get("model")] if row_kind == "equipment" else payload.get("compatible") or []
+            if not ctx.get("applying"):   # the models of the earlier rows of this file exist by then
+                warnings += self._leaders_new_model_warnings(names, ctx, "model" if row_kind == "equipment" else "compatible")
         return errors, warnings, resolved
+
+    def _leaders_new_model_warnings(self, names, ctx, column):
+        """A model the platform does not know yet is created from the sheet. When its name is close to a known
+        model the vendor is told, so a typing mistake does not become a second model."""
+        if "model_names" not in ctx:
+            ctx["model_names"] = [(m.key, m.name) for m in
+                                  self.env["leaders.equipment.model"].sudo().with_context(active_test=False).search([])]
+        known = {key for key, _name in ctx["model_names"]}
+        warnings = []
+        for name in names:
+            name = (name or "").strip()
+            if not name or normalize_model_name(name) in known:
+                continue
+            similar = [like for like in closest(name, [label for _key, label in ctx["model_names"]], limit=3)
+                       if digits(like) == digits(name)]   # P110-5 and P110-3 are two models; PERKNS 1104 is PERKINS 1104
+            if similar:
+                warnings.append((column, _("Model '%(name)s' is new; it looks like the existing '%(like)s'. "
+                                           "If it is the same model, write it exactly like the existing one.",
+                                           name=name, like=similar[0])))
+        return warnings
 
     def _leaders_set_translated(self, template, name, name_en, description, description_en):
         """The English value is the stored source; the Arabic one is written in the Arabic language."""
@@ -396,10 +563,13 @@ class VendorImportCatalog(models.Model):
             return super()._leaders_apply_payload(payload, resolved)
         vendor = self.vendor_id.commercial_partner_id
         warnings = []
+        category = resolved["category"]
+        if not category and resolved.get("new_category"):
+            category = self._leaders_create_pending_category(resolved["new_category"], resolved["new_category_set"])
         vals = {
             "name": payload["name"], "type": "consu", "is_storable": True, "sale_ok": True,
             "purchase_ok": False, "marketplace_state": "draft", "marketplace_owner_vendor_id": vendor.id,
-            "public_categ_ids": [(6, 0, resolved["category"].ids)],
+            "public_categ_ids": [(6, 0, category.ids)],
             "leaders_brand_id": resolved["brand"].id, "leaders_source_id": resolved["source"].id,
             "leaders_condition": payload["condition"], "leaders_warranty_months": payload.get("warranty_months") or 0,
             "leaders_similar_names": payload.get("similar_names") or False,
@@ -426,7 +596,7 @@ class VendorImportCatalog(models.Model):
                         if image:
                             vals[field] = image
                         elif problem:
-                            warnings.append(problem)
+                            warnings.append((key, "'%s': %s" % (payload[key], problem)))
         else:
             vals.update({
                 "leaders_part_number": payload["part_number"], "leaders_source_id": vals.get("leaders_source_id") or resolved["sources"][:1].id or False, "leaders_alt_numbers": payload.get("alt_numbers") or False,
@@ -441,7 +611,7 @@ class VendorImportCatalog(models.Model):
                 if image:
                     images.append(image)
                 else:
-                    warnings.append(("image_urls", problem))
+                    warnings.append(("image_urls", "'%s': %s" % (url, problem)))
         else:
             warnings.append(("image_urls", self._leaders_image_disabled_message()))
         if images:

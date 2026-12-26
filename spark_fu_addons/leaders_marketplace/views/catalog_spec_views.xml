@@ -85,9 +85,27 @@
         <field name="model">leaders.source</field>
         <field name="arch" type="xml">
             <list editable="bottom">
-                <field name="sequence" widget="handle"/><field name="name"/><field name="code"/><field name="api_code"/>
-                <field name="is_original"/><field name="aliases"/><field name="product_count"/><field name="active" column_invisible="1"/>
+                <field name="sequence" widget="handle"/>
+                <field name="name_en" required="1"/>
+                <field name="name_ar"/>
+                <field name="product_count" string="Products"/>
+                <!-- the model makes the code from the name: the screen must not ask for it -->
+                <field name="code" optional="hide" required="0"/>
+                <field name="api_code" optional="hide"/>
+                <field name="is_original" optional="hide"/>
+                <field name="aliases" optional="hide"/>
+                <field name="active" widget="boolean_toggle"/>
             </list>
+        </field>
+    </record>
+    <record id="view_leaders_source_search" model="ir.ui.view">
+        <field name="name">leaders.source.search</field>
+        <field name="model">leaders.source</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+            </search>
         </field>
     </record>
     <record id="action_leaders_source" model="ir.actions.act_window">
@@ -179,7 +197,7 @@
                                    placeholder="e.g. diesel genset, مولد ديزل, ماكينة كهربا" help="Other names people use for this product, separated by commas, in Arabic or English (for example: diesel genset, مولد ديزل). For a spare part, also write here the numbers of the same part at other makers (for example LF3349, P550162); the part&#x27;s own number goes in the product name. Search on the website also looks here. Optional, not shown to the customer."/>
                             <field name="leaders_tag_ids" string="Tags" widget="many2many_tags" help="Tags that describe the product (family, type, size such as &#x27;oil filters&#x27;, &#x27;15W-40&#x27;). Used for filtering and search, and new tags can be added. Required for spare parts."/>
                             <field name="leaders_source_id" string="Source" options="{'no_create': True}" help="Where the product comes from: Original, China or Egypt. A filter on the website. Required."/>
-                            <field name="leaders_condition" string="Condition" help="New, used or refurbished. A used or refurbished machine also needs the year, the operating hours, the operation video and the meter and data plate photos, and may need an inspection before it is published. Oils and filters are new only. Required."/>
+                            <field name="leaders_condition" string="Condition" help="New or used. A used machine also needs the year, the operating hours, the operation video and the meter and data plate photos, and may need an inspection before it is published. Oils and filters are new only. Required."/>
                         </group>
                         <group string="Capacity and power" invisible="leaders_field_set == 'part'">
                             <label for="leaders_capacity" string="Capacity / power"/>
@@ -197,6 +215,8 @@
                     <group>
                         <group string="Price and sale">
                             <field name="list_price" string="Price" widget="monetary" options="{'currency_field': 'currency_id'}" invisible="leaders_rentable and leaders_field_set != 'part'" help="The price the customer pays, in the company currency. Empty or zero: the product shows &#x27;request a quote&#x27; instead of a price. A price-range filter on the website."/>
+                            <field name="leaders_vendor_price" widget="monetary" options="{'currency_field': 'currency_id'}" readonly="1"
+                                   invisible="not leaders_vendor_price or marketplace_state == 'published' or (leaders_rentable and leaders_field_set != 'part')"/>
                             <field name="leaders_listing_type" string="For sale or rent" widget="radio"
                                    options="{'horizontal': true}" invisible="leaders_field_set == 'part'" help="Whether the machine is offered for sale or for rent. For rent shows the rental path on the website and needs the rent per day."/>
                             <field name="leaders_rent_price_day" string="Price per day" invisible="not leaders_rentable"
@@ -205,16 +225,18 @@
                             <field name="qty_available" string="Quantity" readonly="1"
                                    invisible="leaders_condition in ('used', 'refurbished')" help="The quantity on hand in the warehouses, for information only. Stock is updated from Inventory or by the vendor in their portal."/>
                             <field name="leaders_warranty_months" string="Warranty (months)" help="The warranty length in months, shown on the product card as a buying reason. Optional: leave it empty for a product with no warranty."/>
-                            <field name="leaders_service_ids" widget="many2many_tags" options="{'no_create': True}" help="The services a customer can ask for with this product (inspection, installation, delivery...). They are offered on the product page."/>
-                            <field name="leaders_own_service_ids" widget="many2many_tags" options="{'no_create': True}" invisible="leaders_field_set == 'part'" help="Services the vendor offers himself with this machine. The price is agreed between the vendor and the buyer."/>
+                            <field name="marketplace_owner_vendor_id" invisible="1"/>
+                            <field name="leaders_offered_service_ids" string="Available services" widget="many2many_tags" options="{'no_create': True}"
+                                   domain="[('leaders_service_page', '=', True), ('leaders_service_vendor_id', 'in', [False, leaders_field_set != 'part' and marketplace_owner_vendor_id])]"
+                                   help="The services a customer can ask with this product: the platform's, and those of the product's vendor. A vendor's service is priced by the vendor."/>
                             <field name="leaders_warranty_provider" invisible="leaders_field_set == 'part'" help="Who gives the warranty: the vendor, the manufacturer or the platform. Required when the product has a warranty."/>
                             <field name="leaders_warranty_scope" invisible="leaders_field_set == 'part'"
                                    placeholder="What it covers and what it excludes" help="What the warranty covers and what it excludes, in a few lines. Shown on the product page."/>
                         </group>
                         <group string="Serial and usage" invisible="leaders_field_set == 'part'">
                             <field name="leaders_serial" string="Serial number" help="The serial number of the machine, for records and to tell machines apart. Optional, not a condition for publishing."/>
-                            <field name="leaders_year" string="Year of manufacture" invisible="leaders_condition not in ('used', 'refurbished')" help="The year the machine was made. A filter on the website. Required for used and refurbished machines."/>
-                            <field name="leaders_hours" string="Operating hours" invisible="leaders_condition not in ('used', 'refurbished')" help="How many hours the machine has run, as read on its hour meter. A filter on the website. Required for used and refurbished machines."/>
+                            <field name="leaders_year" string="Year of manufacture" invisible="leaders_condition not in ('used', 'refurbished')" help="The year the machine was made. A filter on the website. Required for used machines."/>
+                            <field name="leaders_hours" string="Operating hours" invisible="leaders_condition not in ('used', 'refurbished')" help="How many hours the machine has run, as read on its hour meter. A filter on the website. Required for used machines."/>
                             <field name="leaders_video_url" string="Operation video link" widget="url" help="A YouTube or Google Drive link of the machine running. Shown on the product page. Required to approve a used machine; the platform checks every week that the link still works."/>
                             <field name="leaders_video_broken" invisible="not leaders_video_broken" decoration-danger="1" help="Set by the weekly check when the video link stopped working. Put a working link to clear it."/>
                             <field name="leaders_meter_photo" widget="image" options="{'size': [96, 96]}"

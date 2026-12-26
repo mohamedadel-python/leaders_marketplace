@@ -441,7 +441,7 @@
                                 <select class="form-select" id="lm_sp_condition" name="leaders_condition"><option value="" disabled="disabled" hidden="hidden" t-att-selected="not (st and st.leaders_condition)">Choose the condition</option><option t-foreach="spec_conditions" t-as="co" t-att-value="co[0]" t-att-selected="st and st.leaders_condition == co[0]" t-esc="co[1]"/></select></div>
                         </div>
                         <div class="alert alert-warning mt-3 mb-0 d-none" id="lm_used_notice" role="status">
-                            <i class="fa fa-search" aria-hidden="true"/> A used or refurbished product is inspected by the platform before it is published on the website.
+                            <i class="fa fa-search" aria-hidden="true"/> A used product is inspected by the platform before it is published on the website.
                         </div>
 
                         <div data-lm-spec="equipment" class="mt-4">
@@ -461,6 +461,8 @@
                                     <input class="form-control" id="lm_sp_capacity" type="number" min="0" step="0.01" name="leaders_capacity" t-att-value="st and st.leaders_capacity or ''"/></div>
                                 <div class="col-6 col-md-4 lm-form-field"><label class="form-label" for="lm_sp_unit">Capacity unit</label>
                                     <select class="form-select" id="lm_sp_unit" name="leaders_capacity_unit"><option value="" disabled="disabled" hidden="hidden" t-att-selected="not (st and st.leaders_capacity_unit)">Choose a unit</option><option t-foreach="spec_units" t-as="un" t-att-value="un[0]" t-att-selected="st and st.leaders_capacity_unit == un[0]" t-esc="un[1]"/></select></div>
+                                <div class="col-6 col-md-4 lm-form-field"><label class="form-label" for="lm_sp_energy">Energy source</label>
+                                    <select class="form-select" id="lm_sp_energy" name="leaders_energy_id"><option value="" disabled="disabled" hidden="hidden" t-att-selected="not (st and st.leaders_energy_id)">Choose the energy source</option><option t-foreach="spec_energies" t-as="en" t-att-value="en.id" t-att-selected="st and st.leaders_energy_id == en" t-esc="en.name"/></select></div>
                                 <div class="col-6 col-md-4 lm-form-field"><label class="form-label" for="lm_sp_warranty">Warranty (months)</label>
                                     <input class="form-control" id="lm_sp_warranty" type="number" min="0" step="1" name="leaders_warranty_months" t-att-value="st and st.leaders_warranty_months or ''"/></div>
                                 <div class="col-6 col-md-4 lm-form-field"><label class="form-label" for="lm_sp_serial">Serial number</label>
@@ -472,10 +474,10 @@
                             </div>
                         </div>
 
-                        <!-- shown for any used or refurbished product (machine or part), not only equipment -->
+                        <!-- shown for any used product (machine or part), not only equipment -->
                         <div data-lm-spec="used" class="mt-4">
                                 <h3 class="h6 fw-bold mb-1"><i class="fa fa-history" aria-hidden="true"/> Used equipment</h3>
-                                <p class="lm-help">Required for used and refurbished machines. Spare parts may fill them in too.</p>
+                                <p class="lm-help">Required for used machines. Spare parts may fill them in too.</p>
                                 <div class="row g-3">
                                     <div class="col-6 col-md-4 lm-form-field"><label class="form-label" for="lm_sp_year">Year of manufacture</label>
                                         <input class="form-control" id="lm_sp_year" type="number" min="1950" step="1" name="leaders_year" t-att-value="st and st.leaders_year or ''"/></div>
@@ -1039,15 +1041,19 @@
                             <strong t-esc="'{:,.0f}'.format(pending_plan.price)"/> <t t-esc="pending_plan.currency_id.symbol or pending_plan.currency_id.name"/>
                             (<t t-esc="pending_plan.name"/>). Your subscription is extended once the platform confirms it.
                         </div>
-                        <p class="mt-3 mb-2 fw-bold">Renew or change your plan:</p>
+                        <p class="mt-3 mb-1 fw-bold">Renew or change your plan:</p>
+                        <p class="small text-muted mb-4">You are on one plan at a time. A different plan replaces your current one once it is paid, and the days left on the current plan are added to it.</p>
                         <t t-call="leaders_marketplace.portal_vendor_plan_cards"><t t-set="lm_plan_action" t-value="'contract'"/></t>
                         <div t-if="paid_plans" class="small text-muted mt-3">
-                            Paid: <t t-foreach="paid_plans" t-as="po"><t t-esc="po.plan_id.name"/> (<t t-esc="po.date_start" t-options="{'widget': 'date'}"/> → <t t-esc="po.date_end" t-options="{'widget': 'date'}"/>)<t t-if="not po_last"> · </t></t>
+                            Paid: <t t-foreach="paid_plans" t-as="po"><t t-esc="po.plan_id.name"/> (<t t-esc="po.date_start" t-options="{'widget': 'date'}"/> → <t t-esc="po.date_end" t-options="{'widget': 'date'}"/>)<t t-if="po.invoice_id"> <a t-att-href="'/my/vendor/subscription/%s/invoice' % po.id" target="_blank"><i class="fa fa-file-pdf-o" aria-hidden="true"/> <t t-esc="po.invoice_id.name"/></a></t><t t-if="not po_last"> · </t></t>
                         </div>
                     </div>
                 </div>
                 <t t-if="vendor.leaders_contract_model">
                     <p>Your model: <strong t-esc="dict(vendor._fields['leaders_contract_model'].selection).get(vendor.leaders_contract_model)"/>.</p>
+                    <div t-if="last_switch and last_switch.state == 'rejected'" class="alert alert-warning">
+                        <strong>Your last switch request was rejected:</strong> <span t-esc="last_switch.reject_reason"/>
+                    </div>
                     <p t-if="pending_switch" class="text-muted">Your switch request is being reviewed.</p>
                     <form t-else="" method="post" class="d-flex flex-wrap gap-2 align-items-end">
                         <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
@@ -1085,6 +1091,7 @@
                     <input t-if="lm_plan_action == 'welcome'" type="hidden" name="model" value="subscription"/>
                     <input t-else="" type="hidden" name="action" value="plan"/>
                     <span t-if="plan.highlight" class="lm-plan-ribbon">Best value</span>
+                    <span t-if="lm_plan_action == 'contract' and vendor.leaders_subscription_plan_id == plan" class="badge text-bg-success align-self-start mb-2 lm-plan-current">Your current plan</span>
                     <div class="lm-plan-icon"><i class="fa fa-calendar"/></div>
                     <h3 class="lm-plan-name" t-esc="plan.name"/>
                     <p class="lm-plan-tagline" t-esc="plan.note or ''"/>
@@ -1098,7 +1105,7 @@
                         <li><i class="fa fa-check"/> Your name on your products</li>
                         <li><i class="fa fa-check"/> The orders reach you directly</li>
                     </ul>
-                    <button type="submit" t-attf-class="btn lm-plan-btn #{'btn-light' if plan.highlight else 'btn-outline-primary'}">Choose this plan</button>
+                    <button type="submit" t-attf-class="btn lm-plan-btn #{'btn-light' if plan.highlight else 'btn-outline-primary'}"><t t-if="lm_plan_action == 'contract' and vendor.leaders_subscription_plan_id == plan">Renew this plan</t><t t-else="">Choose this plan</t></button>
                 </form>
             </div>
         </div>
@@ -1239,7 +1246,7 @@
                                 <t t-if="record.vendor_rent_total"><dt class="col-5">Your rental price</dt><dd class="col-7"><t t-esc="record.vendor_rent_total" t-options="{'widget': 'monetary', 'display_currency': record.currency_id}"/></dd></t>
                                 <t t-if="record.vendor_services_amount"><dt class="col-5">Price of your services</dt><dd class="col-7"><t t-esc="record.vendor_services_amount" t-options="{'widget': 'monetary', 'display_currency': record.currency_id}"/></dd></t>
                                 <t t-if="record.equipment_vendor_services"><dt class="col-5">Services you do yourself</dt><dd class="col-7" t-esc="', '.join(record._leaders_service_names((record.equipment_vendor_services or '').split(',')))"/></t>
-                                <t t-if="record.shipping_state_id"><dt class="col-5">Governorate</dt><dd class="col-7" t-esc="record.shipping_state_id.name"/></t>
+                                <t t-if="record.shipping_state_id"><dt class="col-5">Governorate</dt><dd class="col-7" t-esc="record.shipping_state_id._leaders_label()"/></t>
                                 <t t-if="record.note"><dt class="col-5">Buyer's note</dt><dd class="col-7" t-esc="record.note"/></t>
                                 <t t-if="record.kind == 'rent' and record.rental_id"><dt class="col-5">Rental period</dt><dd class="col-7"><t t-esc="record.rental_id.date_start"/> → <t t-esc="record.rental_id.date_end"/></dd></t>
                                 <dt class="col-5">Date</dt><dd class="col-7" t-esc="record.create_date" t-options="{'widget': 'datetime'}"/>
@@ -1386,11 +1393,11 @@
                             <tr t-foreach="providers" t-as="p">
                                 <td class="lm-cell-title"><span t-esc="p.service_id.name"/><span t-if="not p.active" class="badge text-bg-secondary ms-2">Stopped</span></td>
                                 <td>
-                                    <span t-attf-class="badge #{'text-bg-success' if p.state == 'approved' else ('text-bg-danger' if p.state == 'rejected' else 'text-bg-warning')}" t-esc="states.get(p.state)"/>
+                                    <span t-attf-class="badge #{'text-bg-success' if p.state == 'approved' else ('text-bg-danger' if p.state == 'rejected' else 'text-bg-warning')}" t-esc="state_labels.get(p.state)"/>
                                     <div t-if="p.state == 'rejected' and p.reject_reason" class="small text-danger mt-1" t-esc="p.reject_reason"/>
                                 </td>
                                 <td><t t-esc="p.response_hours"/> h</td>
-                                <td><span t-if="p.all_governorates">All governorates</span><span t-else="" t-esc="', '.join(p.governorate_ids.mapped('name'))"/></td>
+                                <td><span t-if="p.all_governorates">All governorates</span><span t-else="" t-esc="', '.join(p.governorate_ids.mapped(lambda g: g._leaders_label()))"/></td>
                                 <td class="text-end">
                                     <a t-if="p.state in ('draft', 'rejected', 'submitted')" t-attf-href="/my/vendor/provide-services?edit=#{p.id}" class="btn btn-sm btn-outline-primary">Edit</a>
                                     <form t-if="is_owner and p.active" method="post" class="d-inline" action="/my/vendor/provide-services">
@@ -1429,7 +1436,7 @@
                         </div>
                         <label class="form-label mb-1" for="lm_pv_states">Or only in these governorates</label>
                         <select class="form-select" id="lm_pv_states" name="governorate_ids" multiple="multiple" size="8">
-                            <option t-foreach="states" t-as="st" t-att-value="st.id" t-esc="st.name"
+                            <option t-foreach="states" t-as="st" t-att-value="st.id" t-esc="st._leaders_label()"
                                     t-att-selected="edit and st in edit.governorate_ids"/>
                         </select>
                     </div>
@@ -1991,6 +1998,22 @@
                 <t t-set="lb_type">Type</t>
                 <t t-set="lb_reference">Reference</t>
                 <t t-set="lb_amount">Amount</t>
+                <div class="lm-panel" id="lm_subscription_invoices_panel" t-if="subscription_orders">
+                    <div class="lm-panel-header"><h2 class="lm-panel-title"><i class="fa fa-file-text-o" aria-hidden="true"/> Subscription invoices</h2></div>
+                    <div class="lm-table-responsive">
+                        <table class="table align-middle lm-table">
+                            <thead><tr><th>Plan</th><th>Period</th><th class="text-end">Amount</th><th>Paid on</th><th>Invoice</th></tr></thead>
+                            <tbody><tr t-foreach="subscription_orders" t-as="so">
+                                <td class="lm-cell-title" t-esc="so.plan_id.name"/>
+                                <td><span t-esc="so.date_start"/> - <span t-esc="so.date_end"/></td>
+                                <td class="text-end text-nowrap" t-out="so.invoice_id.amount_total or so.price" t-options="{'widget': 'monetary', 'display_currency': so.currency_id}"/>
+                                <td t-esc="so.paid_on" t-options="{'widget': 'date'}"/>
+                                <td><a t-if="so.invoice_id" t-att-href="'/my/vendor/subscription/%s/invoice' % so.id" target="_blank"><i class="fa fa-file-pdf-o" aria-hidden="true"/> <t t-esc="so.invoice_id.name"/></a></td>
+                            </tr></tbody>
+                        </table>
+                    </div>
+                </div>
+
                 <div class="lm-panel" id="lm_wallet_panel">
                     <div class="lm-panel-header"><h2 class="lm-panel-title"><i class="fa fa-exchange" aria-hidden="true"/> Wallet Transactions</h2></div>
                     <div t-if="transactions" class="lm-table-responsive">
@@ -2227,7 +2250,7 @@
                                     <option value="">select a country first...</option>
                                     <t t-foreach="states" t-as="st">
                                         <option t-att-value="st.id" t-att-data-country_id="st.country_id.id"
-                                                class="d-none" t-esc="st.name"/>
+                                                class="d-none" t-esc="st._leaders_label()"/>
                                     </t>
                                 </select>
                                 <div class="invalid-feedback">Choose a state or governorate.</div>
@@ -2296,7 +2319,7 @@
                         <tbody>
                             <tr t-foreach="zones" t-as="z">
                                 <td class="lm-cell-title" t-esc="z.country_id.name"/>
-                                <td t-att-data-label="lb_governorate" t-esc="z.state_id.name"/>
+                                <td t-att-data-label="lb_governorate" t-esc="z.state_id._leaders_label()"/>
                                 <td t-att-data-label="lb_price">
                                     <form method="post" t-attf-action="/my/vendor/delivery-zones/#{z.id}/update" class="lm-inline-form">
                                         <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>

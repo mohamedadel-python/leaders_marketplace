@@ -44,7 +44,7 @@ class LeadersEquipmentListing(models.Model):
     phone = fields.Char(required=True)
     intent = fields.Selection([("sell", "Sell"), ("rent", "Rent")], required=True)
     equipment_type = fields.Char("Equipment", required=True)
-    condition = fields.Selection([("new", "New"), ("used", "Used"), ("refurbished", "Refurbished")], required=True)
+    condition = fields.Selection([("new", "New"), ("used", "Used")], required=True)
     quantity = fields.Integer(default=1, required=True)
     description = fields.Text()
     locale = fields.Selection([("ar", "Arabic"), ("en", "English")], default="ar")

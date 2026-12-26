@@ -235,6 +235,44 @@ class ProductTemplateOwnServices(models.Model):
         string="Vendor's own services", help="Services the vendor offers himself with this machine; the price is "
         "agreed with the buyer.")
 
+    leaders_offered_service_ids = fields.Many2many(
+        "product.template", string="Available services", compute="_compute_leaders_offered_services",
+        inverse="_inverse_leaders_offered_services",
+        help="The services a customer can ask with this product: the platform's, and those of the product's vendor. "
+             "A vendor's service is priced by the vendor.")
+
+    @api.depends("leaders_service_ids", "leaders_own_service_ids.service_tmpl_id")
+    def _compute_leaders_offered_services(self):
+        for tmpl in self:
+            tmpl.leaders_offered_service_ids = (tmpl.leaders_service_ids
+                                                | tmpl.sudo().leaders_own_service_ids.service_tmpl_id)
+
+    def _inverse_leaders_offered_services(self):
+        """One list on the screen, two places behind it: platform pages stay on the product, a vendor's page is
+        the same tick the vendor puts on his service (so he sees it too, and prices it)."""
+        for tmpl in self:
+            chosen = tmpl.leaders_offered_service_ids
+            pages = chosen.filtered("leaders_service_vendor_id")
+            owner = tmpl.marketplace_owner_vendor_id.commercial_partner_id
+            foreign = pages.filtered(lambda p: p.leaders_service_vendor_id != owner)
+            if foreign:
+                raise ValidationError(_("A service can only be offered with the vendor's own products: %s.",
+                                        ", ".join(foreign.mapped("name"))))
+            services = self.env["leaders.vendor.service"].sudo().with_context(active_test=False).search(
+                [("service_tmpl_id", "in", pages.ids)])
+            # a service that waits for approval has no page yet, so it is not on the list: the tick is kept
+            unlisted = tmpl.sudo().leaders_own_service_ids.filtered(lambda s: not s.service_tmpl_id)
+            tmpl.leaders_service_ids = chosen - pages
+            tmpl.sudo().leaders_own_service_ids = unlisted | services
+
+    def _leaders_vendor_service_slugs(self):
+        """The slugs of the services of this product that its vendor does (and prices) himself."""
+        self.ensure_one()
+        tmpl = self.sudo()
+        owner = tmpl.marketplace_owner_vendor_id.commercial_partner_id
+        pages = tmpl.leaders_service_ids.filtered(lambda p: owner and p.leaders_service_vendor_id == owner)
+        return set(tmpl.leaders_own_service_ids.mapped("slug")) | set(pages.mapped("leaders_slug"))
+
     def _leaders_vendor_own_services(self):
         self.ensure_one()
         return self.sudo().leaders_own_service_ids.filtered(lambda s: s.active and s.state == "approved")

@@ -18,7 +18,7 @@
                 <filter name="mp_rejected" string="Rejected" domain="[('marketplace_state', '=', 'rejected')]"/>
                 <filter name="mp_suspended" string="Suspended" domain="[('marketplace_state', '=', 'suspended')]"/>
                 <separator/>
-                <filter name="mp_used" string="Used or refurbished" domain="[('leaders_condition', 'in', ('used', 'refurbished'))]"/>
+                <filter name="mp_used" string="Used" domain="[('leaders_condition', 'in', ('used', 'refurbished'))]"/>
                 <filter name="mp_rentable" string="For rent" domain="[('leaders_rentable', '=', True)]"/>
                 <separator/>
                 <filter name="mp_archived" string="Archived" domain="[('active', '=', False)]"/>
@@ -37,7 +37,7 @@
         <field name="res_model">product.template</field>
         <field name="view_mode">list,form</field>
         <field name="domain" eval="[('public_categ_ids', 'child_of', ref('leaders_categ_power'))]"/>
-        <field name="context" eval="{'lm_section_root': ref('leaders_categ_power'), 'default_public_categ_ids': [(6, 0, [ref('leaders_categ_power')])], 'default_sale_ok': True}"/>
+        <field name="context" eval="{'lm_section_root': ref('leaders_categ_power'), 'default_list_price': 0.0, 'default_public_categ_ids': [(6, 0, [ref('leaders_categ_power')])], 'default_sale_ok': True}"/>
         <field name="search_view_id" ref="view_product_template_marketplace_section_search"/>
         <field name="view_ids" eval="[(5, 0, 0),
             (0, 0, {'view_mode': 'list', 'view_id': ref('view_product_template_marketplace_list')}),
@@ -48,7 +48,7 @@
         <field name="res_model">product.template</field>
         <field name="view_mode">list,form</field>
         <field name="domain" eval="[('public_categ_ids', 'child_of', ref('leaders_categ_equipment'))]"/>
-        <field name="context" eval="{'lm_section_root': ref('leaders_categ_equipment'), 'default_public_categ_ids': [(6, 0, [ref('leaders_categ_equipment')])], 'default_sale_ok': True}"/>
+        <field name="context" eval="{'lm_section_root': ref('leaders_categ_equipment'), 'default_list_price': 0.0, 'default_public_categ_ids': [(6, 0, [ref('leaders_categ_equipment')])], 'default_sale_ok': True}"/>
         <field name="search_view_id" ref="view_product_template_marketplace_section_search"/>
         <field name="view_ids" eval="[(5, 0, 0),
             (0, 0, {'view_mode': 'list', 'view_id': ref('view_product_template_marketplace_list')}),
@@ -59,7 +59,7 @@
         <field name="res_model">product.template</field>
         <field name="view_mode">list,form</field>
         <field name="domain" eval="[('public_categ_ids', 'child_of', ref('leaders_categ_parts'))]"/>
-        <field name="context" eval="{'lm_section_root': ref('leaders_categ_parts'), 'default_public_categ_ids': [(6, 0, [ref('leaders_categ_parts')])], 'default_sale_ok': True}"/>
+        <field name="context" eval="{'lm_section_root': ref('leaders_categ_parts'), 'default_list_price': 0.0, 'default_public_categ_ids': [(6, 0, [ref('leaders_categ_parts')])], 'default_sale_ok': True}"/>
         <field name="search_view_id" ref="view_product_template_marketplace_section_search"/>
         <field name="view_ids" eval="[(5, 0, 0),
             (0, 0, {'view_mode': 'list', 'view_id': ref('view_product_template_marketplace_list')}),
@@ -70,7 +70,7 @@
         <field name="res_model">product.template</field>
         <field name="view_mode">list,form</field>
         <field name="domain" eval="[('public_categ_ids', 'child_of', ref('leaders_categ_services'))]"/>
-        <field name="context" eval="{'lm_section_root': ref('leaders_categ_services'), 'default_public_categ_ids': [(6, 0, [ref('leaders_categ_services')])]}"/>
+        <field name="context" eval="{'lm_section_root': ref('leaders_categ_services'), 'default_list_price': 0.0, 'default_public_categ_ids': [(6, 0, [ref('leaders_categ_services')])]}"/>
         <field name="search_view_id" ref="view_product_template_marketplace_section_search"/>
         <field name="view_ids" eval="[(5, 0, 0),
             (0, 0, {'view_mode': 'list', 'view_id': ref('view_product_template_marketplace_list')}),

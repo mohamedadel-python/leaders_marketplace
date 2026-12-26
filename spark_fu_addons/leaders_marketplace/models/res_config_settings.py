@@ -185,17 +185,16 @@ class ResConfigSettings(models.TransientModel):
         help="Off (default): the vendor form asks for a sale price and a rent price. On: a product offered for rent "
              "only asks the rent price per day, and carries no sale price (the storefront sends rentPrice, not price).")
     marketplace_inspection_separate = fields.Boolean(
-        string="Inspection cost billed to the vendor", config_parameter="leaders_marketplace.inspection_separate",
+        string="Inspection cost kept out of the price", config_parameter="leaders_marketplace.inspection_separate",
         default=False,
-        help="Off (default): the inspection cost is added to the price the buyer sees, so the vendor gets it back "
-             "when the product sells. On: the price stays the vendor's own, and the inspection cost is billed to "
-             "the vendor when the inspection matches the listing (deducted from the settlement or on an invoice, "
-             "as chosen below).")
+        help="The vendor always pays the inspection when it matches the listing. Off (default): the cost is also added "
+             "to the price the buyer sees, so the vendor gets it back when the product sells. On: the price stays the "
+             "vendor's own.")
     marketplace_inspection_fee_mode = fields.Selection(
         [("deduct", "Deduct from the vendor's next settlement"), ("invoice", "Separate invoice to the vendor")],
         string="Inspection fee charged by", config_parameter="leaders_marketplace.inspection_fee_mode", default="deduct",
-        help="When an inspection finds that a product does not match its listing, the vendor pays the inspection. "
-             "The reviewer can still pick the other way for one case.")
+        help="How the vendor pays an inspection. When the product does not match its listing, the reviewer can still "
+             "pick the other way for that case.")
     marketplace_inspection_fee_amount = fields.Float(
         string="Default inspection fee", config_parameter="leaders_marketplace.inspection_fee_amount", default=0.0)
     marketplace_return_window_days = fields.Integer(
@@ -380,6 +379,13 @@ class ResConfigSettings(models.TransientModel):
              "customer never answered is confirmed automatically after this many "
              "days. Zero waits for the customer forever.",
     )
+    marketplace_subscription_payment_journal_id = fields.Many2one(
+        "account.journal", string="Subscription Payments Journal",
+        config_parameter="leaders_marketplace.subscription_payment_journal_id",
+        domain="[('type', 'in', ('cash', 'bank'))]",
+        help="Journal the vendors' subscription payments are received in. Left empty, the first bank journal is used "
+             "(then the first cash journal).",
+    )
     marketplace_cod_cash_journal_id = fields.Many2one(
         "account.journal", string="COD Cash Journal",
         config_parameter="leaders_marketplace.cod_cash_journal_id",
@@ -409,6 +415,13 @@ class ResConfigSettings(models.TransientModel):
         default=False,
         help="Off (default): image_url cells of bulk imports are ignored with a row warning. On: the server "
              "downloads them, only from public http/https addresses on ports 80/443, without following redirects.",
+    )
+    marketplace_vendor_import_new_categories = fields.Boolean(
+        string="Import: Vendors May Add New Categories",
+        config_parameter="leaders_marketplace.vendor_import_new_categories",
+        default=True,
+        help="On (default): a category a sheet names that does not exist, and is not a near spelling of an existing one, is "
+             "created hidden and waits in 'Categories to Review'. Off: the sheet row is rejected and the vendor asks the team.",
     )
     marketplace_vendor_api_write_enabled = fields.Boolean(
         string="Vendor Write API",

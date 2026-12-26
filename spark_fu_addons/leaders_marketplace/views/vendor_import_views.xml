@@ -48,10 +48,10 @@
                     </group>
                     <group string="Log"><field name="log" nolabel="1"/></group>
                     <field name="line_ids">
-                        <list>
-                            <field name="row_number"/>
+                        <list decoration-danger="status in ('invalid', 'failed')" decoration-success="status == 'applied'">
+                            <field name="row_number" string="Sheet row"/>
                             <field name="status"/>
-                            <field name="messages"/>
+                            <field name="message_text"/>
                             <field name="offer_id"/>
                         </list>
                     </field>

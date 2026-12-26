@@ -1,5 +1,7 @@
 """Equipment / spare-parts catalogue: fields, rules, the two import sheets, the public API."""
 import base64
+import csv
+import io
 import json
 from datetime import timedelta
 
@@ -378,6 +380,50 @@ class TestStorefrontApi(HttpCase):
         self.assertEqual([i["id"] for i in rel], [str(self.quote_only.id)])
         _s, together = self.get("/products/%s/bought-together" % self.eq.leaders_slug)
         self.assertEqual([i["id"] for i in together], [str(self.part.id)])
+
+    def test_similar_products_follow_category_then_brand_then_model(self):
+        """BUG-01054: same category first; inside it the same brand and model, not only the newest."""
+        env = self.env
+        self.quote_only.is_published = False
+        other_brand = env["leaders.brand"].create({"name": "OtherBrand"})
+        other_model = env["leaders.equipment.model"].create({"name": "API-2"})
+        sibling = env["product.public.category"].create({"name": "Api Sibling", "parent_id": self.gen.parent_id.id})
+
+        def make(name, categ, brand, model, day):
+            return str(env["product.template"].create({
+                "name": name, "public_categ_ids": [(6, 0, categ.ids)], "leaders_brand_id": brand.id,
+                "leaders_model_id": model.id, "leaders_condition": "new", "list_price": 100,
+                "marketplace_state": "published", "is_published": True,
+                "marketplace_publish_date": "2026-01-%02d 10:00:00" % day}).id)
+
+        # the better the match the older the product: ordering by date alone gives the opposite list
+        same_all = make("Same model", self.gen, self.brand, self.model, 1)
+        same_brand = make("Same brand", self.gen, self.brand, other_model, 2)
+        same_categ = make("Same category", self.gen, other_brand, other_model, 3)
+        away_all = make("Away same model", sibling, self.brand, self.model, 4)
+        away = make("Away", sibling, other_brand, other_model, 5)
+        env.flush_all()
+        _s, rel = self.get("/products/%s/related?limit=12" % self.eq.leaders_slug)
+        self.assertEqual([i["id"] for i in rel], [same_all, same_brand, same_categ, away_all, away])
+        _s, rel = self.get("/products/%s/related?limit=2" % self.eq.leaders_slug)
+        self.assertEqual([i["id"] for i in rel], [same_all, same_brand])
+
+    def test_form_swaps_the_price_fields_as_soon_as_rent_is_chosen(self):
+        """BUG-01052: the sale price leaves and the price per day shows without saving the record first."""
+        view = "leaders_marketplace.view_product_template_marketplace_base"
+        product = self.env["product.template"].create({
+            "name": "Switch Gen", "public_categ_ids": [(6, 0, self.gen.ids)], "list_price": 500})
+        with Form(product, view=view) as form:
+            self.assertFalse(form._get_modifier("list_price", "invisible"))
+            form.leaders_listing_type = "rent"
+            self.assertTrue(form._get_modifier("list_price", "invisible"))
+            self.assertFalse(form._get_modifier("leaders_rent_price_day", "invisible"))
+            form.leaders_rent_price_day = 100
+            form.leaders_listing_type = "sale"
+            self.assertFalse(form._get_modifier("list_price", "invisible"))
+            self.assertTrue(form._get_modifier("leaders_rent_price_day", "invisible"))
+            form.leaders_listing_type = "rent"
+        self.assertTrue(product.leaders_rentable)
 
     # ---- cart
     def test_guest_cart_cookie_merge_and_options(self):
@@ -830,7 +876,8 @@ class TestStorefrontBuyListingAndPayment(TestStorefrontApi):
         self.assertEqual(self.eq.leaders_asset_state, "reserved")
         self.eq.leaders_service_ids = env["product.template"].search([("leaders_service_page", "=", True),
                                                                       ("leaders_slug", "=", "delivery")])
-        later = str(fields.Date.today() + timedelta(days=30))
+        later_day = fields.Date.today() + timedelta(days=30)
+        later = str(later_day)
         r, second = self.send("POST", "/equipment-requests", dict(book, contractAccepted=True, startDate=later,
                                                                   services=["delivery"]), token=token)
         self.assertEqual((r.status_code, second["status"]), (201, "requested"), second)  # nobody has priced it yet
@@ -847,7 +894,24 @@ class TestStorefrontBuyListingAndPayment(TestStorefrontApi):
         rental.handover_photo_ids = [(0, 0, {"name": "h.png", "datas": base64.b64encode(PNG)})]
         rental.action_hand_over()
         self.assertEqual(self.eq.leaders_asset_state, "rented")
-        self.assertEqual(self.get("/products/%s" % self.eq.leaders_slug)[0], 404)  # rented: off the storefront
+        # a rented machine stays on the storefront, with the days it is taken
+        status, shown = self.get("/products/%s" % self.eq.leaders_slug)
+        self.assertEqual(status, 200)
+        today = fields.Date.today()
+        self.assertTrue(shown["rentedNow"])
+        self.assertEqual(shown["availableFrom"], str(today + timedelta(days=7)))
+        self.assertEqual(shown["bookedPeriods"], [
+            {"from": str(today), "to": str(today + timedelta(days=7)), "status": "withCustomer"},
+            {"from": str(later_day), "to": str(later_day + timedelta(days=7)), "status": "booked"}])
+        self.assertNotIn("renter", str(shown["bookedPeriods"]))
+        # the day a rental ends, the next one may start; a clash says when the machine is free
+        r, back = self.send("POST", "/equipment-requests", dict(
+            book, contractAccepted=True, rentPeriod="day", startDate=str(today + timedelta(days=7))), token=token)
+        self.assertEqual(r.status_code, 201, back)
+        r, clash = self.send("POST", "/equipment-requests", dict(
+            book, contractAccepted=True, rentPeriod="day", startDate=str(today + timedelta(days=3))), token=token)
+        self.assertEqual(r.status_code, 422)
+        self.assertIn(str(today + timedelta(days=8)), str(clash))  # the back-to-back day is taken too
         self.assertEqual(rental._leaders_vendor_view()[0]["area"], cairo.name)
         self.assertNotIn("renter", str(rental._leaders_vendor_view()))
         rental.return_photo_ids = [(0, 0, {"name": "r.png", "datas": base64.b64encode(PNG)})]
@@ -912,12 +976,41 @@ class TestStorefrontBuyListingAndPayment(TestStorefrontApi):
         req._leaders_link_included_maintenance()
         self.assertEqual(req.included_rental_id, rental)
 
-    def test_inspection_cost_can_be_billed_to_the_vendor_instead_of_the_price(self):
-        """BUG-01029: with the setting the price stays the vendor's own and the inspection is billed to the vendor."""
+    def _inspected_vendor_equipment(self, name, cost=1500):
         self.eq.leaders_rentable = False  # a price is for a product for sale; a rental has only its rent
         self.env.user.groups_id |= self.env.ref("leaders_marketplace.group_marketplace_manager")
-        vendor = self.env["res.partner"].create({"name": "Insp Billed Vendor", "is_marketplace_vendor": True})
-        self.eq.sudo().write({"marketplace_owner_vendor_id": vendor.id})
+        vendor = self.env["res.partner"].create({"name": name, "is_marketplace_vendor": True})
+        self.eq.sudo().write({"marketplace_owner_vendor_id": vendor.id, "leaders_inspection_cost": cost})
+        return [("vendor_id", "=", vendor.id), ("type", "=", "inspection_fee")]
+
+    def test_vendor_pays_the_inspection_and_gets_it_back_in_the_price(self):
+        """BUG-01055: a matching inspection is charged to the vendor, and its cost stays in the buyer's price."""
+        domain = self._inspected_vendor_equipment("Insp Default Vendor")
+        price = self.eq.leaders_display_price
+        self.eq.action_leaders_inspection_passed()
+        Wallet = self.env["leaders.wallet.transaction"]
+        self.assertEqual(Wallet.search(domain).mapped("amount"), [-1500])
+        self.assertTrue(self.eq.leaders_inspection_billed)
+        self.assertEqual(self.eq.leaders_display_price, price)  # still inside the price
+        self.assertIn("INSP/%s" % self.eq.id, " ".join(self.eq.message_ids.mapped("body")))
+        self.eq.action_leaders_inspection_passed()
+        self.eq.action_leaders_inspection_charge()
+        self.assertEqual(len(Wallet.search(domain)), 1)  # charged once
+
+    def test_cost_written_after_the_inspection_is_charged_with_the_button(self):
+        """BUG-01055: passed before the cost was typed: the reviewer charges it afterwards."""
+        domain = self._inspected_vendor_equipment("Insp Late Vendor", cost=0)
+        self.eq.action_leaders_inspection_passed()
+        Wallet = self.env["leaders.wallet.transaction"]
+        self.assertFalse(Wallet.search(domain))
+        self.eq.sudo().leaders_inspection_cost = 700
+        self.assertFalse(Wallet.search(domain))  # typing the cost alone charges nothing
+        self.eq.action_leaders_inspection_charge()
+        self.assertEqual(Wallet.search(domain).mapped("amount"), [-700])
+
+    def test_inspection_cost_can_be_left_out_of_the_price(self):
+        """BUG-01029: with the setting the price stays the vendor's own; the vendor still pays the inspection."""
+        domain = self._inspected_vendor_equipment("Insp Billed Vendor", cost=0)
         before = self.eq.leaders_display_price
         self.eq.sudo().leaders_inspection_cost = 1500
         self.assertEqual(self.eq.leaders_display_price, before + 1500)  # the default: inside the price
@@ -927,12 +1020,7 @@ class TestStorefrontBuyListingAndPayment(TestStorefrontApi):
         _s, detail = self.get("/products/%s" % self.eq.leaders_slug)
         self.assertEqual(detail["price"], int(round(before * 100)))
         self.eq.action_leaders_inspection_passed()
-        Wallet = self.env["leaders.wallet.transaction"]
-        domain = [("vendor_id", "=", vendor.id), ("type", "=", "inspection_fee")]
-        self.assertEqual(Wallet.search(domain).mapped("amount"), [-1500])
-        self.assertTrue(self.eq.leaders_inspection_billed)
-        self.eq.action_leaders_inspection_passed()
-        self.assertEqual(len(Wallet.search(domain)), 1)  # billed once
+        self.assertEqual(self.env["leaders.wallet.transaction"].search(domain).mapped("amount"), [-1500])
         Settings.create({"marketplace_inspection_separate": False}).set_values()
         self.assertEqual(self.eq.leaders_display_price, before + 1500)  # back inside the price
 
@@ -1131,7 +1219,7 @@ class TestStorefrontFilters(HttpCase):
         self.assertEqual(cats[str(self.equipment.id)]["count"], 4)  # its sub-categories' products
         ids = [c["id"] for c in body["categories"]]
         self.assertLess(ids.index(str(self.equipment.id)), ids.index(str(self.loaders.id)))
-        self.assertEqual([o["id"] for o in body["conditions"]], ["new", "used", "refurbished"])
+        self.assertEqual([o["id"] for o in body["conditions"]], ["new", "used"])
         self.assertEqual(body["conditions"][1]["label"], "مستعمل")
         self.assertEqual([o["id"] for o in body["listings"]], ["buy", "rent"])
         self.assertEqual([o["id"] for o in body["hours"]], ["under1000", "from1000", "over5000"])
@@ -1150,7 +1238,7 @@ class TestStorefrontFilters(HttpCase):
         status, body = self.get("/products/filters", kind="equipment", brandId=self.jcb.id, condition="used")
         self.assertEqual(status, 200)
         self.assertEqual(self.group(body, "brands"), {str(self.jcb.id): 1, str(self.esab.id): 1})  # used only
-        self.assertEqual(self.group(body, "conditions"), {"new": 0, "used": 1, "refurbished": 0})  # JCB only
+        self.assertEqual(self.group(body, "conditions"), {"new": 0, "used": 1})  # JCB only
         self.assertEqual(self.group(body, "hours"), {"under1000": 0, "from1000": 0, "over5000": 1})
         self.assertEqual(self.group(body, "listings"), {"buy": 0, "rent": 1})  # the one machine is for rent: not on Buy
 
@@ -1267,6 +1355,8 @@ class TestStorefrontFilters(HttpCase):
         self.assertFalse(other.leaders_requires_inspection)
 
     def test_installation_and_delivery_services_are_listed_and_requestable(self):
+        # activating Arabic does not load the module's translations: a database installed in English has none yet
+        self.env["ir.module.module"]._load_module_terms(["leaders_marketplace"], ["ar_001"], overwrite=True)
         status, services = self.get("/services")
         slugs = [s["slug"] for s in services]
         self.assertTrue({"installation", "delivery", "inspection", "maintenance", "solar"} <= set(slugs), slugs)
@@ -2747,8 +2837,9 @@ class TestSubscriptionPlans(TestVendorWelcomeChoice):
         r = self.url_open("/my/vendor/welcome", data={"csrf_token": http.Request.csrf_token(self), "model": "subscription",
                                                      "plan_id": str(yearly.id)}, allow_redirects=False)
         self.assertEqual(r.status_code, 303)
+        # the plan is the vendor's only once it is paid
         self.assertEqual((fresh.leaders_contract_model, fresh.leaders_subscription_plan_id, fresh.leaders_contract_onboarded),
-                         ("subscription", yearly, True))
+                         ("subscription", self.env["leaders.subscription.plan"], True))
         self.assertEqual(fresh.leaders_subscription_until, fresh.leaders_free_until)  # free time first
         order = fresh.leaders_subscription_order_ids
         self.assertEqual((order.state, order.price, order.months), ("pending", yearly.price, 12))
@@ -2756,15 +2847,108 @@ class TestSubscriptionPlans(TestVendorWelcomeChoice):
         order.action_mark_paid()
         self.assertEqual(order.date_start, fresh.leaders_free_until)
         self.assertEqual(fresh.leaders_subscription_until, fresh.leaders_free_until + relativedelta(months=12))
-        # renew from the contract page: a second period after the first
+        self.assertEqual(fresh.leaders_subscription_plan_id, yearly)
+        # a different plan from the contract page replaces the yearly one: one plan, no paid day lost
         monthly = self.env.ref("leaders_marketplace.subscription_plan_monthly")
         self.url_open("/my/vendor/contract", data={"csrf_token": http.Request.csrf_token(self), "action": "plan",
                                                   "plan_id": str(monthly.id)})
         renewal = fresh.leaders_subscription_order_ids.filtered(lambda o: o.state == "pending")
         self.assertEqual(renewal.plan_id, monthly)
+        self.assertEqual(fresh.leaders_subscription_plan_id, yearly)  # unpaid: still the yearly plan
         until = fresh.leaders_subscription_until
+        today = fields.Date.today()
         renewal.action_mark_paid()
-        self.assertEqual(fresh.leaders_subscription_until, until + relativedelta(months=1))
+        self.assertEqual(fresh.leaders_subscription_plan_id, monthly)
+        self.assertEqual(fresh.leaders_subscription_until,
+                         today + relativedelta(months=1) + timedelta(days=(until - today).days))
+        self.assertEqual((renewal.date_start, order.date_end), (today, today))
+
+    def _plan_vendor(self, name):
+        vendor = self._owner(name)
+        vendor.leaders_contract_onboarded = True
+        return vendor
+
+    def _pay(self, vendor, plan):
+        order = vendor.leaders_request_plan(plan)
+        order.action_mark_paid()
+        return order
+
+    def test_one_plan_at_a_time(self):
+        vendor = self._plan_vendor("Oneplan")
+        monthly = self.env.ref("leaders_marketplace.subscription_plan_monthly")
+        yearly = self.env.ref("leaders_marketplace.subscription_plan_yearly")
+        first = vendor.leaders_request_plan(monthly)
+        self.assertFalse(vendor.leaders_subscription_plan_id)  # asked for, not paid: not the vendor's plan yet
+        second = vendor.leaders_request_plan(yearly)  # a new pick replaces the unpaid one
+        self.assertEqual((first.state, second.state), ("cancelled", "pending"))
+        with self.assertRaises(UserError):  # a second subscription waiting for payment is refused
+            self.env["leaders.subscription.order"].create({"vendor_id": vendor.id, "plan_id": monthly.id})
+        second.action_mark_paid()
+        self.assertEqual(vendor.leaders_subscription_plan_id, yearly)
+        with self.assertRaises(UserError):  # paid already: not marked a second time
+            second.action_mark_paid()
+        # the same plan again is a renewal: one more period after the current one
+        until = vendor.leaders_subscription_until
+        renewal = self._pay(vendor, yearly)
+        self.assertEqual((renewal.date_start, vendor.leaders_subscription_until),
+                         (until, until + relativedelta(months=12)))
+        # a different plan replaces it from today; the old one stops today and nothing overlaps
+        until = vendor.leaders_subscription_until
+        today = fields.Date.today()
+        swap = self._pay(vendor, monthly)
+        self.assertEqual(vendor.leaders_subscription_plan_id, monthly)
+        self.assertEqual(swap.date_start, today)
+        self.assertEqual(vendor.leaders_subscription_until,
+                         today + relativedelta(months=1) + timedelta(days=(until - today).days))
+        running = vendor.leaders_subscription_order_ids.filtered(
+            lambda o: o.state == "paid" and o.date_end > today)
+        self.assertEqual(running.mapped("plan_id"), monthly)
+        # two different plans can never be paid for the same days
+        with self.assertRaises(UserError):
+            self.env["leaders.subscription.order"].create({
+                "vendor_id": vendor.id, "plan_id": yearly.id, "state": "paid",
+                "date_start": today, "date_end": today + timedelta(days=10)})
+
+    def test_paying_a_plan_makes_the_invoice_and_the_payment(self):
+        """The platform's money: a posted invoice to the vendor for the plan, paid by a registered payment."""
+        journals = self.env["account.journal"]
+        if not journals.search([("type", "=", "sale"), ("company_id", "=", self.env.company.id)], limit=1) or not \
+                journals.search([("type", "in", ("bank", "cash")), ("company_id", "=", self.env.company.id)], limit=1):
+            self.skipTest("the test company has no sales and bank journals")
+        vendor = self._plan_vendor("Invplan")
+        three = self.env.ref("leaders_marketplace.subscription_plan_quarterly")
+        order = vendor.leaders_request_plan(three)
+        self.assertFalse(order.invoice_id)  # nothing is booked before the money arrives
+        order.action_mark_paid()
+        invoice, payment = order.invoice_id, order.payment_id
+        self.assertTrue(invoice and payment)
+        self.assertEqual((invoice.move_type, invoice.state, invoice.partner_id), ("out_invoice", "posted", vendor))
+        self.assertEqual(invoice.invoice_line_ids.product_id, self.env.ref("leaders_marketplace.product_subscription"))
+        self.assertAlmostEqual(invoice.amount_untaxed, three.price, places=2)
+        self.assertEqual((payment.payment_type, payment.partner_id, payment.amount), ("inbound", vendor, invoice.amount_total))
+        self.assertNotEqual(payment.state, "draft")
+        self.assertIn(invoice.payment_state, ("paid", "in_payment"))  # the payment is matched with the invoice
+        # a renewal makes its own invoice; nothing is made twice for the same subscription
+        again = vendor.leaders_request_plan(three)
+        again.action_mark_paid()
+        self.assertNotEqual(again.invoice_id, invoice)
+        self.assertEqual(order.invoice_id, invoice)
+        # the vendor sees the invoice on the contract page
+        self.authenticate("invplan@example.com", "Secret123!x")
+        page = self.url_open("/my/vendor/contract").text
+        self.assertIn("/my/vendor/subscription/%s/invoice" % order.id, page)
+
+    def test_commission_vendor_has_no_plan(self):
+        vendor = self._plan_vendor("Commplan")
+        monthly = self.env.ref("leaders_marketplace.subscription_plan_monthly")
+        pending = vendor.leaders_request_plan(monthly)
+        switch = self.env["leaders.contract.switch"].create({
+            "vendor_id": vendor.id, "from_model": "subscription", "to_model": "commission"})
+        switch.action_approve()
+        self.assertEqual((vendor.leaders_contract_model, pending.state), ("commission", "cancelled"))
+        self.assertFalse(vendor.leaders_subscription_plan_id)
+        with self.assertRaises(UserError):  # no plan for a commission vendor, and no payment either
+            vendor.leaders_request_plan(monthly)
 
     def test_contract_page_subscription_gets_a_date(self):
         vendor = self._owner("Lateчoice".replace("ч", "c"))
@@ -3320,3 +3504,124 @@ class TestServiceRequestCompletion(TestStorefrontApi):
         self.assertEqual(req.state, "completed")
         r, body = self.send("GET", "/quotes/" + req.name, token=self.token())
         self.assertEqual((r.status_code, body["stage"]), (200, "completed"))
+
+
+@tagged("post_install", "-at_install")
+class TestSourceList(TransactionCase):
+    """BUG-01051: the admin types the names only; the codes make themselves and each language keeps its own name."""
+
+    def setUp(self):
+        super().setUp()
+        self.env["res.lang"]._activate_lang("ar_001")
+        self.Source = self.env["leaders.source"]
+
+    def _names(self, source):
+        return (source.with_context(lang="en_US").name, source.with_context(lang="ar_001").name)
+
+    def test_a_new_source_needs_only_its_names(self):
+        india = self.Source.with_context(lang="ar_001").create({
+            "name_en": "Testland", "name_ar": "بلد التجربة", "api_code": False})
+        self.assertEqual((india.code, india.api_code), ("testland", "testland"))  # offered on the web and the app
+        self.assertEqual(self._names(india), ("Testland", "بلد التجربة"))
+        self.assertEqual(self.Source.create({"name_en": "Testland"}).api_code, "testland-2")
+
+    def test_each_language_is_written_on_its_own(self):
+        source = self.Source.create({"name_en": "Korea"})
+        self.assertEqual((source.name_en, source.name_ar), ("Korea", False))  # not written yet: the column is empty
+        source.write({"name_ar": "كوريا"})
+        self.assertEqual(self._names(source), ("Korea", "كوريا"))
+        source.write({"name_en": "South Korea"})
+        self.assertEqual(self._names(source), ("South Korea", "كوريا"))
+        source.write({"name_en": "Korea", "name_ar": "كوريا الجنوبية"})
+        self.assertEqual(self._names(source), ("Korea", "كوريا الجنوبية"))
+        self.assertEqual((source.code, source.api_code), ("korea", "korea"))  # renaming keeps the codes
+
+    def test_the_list_shows_the_names_and_the_archive_switch(self):
+        arch = self.env.ref("leaders_marketplace.view_leaders_source_list").arch
+        for shown in ('name="name_en"', 'name="name_ar"', 'name="product_count"', 'widget="boolean_toggle"'):
+            self.assertIn(shown, arch)
+        for hidden in ("code", "api_code", "is_original", "aliases"):
+            self.assertIn('name="%s" optional="hide"' % hidden, arch)
+        self.assertIn('name="code" optional="hide" required="0"', arch)  # or the screen refuses to save a new row
+
+
+@tagged("post_install", "-at_install")
+class TestDuplicatedProduct(TransactionCase):
+    """BUG-01050: a duplicate of a published product is a new product: it waits for its own approval."""
+
+    def test_a_duplicate_starts_as_a_draft_and_can_be_approved(self):
+        self.env.user.groups_id |= self.env.ref("leaders_marketplace.group_marketplace_manager")
+        original = self.env["product.template"].create({"name": "Copy Me", "list_price": 100})
+        original.action_marketplace_approve()
+        original.marketplace_reject_reason = "an old note"
+        duplicate = original.copy()
+        self.assertEqual(
+            (duplicate.marketplace_state, duplicate.is_published, duplicate.marketplace_publish_date,
+             duplicate.marketplace_reject_reason), ("draft", False, False, False))
+        self.assertEqual((original.marketplace_state, original.is_published), ("published", True))
+        duplicate.action_marketplace_approve()
+        self.assertEqual((duplicate.marketplace_state, duplicate.is_published), ("published", True))
+
+
+@tagged("post_install", "-at_install")
+class TestSplitEquipmentSheets(TestCatalogSpec):
+    """One sheet per case (new or used, sale or rent): the sheet itself says the condition and the listing."""
+
+    CASES = {"eq_new_sale": ("new", False), "eq_new_rent": ("new", True),
+             "eq_used_sale": ("used", False), "eq_used_rent": ("used", True)}
+    # the generic tests of the parent run once, in the parent
+    locals().update({name: None for name in dir(TestCatalogSpec) if name.startswith("test_")})
+
+    def _sheet(self, kind, **kw):
+        """The headers of the downloaded template and one row filled from the usual equipment values."""
+        content = self.env["leaders.vendor.import"]._leaders_build_template(kind, "csv")[0]
+        headers = content.decode("utf-8-sig").splitlines()[0].split(",")
+        values = {"name": "Split Generator", "category": "مولدات كهربائية", "brand": "Perkins", "model": "P110-5",
+                  "origin": "أوريجنال", "capacity": "100", "capacity_unit": "KVA", "warranty_months": "12",
+                  "price": "850000", "rent_price_day": "4500", "year": "2019", "hours": "3000",
+                  "video_url": "https://v.test/a.mp4", "image_urls": IMGS, "description": "وصف"}
+        values.update(kw)
+        return headers, [values.get(header, "") for header in headers]
+
+    def test_each_template_has_only_the_columns_of_its_case(self):
+        for kind, (condition, rent) in self.CASES.items():
+            headers = self._sheet(kind)[0]
+            self.assertNotIn("condition", headers, kind)
+            self.assertNotIn("rentable", headers, kind)
+            self.assertEqual("rent_price_day" in headers, rent, kind)
+            self.assertEqual("hours" in headers, condition == "used", kind)
+
+    def test_each_template_example_row_is_accepted_as_it_stands(self):
+        for kind in self.CASES:
+            content = self.env["leaders.vendor.import"]._leaders_build_template(kind, "csv")[0]
+            headers, example = list(csv.reader(io.StringIO(content.decode("utf-8-sig"))))
+            payload, errors = self.env["leaders.vendor.import"]._leaders_normalize_row(kind, dict(zip(headers, example)))
+            self.assertFalse(errors, (kind, errors))
+
+    def test_the_sheet_decides_condition_and_listing(self):
+        for index, (kind, (condition, rent)) in enumerate(sorted(self.CASES.items())):
+            headers, row = self._sheet(kind, name="Split %s" % kind, model="SP-%s" % index)
+            tmpl = self._apply(kind, headers, [row]).line_ids.offer_id.product_tmpl_id
+            self.assertEqual((tmpl.leaders_condition, tmpl.leaders_rentable), (condition, rent), kind)
+            self.assertEqual(tmpl.leaders_field_set, "equipment", kind)
+
+    def test_a_row_that_says_the_opposite_of_its_sheet_is_refused(self):
+        headers, row = self._sheet("eq_new_sale")
+        job = self._job(headers + ["الحالة", "متاح للإيجار"], [row + ["مستعمل", "نعم"]], kind="eq_new_sale")
+        self.assertEqual(job.invalid_rows, 1)
+        self.assertTrue({"condition", "rentable"} <= {error[1] for error in self._errors(job)})
+
+    def test_a_used_sheet_needs_year_hours_and_video(self):
+        # the file is read first (video link), then the business rules (year, hours): as on the single sheet
+        for missing, expected in (({"video_url": ""}, {"video_url"}), ({"year": "", "hours": ""}, {"year", "hours"})):
+            headers, row = self._sheet("eq_used_sale", **missing)
+            job = self._job(headers, [row], kind="eq_used_sale")
+            self.assertTrue(expected <= {error[1] for error in self._errors(job)}, self._errors(job))
+
+    def test_the_vendor_page_offers_the_four_sheets_instead_of_the_single_one(self):
+        kinds = [kind for kind, _label in self.env["leaders.vendor.import"]._leaders_download_kinds(
+            self.env["leaders.vendor.import"]._fields["kind"].selection)]
+        self.assertEqual(kinds[:4], ["eq_new_sale", "eq_new_rent", "eq_used_sale", "eq_used_rent"])
+        self.assertNotIn("equipment", kinds)
+        self.assertNotIn("new_products", kinds)
+        self.assertTrue({"spare_parts", "products", "update"} <= set(kinds))

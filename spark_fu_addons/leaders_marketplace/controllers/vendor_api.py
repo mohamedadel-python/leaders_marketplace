@@ -302,6 +302,7 @@ class VendorAPI(http.Controller):
         return {
             "id": o.id, "seller_sku": o.seller_sku, "name": o.product_id.display_name,
             "product_id": o.product_id.id, "price": o.price, "currency": o.currency_id.name,
+            "pending_price": o._leaders_pending_price(),
             "effective_price": o.effective_price, "fulfillment_type": o.fulfillment_type,
             "state": o.state, "active": o.active, "reject_reason": o.reject_reason or None,
             "stock_available": o.available_qty(),
@@ -450,7 +451,7 @@ class VendorAPI(http.Controller):
             offer._leaders_clear_discount()
         elif discount:
             offer._leaders_set_discount(discount)
-        if submit:
+        if submit and not offer._leaders_is_live():  # a live offer is already on sale: nothing to send
             offer._leaders_vendor_submit(ctx.vendor)
         offer.invalidate_recordset()
         return 200, self._offer_json(offer)
@@ -809,13 +810,15 @@ def openapi_document(base_url=""):
         "Offer": {"type": "object", "properties": {
             "id": {"type": "integer"}, "seller_sku": {"type": "string"}, "name": {"type": "string"},
             "product_id": {"type": "integer"}, "price": num, "effective_price": num,
+            "pending_price": {"type": "number", "nullable": True, "description": "A new price waiting for approval."},
             "currency": {"type": "string"}, "fulfillment_type": {"type": "string", "enum": ["fbm", "fbl"]},
             "state": {"type": "string"}, "active": {"type": "boolean"},
             "reject_reason": {"type": "string", "nullable": True}, "stock_available": num,
             "discount": _ref("Discount")}},
         "OfferPatch": {"type": "object", "additionalProperties": False, "minProperties": 1, "properties": {
             "price": {"type": "number", "minimum": 0,
-                      "description": "New regular price. Like the portal edit, a changed price sends the offer back to draft for review."},
+                      "description": "New regular price. Like the portal edit: a live offer stays on sale at its old price until the new one is "
+                                     "approved (see pending_price); any other offer goes back to draft."},
             "stock": {"type": "number", "minimum": 0, "description": "Set the FBM quantity (FBL stock is refused)."},
             "discount": {"type": "object", "nullable": True, "description": "null removes the discount.",
                          "required": ["type"], "properties": {

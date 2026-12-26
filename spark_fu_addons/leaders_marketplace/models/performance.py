@@ -291,7 +291,8 @@ class VendorPenalty(models.Model):
                     body=_("Marketplace warning: %s", rec.reason),
                     partner_ids=rec._vendor_users().partner_id.ids)
             elif rec.level == "freeze":
-                vendor.vendor_state = "frozen"
+                if vendor.vendor_state != "banned":  # a freeze never softens a ban
+                    vendor.vendor_state = "frozen"
                 rec._suspend_offers()
             elif rec.level == "ban":
                 vendor.vendor_state = "banned"
@@ -327,12 +328,28 @@ class VendorPenalty(models.Model):
             if rec.state != "applied":
                 continue
             vendor = rec.vendor_id.commercial_partner_id.sudo()
-            if rec.level in ("freeze", "ban"):
-                vendor.vendor_state = "approved"
-                rec._restore_offers()
             # Read with active_test off: the whole point is that these users are
             # inactive, and a plain read would hand back an empty recordset.
             switched_off = rec.sudo().with_context(active_test=False).deactivated_user_ids
+            others = self.sudo().search([
+                ("id", "!=", rec.id), ("state", "=", "applied"), ("level", "in", ("freeze", "ban")),
+                ("vendor_id.commercial_partner_id", "=", vendor.id)])
+            if rec.level in ("freeze", "ban"):
+                if others:
+                    # another penalty still holds: hand it what has to be put back at the end
+                    bans = others.filtered(lambda p: p.level == "ban")
+                    vendor.vendor_state = "banned" if bans else "frozen"
+                    heir = (bans or others)[:1]
+                    heir.offer_state_snapshot = dict(heir.offer_state_snapshot or {},
+                                                     **(rec.offer_state_snapshot or {}))
+                    rec.sudo().offer_state_snapshot = False
+                    if bans and switched_off:
+                        heir.deactivated_user_ids = [(4, user.id) for user in switched_off]
+                        rec.sudo().deactivated_user_ids = [(5, 0, 0)]
+                        switched_off = switched_off.browse()
+                else:
+                    vendor.vendor_state = "approved"
+                    rec._restore_offers()
             if switched_off:
                 switched_off.write({"active": True})
                 rec.sudo().deactivated_user_ids = [(5, 0, 0)]

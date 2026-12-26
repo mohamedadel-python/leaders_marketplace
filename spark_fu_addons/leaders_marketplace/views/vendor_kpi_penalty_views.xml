@@ -11,9 +11,9 @@
                 <field name="period"/>
                 <field name="vendor_id"/>
                 <field name="order_count" sum="Orders"/>
-                <field name="completion_rate" widget="percentage" string="Completion"/>
-                <field name="cancellation_rate" widget="percentage" string="Cancellation"/>
-                <field name="late_shipment_rate" widget="percentage" string="Late Shipments"/>
+                <field name="completion_rate" string="Completion (%)"/>
+                <field name="cancellation_rate" string="Cancellation (%)"/>
+                <field name="late_shipment_rate" string="Late Shipments (%)"/>
                 <field name="avg_ship_hours" string="Avg Ship (h)"/>
                 <field name="avg_rating" string="Rating"/>
                 <button name="action_recompute_kpis" type="object" icon="fa-refresh" title="Recompute this month"

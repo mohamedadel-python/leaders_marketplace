@@ -13,7 +13,7 @@
                 <div class="lm-card mb-4">
                     <h2 class="lm-section-title"><i class="fa fa-download" aria-hidden="true"/> 1. Download a template</h2>
                     <div class="row g-2">
-                        <div t-foreach="kinds" t-as="k" class="col-12 col-md-4">
+                        <div t-foreach="kinds" t-as="k" class="col-12 col-sm-6 col-lg-3">
                             <div class="border rounded p-3 h-100">
                                 <div class="fw-semibold mb-2" t-esc="k[1]"/>
                                 <div class="d-flex flex-wrap gap-2">
@@ -111,7 +111,8 @@
                     <t t-if="job.valid_rows">
                         <form t-att-action="'/my/vendor/import/%s/confirm' % job.id" method="post" class="d-flex flex-wrap align-items-center gap-2" data-lm-confirm-ref="#lm_confirm_import">
                             <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
-                            <button class="btn btn-primary" type="submit" data-lm-loading="1">Confirm import of <t t-esc="job.valid_rows"/> valid rows</button>
+                            <t t-set="lb_confirm">Confirm import of %s valid rows</t>
+                            <button class="btn btn-primary" type="submit" data-lm-loading="1"><t t-esc="lb_confirm % job.valid_rows"/></button>
                             <span t-if="job.invalid_rows" class="text-muted">The rows with errors are skipped.</span>
                         </form>
                         <span id="lm_confirm_import" class="d-none">Import the valid rows now?</span>
@@ -121,6 +122,14 @@
                 <t t-set="lb_column">Column</t>
                 <t t-set="lb_level">Level</t>
                 <t t-set="lb_message">Message</t>
+                <t t-set="lb_error">Error</t>
+                <t t-set="lb_warning">Warning</t>
+                <div t-if="bad_rows" class="alert alert-warning" role="alert" id="lm_bad_rows">
+                    <t t-set="lb_rows_to_fix">Rows to fix in your file:</t>
+                    <strong t-esc="lb_rows_to_fix"/>
+                    <span t-esc="', '.join(str(r) for r in bad_rows[:40])"/><t t-if="len(bad_rows) > 40"> (+<t t-esc="len(bad_rows) - 40"/>)</t>
+                    <div class="small mt-1">The number is the row of your sheet: row 1 holds the column titles. Fix these rows, then upload the file again.</div>
+                </div>
                 <div t-if="error_count" class="lm-panel">
                     <div class="lm-panel-header">
                         <h2 class="lm-panel-title"><i class="fa fa-exclamation-triangle" aria-hidden="true"/> Errors and warnings</h2>
@@ -135,7 +144,7 @@
                             <tbody><tr t-foreach="error_preview" t-as="e">
                                 <td class="lm-cell-title" t-esc="e[0]"/>
                                 <td t-att-data-label="lb_column" t-esc="e[1]"/>
-                                <td t-att-data-label="lb_level" t-esc="e[2]"/>
+                                <td t-att-data-label="lb_level" t-esc="lb_error if e[2] == 'error' else lb_warning"/>
                                 <td t-att-data-label="lb_message" class="text-break" t-esc="e[3]"/>
                             </tr></tbody>
                         </table>

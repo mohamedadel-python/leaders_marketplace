@@ -9,7 +9,7 @@ from .auth_api import _cors_headers
 from .storefront_common import bearer_user, cache_control, json_body, rate_limit, storefront_api
 
 INTENTS = ("sell", "rent")
-CONDITIONS = ("new", "used", "refurbished")
+CONDITIONS = ("new", "used")
 IMAGE_CACHE = "public, max-age=300"
 
 
@@ -56,8 +56,10 @@ class StorefrontContent(http.Controller):
             errors["equipmentType"] = _("Required.")
         elif not isinstance(kind, str) or not 2 <= len(kind) <= 120:
             errors["equipmentType"] = _("Equipment must be 2 to 120 characters.")
+        if body.get("condition") == "refurbished":  # a form built before the choice was removed
+            body["condition"] = "used"
         if body.get("condition") not in CONDITIONS:
-            errors["condition"] = _("Choose new, used or refurbished.")
+            errors["condition"] = _("Choose new or used.")
         quantity = body.get("quantity")
         if isinstance(quantity, bool) or not isinstance(quantity, int) or quantity < 1:
             errors["quantity"] = _("Quantity must be a whole number, 1 or more.")

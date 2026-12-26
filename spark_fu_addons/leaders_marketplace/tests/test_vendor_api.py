@@ -178,6 +178,7 @@ class TestVendorApiOffers(VendorApiCommon):
 
     def test_patch_price_follows_the_portal_rule(self):
         self.assertEqual(self.fbm_offer.state, "active")
+        self.fbm_offer.product_tmpl_id.marketplace_state = "draft"  # not live: see test_guide_bugs for live
         response = self.call("PATCH", "%s/offers/%s" % (BASE, self.fbm_offer.id), self.wkey, {"price": 120.5})
         self.assertEqual(response.status_code, 200, response.text)
         self.assertEqual(response.json()["price"], 120.5)

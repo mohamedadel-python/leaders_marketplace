@@ -1,5 +1,5 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
-access_storefront_contact,Storefront contact request,model_leaders_contact_request,,1,1,1,1
+access_storefront_contact,Storefront contact request,model_leaders_contact_request,leaders_marketplace.group_marketplace_manager,1,1,1,1
 access_vendor_tier,leaders.vendor.tier,model_leaders_vendor_tier,leaders_marketplace.group_marketplace_manager,1,1,1,1
 access_vendor_application,leaders.vendor.application,model_leaders_vendor_application,leaders_marketplace.group_marketplace_manager,1,1,1,1
 access_vendor_document,leaders.vendor.document,model_leaders_vendor_document,leaders_marketplace.group_marketplace_manager,1,1,1,1
@@ -167,3 +167,4 @@ access_leaders_analytics_snapshot_manager,leaders analytics snapshot manager,mod
 access_leaders_analytics_snapshot_reviewer,leaders analytics snapshot reviewer,model_leaders_analytics_snapshot,leaders_marketplace.group_marketplace_reviewer,1,1,0,0
 access_leaders_analytics_insight_manager,leaders analytics insight manager,model_leaders_analytics_insight,leaders_marketplace.group_marketplace_manager,1,1,1,1
 access_leaders_analytics_insight_reviewer,leaders analytics insight reviewer,model_leaders_analytics_insight,leaders_marketplace.group_marketplace_reviewer,1,1,1,1
+access_leaders_category_merge_wizard_manager,leaders category merge wizard manager,model_leaders_category_merge_wizard,leaders_marketplace.group_marketplace_manager,1,1,1,1

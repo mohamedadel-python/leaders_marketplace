@@ -127,6 +127,20 @@ class VendorReserve(models.Model):
             used = min(available, remaining)
             reserve.consumed_amount += used
             remaining -= used
+            if reserve.transaction_hold_id and used > 0:
+                # the return line already takes the whole deduction from the wallet; the part the
+                # reserve covers was withheld before, so it comes back
+                self.env["leaders.wallet.transaction"].create({
+                    "vendor_id": reserve.vendor_id.id,
+                    "vendor_order_id": reserve.vendor_order_id.id,
+                    "type": "reserve",
+                    "amount": used,
+                    "currency_id": reserve.currency_id.id,
+                    "available_date": fields.Date.context_today(self),
+                    "state": "available",
+                    "reserve_id": reserve.id,
+                    "reference": _("Reserve used for %s", vendor_return.name),
+                })
             if reserve.consumed_amount >= reserve.amount:
                 reserve.state = "consumed"
         return vendor_return.vendor_deduction - max(remaining, 0.0)

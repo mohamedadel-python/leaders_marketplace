@@ -433,7 +433,8 @@ class TestVendorImportPortal(HttpCase, MarketplacePortalUserCommon):
         self.assertIn("/my/vendor/import", self.url_open("/my/vendor/products").text)
         page = self.url_open("/my/vendor/import")
         self.assertEqual(page.status_code, 200)
-        self.assertIn("template/new_products.xlsx", page.text)
+        self.assertIn("template/eq_new_sale.xlsx", page.text)
+        self.assertNotIn("template/new_products.xlsx", page.text)  # replaced by the equipment sheets
 
     def test_upload_confirm_and_download(self):
         job = self._upload([new_row(name="Web A", sku="W-1", price="3"), new_row(name="", sku="W-2", price="3")])

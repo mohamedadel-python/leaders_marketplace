@@ -270,6 +270,7 @@ class LeadersCustomerRequestService(models.Model):
     service_address = fields.Char("Address of the machine", compute="_compute_service_form")
 
     @api.depends("service", "service_id", "service_details")
+    @api.depends_context("lang")
     def _compute_service_form(self):
         """What the customer typed in the service form, one field each, instead of the stored JSON."""
         labels = self._service_equipment_labels()
@@ -285,7 +286,7 @@ class LeadersCustomerRequestService(models.Model):
             if details.get("governorate") and not states:
                 for state in self.env["res.country.state"].sudo().search([("country_id.code", "=", "EG")]):
                     key = re.sub(r"\W", "", (state.with_context(lang="en_US").name or "").lower())
-                    states[key] = state.name
+                    states[key] = state._leaders_label()
             rec.service_label = rec.service_name() if rec.kind == "service" else False
             rec.service_email = details.get("email") or False
             rec.service_company = details.get("company") or False

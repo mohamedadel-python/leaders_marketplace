@@ -40,6 +40,7 @@ from . import vendor_apply_ticket
 from . import catalog_spec
 from . import vendor_import_catalog
 from . import vendor_import_wizard
+from . import category_review
 from . import storefront
 from . import catalog_seed
 from . import service_page
@@ -63,3 +64,4 @@ from . import push_events
 from . import vendor_service
 from . import service_provider
 from . import analytics
+from . import country_state

@@ -1,6 +1,6 @@
 """The vendor product form carries the catalog data the review needs (brand, condition, equipment
 specs, used-equipment proof), so a vendor can submit a used machine without the back office."""
-from odoo.tests import tagged
+from odoo.tests import Form, tagged
 from odoo.tests.common import HttpCase
 
 from .test_security_rpc import MarketplacePortalUserCommon, PORTAL_PASSWORD
@@ -68,6 +68,33 @@ class TestVendorProductSpec(HttpCase, MarketplacePortalUserCommon):
         self.assertEqual(tmpl.leaders_hours, 5000)
         self.assertFalse(tmpl.leaders_video_url)
         self.assertTrue(tmpl.leaders_meter_photo, "an empty file input keeps the saved photo")
+
+    def test_the_vendor_chooses_the_energy_source(self):
+        """BUG-01020: the energy source is on the vendor's form, saved and shown again on edit."""
+        energy = self.env.ref("leaders_marketplace.leaders_energy_diesel")
+        page = self.url_open(URL).text
+        self.assertIn('name="leaders_energy_id"', page)
+        self._post(URL, URL, files=self._photos(), **self._form("SPEC-NRG", leaders_energy_id=str(energy.id)))
+        tmpl = self._tmpl("SPEC-NRG")
+        self.assertEqual(tmpl.leaders_energy_id, energy)
+        offer = self.env["leaders.marketplace.offer"].search([("seller_sku", "=", "SPEC-NRG")])
+        url = "/my/vendor/products/%s/edit" % offer.id
+        self.assertRegex(self.url_open(url).text, r'<option value="%s" selected' % energy.id)
+        self._post(url, url, **self._form("SPEC-NRG"))  # a post without the field keeps what is saved
+        tmpl.invalidate_recordset()
+        self.assertEqual(tmpl.leaders_energy_id, energy)
+
+    def test_the_reviewer_sees_the_vendor_price_until_it_is_published(self):
+        """BUG-01020: before approval the product's own price is empty; the vendor's price shows next to it."""
+        self._post(URL, URL, files=self._photos(), **self._form("SPEC-PRICE"))
+        tmpl = self._tmpl("SPEC-PRICE")
+        self.assertEqual(tmpl.leaders_vendor_price, 5000.0)
+        view = "leaders_marketplace.view_product_template_marketplace_base"
+        form = Form(tmpl.sudo(), view=view)
+        self.assertFalse(form._get_modifier("leaders_vendor_price", "invisible"))
+        tmpl.sudo().write({"marketplace_state": "published"})
+        form = Form(tmpl.sudo(), view=view)
+        self.assertTrue(form._get_modifier("leaders_vendor_price", "invisible"))
 
     def test_invalid_values_are_refused_with_a_message(self):
         page = self._post(URL, URL, **self._form("SPEC-BAD-YEAR", leaders_year="1800")).text

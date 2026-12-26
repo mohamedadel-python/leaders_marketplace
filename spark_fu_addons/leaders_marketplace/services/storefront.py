@@ -21,12 +21,13 @@ KINDS = ("power", "equipment", "part")
 SORTS = ("newest", "brandAsc", "brandDesc", "priceAsc", "priceDesc")
 POWER_BANDS = {"upTo100": (None, 100), "from100": (100, 250), "from250": (250, 500), "above500": (500, None)}
 HOURS_BANDS = {"under1000": (None, 1000), "from1000": (1000, 5000), "over5000": (5000, None)}
-CONDITIONS = ("new", "used", "refurbished")
+CONDITIONS = ("new", "used")
+CONDITION_FILTER_VALUES = CONDITIONS + ("refurbished",)  # still accepted from an old link: it finds nothing
 LISTINGS = ("buy", "rent")
 GROUP_KINDS = {"parts": "part", "power": "power", "equipment": "equipment"}
 # labels of the fixed filter options (GET /products/filters): (English, Arabic)
 LISTING_LABELS = {"buy": ("Buy", "شراء"), "rent": ("Rent", "إيجار")}
-CONDITION_LABELS = {"new": ("New", "جديد"), "used": ("Used", "مستعمل"), "refurbished": ("Refurbished", "مُجدّد")}
+CONDITION_LABELS = {"new": ("New", "جديد"), "used": ("Used", "مستعمل")}
 HOURS_LABELS = {"under1000": ("Under 1,000 hours", "أقل من 1000 ساعة"),
                 "from1000": ("1,000 – 5,000 hours", "1000 – 5000 ساعة"),
                 "over5000": ("Over 5,000 hours", "أكثر من 5000 ساعة")}
@@ -88,8 +89,8 @@ class Storefront:
         # a used product that waits for its inspection is not shown, even if it was published before
         domain = [("marketplace_state", "=", "published"), ("is_published", "=", True), ("leaders_kind", "!=", False),
                   "|", ("leaders_requires_inspection", "=", False), ("leaders_inspected", "=", True)]
-        # a rented (or out of service) machine leaves the storefront until it is back
-        domain.append(("leaders_asset_state", "not in", ["rented", "out_of_service"]))
+        # an out of service machine leaves the storefront (a rented one stays, with the days it is taken)
+        domain.append(("leaders_asset_state", "not in", ["out_of_service"]))
         # a hidden category hides its products too, unless they are also in a visible category
         if self._hidden_categories is None:
             self._hidden_categories = self.Category._leaders_hidden_tree()
@@ -151,6 +152,13 @@ class Storefront:
             logo = self.seller_logo(None)
             if logo:
                 data["rentSellerLogo"] = logo
+        if rentable:  # optional, additive: when the machine is taken, so the customer books a free period
+            periods = t._leaders_booked_periods()
+            today = fields.Date.context_today(self.env["res.partner"])
+            data["rentedNow"] = any(start <= today < end for start, end, _c in periods)
+            data["availableFrom"] = str(t._leaders_available_from())
+            data["bookedPeriods"] = [{"from": str(start), "to": str(end), "status": "withCustomer" if with_cust else "booked"}
+                                     for start, end, with_cust in periods]
         description = (t.description_sale or "").strip()
         if description:  # optional: the free-text description, in the Accept-Language language
             data["description"] = description
@@ -523,7 +531,7 @@ class Storefront:
         if kmin is not None or kmax is not None:
             self._range("leaders_kva", kmin, kmax, domain)
         values = csv_list(params.get("condition"))
-        if any(v not in CONDITIONS for v in values):
+        if any(v not in CONDITION_FILTER_VALUES for v in values):
             errors["condition"] = "Unknown value."
         elif values:
             domain.append(("leaders_condition", "in", values))
@@ -856,8 +864,8 @@ class Storefront:
                         and (hi is None or r.leaders_hours <= hi))
                 hours.append({"id": band, "label": self._label(HOURS_LABELS[band]), "count": n})
 
-        def sources(r):
-            if r.leaders_kind != "part":
+        def sources(r):  # spare parts and equipment (its country of origin), as Product.sources
+            if not r.leaders_kind:
                 return []
             return r.leaders_source_id.filtered(lambda src: src.api_code and src.active)
 
@@ -980,13 +988,26 @@ class Storefront:
 
     # ------------------------------------------------------------- shelves
     def related(self, tmpl, limit):
+        """Similar products of the same kind: the same subcategory first; inside it (and then in the others) the same
+        brand and model, the same brand, the same model, and the rest. The newest first among equals."""
         domain = self.base_domain() + [("id", "!=", tmpl.id), ("leaders_kind", "=", tmpl.leaders_kind)]
-        same_sub = self.Template.search(
-            domain + [("public_categ_ids", "in", self.subcategory(tmpl).ids)], order="marketplace_publish_date desc, id desc",
-            limit=limit)
-        rest = self.Template.search(domain + [("id", "not in", same_sub.ids)],
-                                    order="marketplace_publish_date desc, id desc", limit=limit - len(same_sub))
-        return [self.product(t) for t in (same_sub + rest)[:limit]]
+        same_brand = [("leaders_brand_id", "=", tmpl.leaders_brand_id.id)] if tmpl.leaders_brand_id else None
+        models = tmpl.leaders_model_id | tmpl.leaders_model_ids | tmpl.leaders_compatible_model_ids
+        same_model = expression.OR([[(name, "in", models.ids)] for name in (
+            "leaders_model_id", "leaders_model_ids", "leaders_compatible_model_ids")]) if models else None
+        matches = []
+        if same_brand and same_model:
+            matches.append(expression.AND([same_brand, same_model]))
+        matches += [m for m in (same_brand, same_model) if m] + [[]]
+        picked = self.Template.browse()
+        for category in ([("public_categ_ids", "in", self.subcategory(tmpl).ids)], []):
+            for match in matches:
+                if len(picked) >= limit:
+                    break
+                picked |= self.Template.search(
+                    expression.AND([domain, category, match, [("id", "not in", picked.ids)]]),
+                    order="marketplace_publish_date desc, id desc", limit=limit - len(picked))
+        return [self.product(t) for t in picked]
 
     def bought_together(self, tmpl, limit):
         """Priced parts that fit: the same brand first, then those whose compatibility names the brand."""

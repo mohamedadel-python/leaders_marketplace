@@ -4,6 +4,8 @@ import csv
 import io
 import json
 import logging
+import math
+import re
 from datetime import datetime
 from urllib.parse import urlparse
 
@@ -78,6 +80,38 @@ def _canon_header(value):
     return HEADER_ALIASES.get(key, key)
 
 
+# The titles of the columns for a vendor who works in Arabic. An Arabic template carries these titles, an
+# English one the column keys; the upload accepts both (every title is registered as an alias).
+ARABIC_TITLES = {
+    "name": "اسم المنتج (عربي)", "name_en": "اسم المنتج (إنجليزي)", "description": "الوصف (عربي)",
+    "description_en": "الوصف (إنجليزي)", "category": "الفئة الفرعية", "brand": "الماركة", "model": "الموديل",
+    "origin": "المصدر", "condition": "الحالة", "capacity": "القدرة أو السعة", "capacity_unit": "وحدة القدرة",
+    "energy": "مصدر الطاقة", "price": "السعر", "year": "سنة الصنع", "hours": "ساعات التشغيل",
+    "serial": "الرقم التسلسلي", "warranty_months": "مدة الضمان (شهور)", "rentable": "متاح للإيجار",
+    "rent_price_day": "سعر الإيجار لليوم", "video_url": "رابط فيديو التشغيل", "image_urls": "روابط الصور",
+    "tags": "التاجز", "part_number": "رقم القطعة", "alt_numbers": "الأرقام البديلة",
+    "compatible": "المعدات المتوافقة", "engine": "المحرك", "engine_size": "سعة المحرك (لتر)",
+    "prime_power": "القدرة المستمرة", "city": "المدينة", "sources": "مصادر الطلب",
+    "similar_names": "الأسماء المشابهة", "family": "الموديل (العائلة)", "listing_type": "للبيع أم للإيجار",
+    "warranty_provider": "الضمان مقدم من", "warranty_scope": "نطاق الضمان", "meter_photo_url": "صورة العداد",
+    "plate_photo_url": "صورة لوحة البيانات", "initial_qty": "الكمية", "sku": "كود المنتج (SKU)",
+    "image_url": "رابط الصورة", "markets": "الأسواق", "fulfillment": "طريقة التجهيز", "barcode": "الباركود",
+    "internal_reference": "الرمز الداخلي", "stock": "المخزون", "discount_percent": "نسبة الخصم (%)",
+    "discount_price": "سعر الخصم", "discount_start": "بداية الخصم", "discount_end": "نهاية الخصم",
+    "clear_discount": "إلغاء الخصم",
+}
+# a sheet that words a column differently
+KIND_ARABIC_TITLES = {
+    "new_products": {"name": "اسم المنتج", "description": "الوصف", "category": "الفئة"},
+    "spare_parts": {"name": "اسم القطعة (عربي)", "name_en": "اسم القطعة (إنجليزي)", "tags": "التاجز (Tags)"},
+    "products": {"image_urls": "صور المنتج"},
+}
+HEADER_ALIASES.update({_norm_header(title): key for key, title in ARABIC_TITLES.items()})
+for _titles in KIND_ARABIC_TITLES.values():
+    HEADER_ALIASES.update({_norm_header(title): key for key, title in _titles.items()})
+_LATIN_WORD = "(?<![A-Za-z0-9_])%s(?![A-Za-z0-9_])"
+
+
 class VendorImport(models.Model):
     _name = "leaders.vendor.import"
     _description = "Vendor Bulk Import"
@@ -107,6 +141,8 @@ class VendorImport(models.Model):
     error_file = fields.Binary(attachment=True, readonly=True)
     error_filename = fields.Char(readonly=True)
     log = fields.Text(readonly=True)
+    lang = fields.Char(string="Language", readonly=True, default=lambda self: self.env.lang,
+                       help="The language of the person who uploaded the file: the messages are written in it.")
     line_ids = fields.One2many("leaders.vendor.import.line", "import_id")
 
     # ------------------------------------------------------------------
@@ -150,6 +186,36 @@ class VendorImport(models.Model):
         except pytz.UnknownTimeZoneError:
             return pytz.UTC
 
+    def _leaders_lang(self):
+        """The language the job speaks when no browser is involved (the background validation and apply)."""
+        self.ensure_one()
+        return self.lang or self.user_id.lang or self.vendor_id.lang or "en_US"
+
+    def _leaders_is_arabic(self):
+        return (self.env.lang or "").startswith("ar")
+
+    def _leaders_title(self, key, kind=None):
+        """The title of column ``key`` in the language of the environment: Arabic for an Arabic vendor,
+        otherwise the key itself (what the English templates have always carried)."""
+        if not key or not self._leaders_is_arabic():
+            return key
+        kind = kind or (self.kind if len(self) == 1 else False)
+        return KIND_ARABIC_TITLES.get(kind, {}).get(key) or ARABIC_TITLES.get(key) or key
+
+    def _leaders_say(self, text):
+        """A translated message that names column keys ("year is required...") says the titles of the sheet
+        instead, so an Arabic vendor reads the words written in his own file. Quoted values are never touched."""
+        if not text or not self._leaders_is_arabic() or not re.search("[\u0600-\u06FF]", text):
+            return text
+        keys = sorted(ARABIC_TITLES, key=len, reverse=True)
+        parts = re.split(r"('[^']*')", text)
+        for i in range(0, len(parts), 2):
+            for key in keys:
+                if key in parts[i]:
+                    title = self._leaders_title(key)
+                    parts[i] = re.sub(_LATIN_WORD % re.escape(key), lambda _m, t=title: t, parts[i])
+        return "".join(parts)
+
     # ------------------------------------------------------------------
     # Templates
     # ------------------------------------------------------------------
@@ -183,7 +249,8 @@ class VendorImport(models.Model):
     @api.model
     def _leaders_build_template(self, kind, fmt):
         """``(bytes, mimetype, filename)`` of the template of ``kind``."""
-        headers = [c for c, _req in COLUMNS[kind]]
+        arabic = self._leaders_is_arabic()
+        headers = [self._leaders_title(c, kind) for c, _req in COLUMNS[kind]]
         example = EXAMPLES[kind]
         filename = "import_%s_template.%s" % (kind, fmt)
         if fmt == "csv":
@@ -196,12 +263,17 @@ class VendorImport(models.Model):
         from openpyxl.styles import Font
         wb = openpyxl.Workbook()
         ws = wb.active
-        ws.title = "Data"
+        ws.title = "البيانات" if arabic else "Data"
         ws.append(headers)
         ws.append(example)
         for cell in ws[1]:
             cell.font = Font(bold=True)
-        sheet = wb.create_sheet("Instructions")
+        for index in range(1, len(headers) + 1):
+            ws.column_dimensions[openpyxl.utils.get_column_letter(index)].width = max(16, min(40, len(headers[index - 1]) + 4))
+        sheet = wb.create_sheet("التعليمات" if arabic else "Instructions")
+        if arabic:
+            ws.sheet_view.rightToLeft = True
+            sheet.sheet_view.rightToLeft = True
         sheet.append([_("Instructions")])
         sheet["A1"].font = Font(bold=True)
         for line in self._leaders_instructions(kind):
@@ -209,7 +281,9 @@ class VendorImport(models.Model):
         sheet.append([])
         sheet.append([_("Columns")])
         for column, required in COLUMNS[kind]:
-            sheet.append([column, _("required") if required else _("optional")])
+            # an Arabic sheet also gives the key the instructions above are written with
+            row = [self._leaders_title(column, kind), _("required") if required else _("optional")]
+            sheet.append(row + [column] if arabic else row)
         sheet.column_dimensions["A"].width = 60
         buf = io.BytesIO()
         wb.save(buf)
@@ -221,6 +295,11 @@ class VendorImport(models.Model):
     # ------------------------------------------------------------------
     def _leaders_read_rows(self):
         """``(headers, [(row_number, {header: text})])`` from the uploaded file."""
+        _typed, headers, rows = self._leaders_read_table()
+        return headers, rows
+
+    def _leaders_read_table(self):
+        """``(typed headers, headers, rows)``: the titles as the vendor typed them, then as column keys."""
         self.ensure_one()
         data = base64.b64decode(self.file or b"")
         if not data:
@@ -257,6 +336,7 @@ class VendorImport(models.Model):
         if not raw_rows:
             raise UserError(_("The file has no header row."))
         header_row, header = raw_rows[0]
+        typed = [_cell_text(h) for h in header]
         headers = [_canon_header(h) for h in header]
         rows = []
         for number, values in raw_rows[1:]:
@@ -267,7 +347,7 @@ class VendorImport(models.Model):
             rows.append((number, record))
         if len(rows) > MAX_ROWS:
             raise UserError(_("The file has more than %s rows; split it.", MAX_ROWS))
-        return headers, rows
+        return typed, headers, rows
 
     def _leaders_count_rows(self):
         try:
@@ -280,12 +360,25 @@ class VendorImport(models.Model):
     # ------------------------------------------------------------------
     @staticmethod
     def _to_number(text):
-        text = (text or "").strip().replace(" ", "")
+        """A number as a person types it: a dot or a comma as the decimal separator, thousands separators,
+        Arabic digits and the Arabic decimal mark are all read."""
+        text = (text or "").strip()
+        for blank in (" ", "\u00a0", "\u202f"):
+            text = text.replace(blank, "")
+        text = text.replace("\u066b", ".").replace("\u066c", ",").replace("\u060c", ",")
         if not text:
             return None
-        if "," in text and "." not in text:
+        if "," in text and "." in text:
+            if text.rfind(",") > text.rfind("."):   # 1.200,50
+                text = text.replace(".", "").replace(",", ".")
+            else:                                    # 1,200.50
+                text = text.replace(",", "")
+        elif "," in text:
             text = text.replace(",", ".")
-        return float(text)
+        value = float(text)
+        if not math.isfinite(value):
+            raise ValueError(text)
+        return value
 
     def _parse_date(self, text):
         text = (text or "").strip().replace("T", " ")
@@ -307,15 +400,15 @@ class VendorImport(models.Model):
             text = raw.get(column, "")
             if not text:
                 if required:
-                    errors.append((column, _("%s is required.", column)))
+                    errors.append((column, _("%s is required.", self._leaders_title(column))))
                 return None
             try:
                 value = self._to_number(text)
             except ValueError:
-                errors.append((column, _("%(column)s must be a number, got '%(value)s'.", column=column, value=text)))
+                errors.append((column, _("%(column)s must be a number, got '%(value)s'.", column=self._leaders_title(column), value=text)))
                 return None
             if minimum is not None and value < minimum:
-                errors.append((column, _("%s cannot be negative.", column)))
+                errors.append((column, _("%s cannot be negative.", self._leaders_title(column))))
                 return None
             return value
 
@@ -351,9 +444,9 @@ class VendorImport(models.Model):
             payload["price"] = number("price")
             payload["stock"] = number("stock")
             clear = (raw.get("clear_discount") or "").lower()
-            if clear not in ("", "yes", "no", "y", "true", "1", "0", "false"):
+            if clear not in ("", "yes", "no", "y", "true", "1", "0", "false", "نعم", "لا"):
                 errors.append(("clear_discount", _("clear_discount must be yes or no.")))
-            payload["clear_discount"] = clear in ("yes", "y", "true", "1")
+            payload["clear_discount"] = clear in ("yes", "y", "true", "1", "نعم")
         # discount
         percent = number("discount_percent", minimum=None)
         sale = number("discount_price", minimum=None)
@@ -365,7 +458,7 @@ class VendorImport(models.Model):
                 try:
                     payload[column] = self._parse_date(text)
                 except ValueError:
-                    errors.append((column, _("%(column)s is not a valid date: '%(value)s'.", column=column, value=text)))
+                    errors.append((column, _("%(column)s is not a valid date: '%(value)s'.", column=self._leaders_title(column), value=text)))
         return payload, errors
 
     # ------------------------------------------------------------------
@@ -535,11 +628,11 @@ class VendorImport(models.Model):
             found = Product.search(base + [(field, "=", value)], limit=3)
             if not found:
                 errors.append((column, _("No published catalog product matches %(column)s '%(value)s'.",
-                                         column=column, value=value)))
+                                         column=self._leaders_title(column), value=value)))
                 return Product
             if len(found) > 1:
                 errors.append((column, _("%(column)s '%(value)s' matches several products; the row is ambiguous.",
-                                         column=column, value=value)))
+                                         column=self._leaders_title(column), value=value)))
                 return Product
             matches[column] = found
         if len(matches) == 2 and matches["barcode"] != matches["internal_reference"]:
@@ -562,6 +655,19 @@ class VendorImport(models.Model):
                 job._leaders_fail_file(_("Unexpected error while reading the file: %s", exc))
         return True
 
+    def _leaders_more_errors(self, payload, found, ctx):
+        """A row with a mistake in a cell is still checked against the rules, so the vendor learns every
+        problem of the row at once and does not fix them one upload at a time. What this finds is only added
+        for columns that have no error yet; the file's own counters (serials, SKUs...) are left untouched."""
+        seen = {column for column, _message in found}
+        try:
+            with self.env.cr.savepoint():
+                scratch = {key: (set(value) if isinstance(value, set) else value) for key, value in ctx.items()}
+                more, _warnings, _resolved = self._leaders_check_rules(dict(payload), scratch)
+        except Exception:  # the row is too incomplete to be checked further: its own errors are enough
+            return []
+        return [(column, message) for column, message in more if column not in seen]
+
     def _leaders_is_example_row(self, raw):
         """Hook: rows copied from a sheet's yellow example lines are skipped."""
         return False
@@ -580,16 +686,18 @@ class VendorImport(models.Model):
         self.ensure_one()
         self.state = "validating"
         self.line_ids.unlink()
-        headers, rows = self._leaders_read_rows()
+        typed, headers, rows = self._leaders_read_table()
         columns = COLUMNS[self.kind]
-        missing = [c for c, req in columns if req and c not in headers]
+        missing = [self._leaders_title(c) for c, req in columns if req and c not in headers]
         if self.kind == "catalog_offers" and "barcode" not in headers and "internal_reference" not in headers:
-            missing.append("barcode / internal_reference")
-        if missing:
-            raise UserError(_("Missing column(s): %s. Download the template for the right headers.",
-                              ", ".join(missing)))
+            missing.append("%s / %s" % (self._leaders_title("barcode"), self._leaders_title("internal_reference")))
         known = {c for c, _r in columns} | {"sku"}  # a code is still accepted, never asked for
-        unknown = [h for h in headers if h and h not in known]
+        unknown = [t for t, h in zip(typed, headers) if h and h not in known]
+        if missing:
+            message = _("Missing column(s): %s. Download the template for the right headers.", ", ".join(missing))
+            if unknown:  # most often the same column, spelled differently
+                message += " " + _("Not recognised in your file: %s.", ", ".join("'%s'" % t for t in unknown))
+            raise UserError(message)
         rows = [(n, r) for n, r in rows
                 if not (r.get("sku") or "").upper().startswith("EXAMPLE-")
                 and not (r.get("name") or "").startswith("EXAMPLE ")
@@ -598,14 +706,22 @@ class VendorImport(models.Model):
         Line = self.env["leaders.vendor.import.line"]
         ctx, vals_list, valid, invalid = {}, [], 0, 0
         for number, raw in rows:
-            payload, errors = self._leaders_normalize_row(self.kind, raw)
             warnings = []
-            if not errors:
-                errors, warnings, _resolved = self._leaders_check_rules(payload, ctx)
-                if not errors and payload.get("image_url") and not self._leaders_image_urls_allowed():
-                    warnings.append(("image_url", self._leaders_image_disabled_message()))
-            messages = [{"column": c, "message": m, "level": "error"} for c, m in errors] + \
-                       [{"column": c, "message": m, "level": "warning"} for c, m in warnings]
+            try:
+                with self.env.cr.savepoint():
+                    payload, errors = self._leaders_normalize_row(self.kind, raw)
+                    if not errors:
+                        errors, warnings, _resolved = self._leaders_check_rules(payload, ctx)
+                        if not errors and payload.get("image_url") and not self._leaders_image_urls_allowed():
+                            warnings.append(("image_url", self._leaders_image_disabled_message()))
+                    else:
+                        errors += self._leaders_more_errors(payload, errors, ctx)
+            except Exception as exc:  # one bad row is reported on its own row; it never fails the whole file
+                _logger.exception("Vendor import %s: row %s could not be checked", self.id, number)
+                payload, warnings = {}, []
+                errors = [("", _("This row could not be checked (%s). Check its values against the template.", exc))]
+            messages = [{"column": c, "message": self._leaders_say(m), "level": "error"} for c, m in errors] + \
+                       [{"column": c, "message": self._leaders_say(m), "level": "warning"} for c, m in warnings]
             if errors:
                 invalid += 1
             else:
@@ -618,7 +734,7 @@ class VendorImport(models.Model):
         log = [_("Validated %(total)s row(s): %(valid)s valid, %(invalid)s with errors.",
                  total=len(rows), valid=valid, invalid=invalid)]
         if unknown:
-            log.append(_("Ignored unknown column(s): %s.", ", ".join(unknown)))
+            log.append(_("Ignored unknown column(s): %s. Check the spelling against the template.", ", ".join(unknown)))
         self.write({"state": "validated", "total_rows": len(rows), "valid_rows": valid,
                     "invalid_rows": invalid, "applied_rows": 0, "failed_rows": 0,
                     "log": "\n".join(log)})
@@ -631,14 +747,19 @@ class VendorImport(models.Model):
         rows = []
         for line in self.line_ids.sorted("row_number"):
             for message in json.loads(line.messages or "[]"):
-                rows.append((line.row_number, message.get("column") or "",
+                rows.append((line.row_number, self._leaders_title(message.get("column") or ""),
                              message.get("level") or "error", message.get("message") or ""))
         return rows
 
     def _leaders_build_error_file(self, fmt):
         self.ensure_one()
-        header = ["row", "column", "level", "message"]
-        rows = self._leaders_error_rows()
+        if self._leaders_is_arabic():
+            header = [_("Row"), _("Column"), _("Level"), _("Message")]
+            levels = {"error": _("Error"), "warning": _("Warning")}
+        else:  # the English file keeps the words it has always had
+            header, levels = ["row", "column", "level", "message"], {}
+        rows = [(row, column, levels.get(level, level), message)
+                for row, column, level, message in self._leaders_error_rows()]
         if fmt == "csv":
             out = io.StringIO()
             writer = csv.writer(out)
@@ -696,13 +817,13 @@ class VendorImport(models.Model):
     def cron_process_imports(self):
         """Validate uploaded files, then apply confirmed imports one batch at a time."""
         for job in self._leaders_lock([("state", "=", "uploaded")], limit=5):
-            job.action_validate()
+            job.with_context(lang=job._leaders_lang()).action_validate()
         remaining = self._leaders_batch_size()
         jobs = self._leaders_lock([("state", "in", ("confirmed", "processing"))])
         for job in jobs:
             if remaining <= 0:
                 break
-            remaining -= job._leaders_process_batch(remaining)
+            remaining -= job.with_context(lang=job._leaders_lang())._leaders_process_batch(remaining)
         if self.search_count([("state", "in", ("uploaded", "confirmed", "processing"))]):
             self._leaders_trigger_cron()
         return True
@@ -804,12 +925,24 @@ class VendorImportLine(models.Model):
     payload = fields.Text(help="The validated row as JSON: the apply step uses exactly this.")
     messages = fields.Text(help="JSON list of {column, message, level}.")
     offer_id = fields.Many2one("leaders.marketplace.offer", ondelete="set null")
+    message_text = fields.Text(string="Problems", compute="_compute_message_text")
+
+    @api.depends("messages", "import_id.kind")
+    def _compute_message_text(self):
+        for line in self:
+            parts = []
+            for message in json.loads(line.messages or "[]"):
+                title = line.import_id._leaders_title(message.get("column") or "")
+                parts.append("%s: %s" % (title, message.get("message")) if title else message.get("message") or "")
+            line.message_text = "\n".join(parts)
 
     def _leaders_add_message(self, column, message, level):
         self.ensure_one()
         messages = json.loads(self.messages or "[]")
-        messages.append({"column": column, "message": message, "level": level})
-        self.messages = json.dumps(messages)
+        entry = {"column": column, "message": message, "level": level}
+        if entry not in messages:   # the rules run again when the row is applied: the same warning is not repeated
+            messages.append(entry)
+            self.messages = json.dumps(messages)
 
     def _leaders_apply(self):
         """Apply one validated row in a savepoint; the rules are re-checked first."""
@@ -818,9 +951,9 @@ class VendorImportLine(models.Model):
         try:
             with self.env.cr.savepoint():
                 payload = json.loads(self.payload or "{}")
-                errors, warnings, resolved = job._leaders_check_rules(payload, {})
+                errors, warnings, resolved = job._leaders_check_rules(payload, {"applying": True})
                 if errors:
-                    raise UserError("; ".join("%s: %s" % (c, m) for c, m in errors))
+                    raise UserError("; ".join("%s: %s" % (job._leaders_title(c), job._leaders_say(m)) for c, m in errors))
                 offer, extra = job._leaders_apply_payload(payload, resolved)
             self.write({"status": "applied", "offer_id": offer.id if offer else False})
             for column, message in warnings + extra:
@@ -856,7 +989,7 @@ class VendorImportApply(models.Model):
                 if offer.state == "active" and offer.product_tmpl_id.marketplace_state == "published":
                     # a live price changes only once the platform approves it
                     if self.env["leaders.change.request"].leaders_propose(offer, {"price": payload["price"]}, {}):
-                        warnings.append(_("The new price waits for the platform's approval."))
+                        warnings.append(("price", _("The new price waits for the platform's approval.")))
                 else:
                     offer.price = payload["price"]
             if payload.get("stock") is not None:
@@ -885,7 +1018,7 @@ class VendorImportApply(models.Model):
                     if image:
                         template_vals["image_1920"] = image
                     else:
-                        warnings.append(("image_url", problem))
+                        warnings.append(("image_url", "'%s': %s" % (payload["image_url"], problem)))
                 else:
                     warnings.append(("image_url", self._leaders_image_disabled_message()))
             if resolved.get("category"):

@@ -15,7 +15,8 @@
                         <field name="leaders_requires_inspection" help="Set automatically when the product is used, its subcategory asks for an inspection and it is not exempted. Such a product is not shown on the website until it is inspected."/>
                         <field name="leaders_inspected" readonly="1" help="Set by the inspection buttons below when the machine matches its listing. Shows the &#x27;inspected&#x27; badge on the website."/>
                         <field name="leaders_inspection_result" help="The result of the platform&#x27;s inspection: the machine matches the listing or not."/>
-                        <field name="leaders_inspection_cost" help="What the vendor paid for the pre-listing inspection. It is added to the price the buyer sees."/>
+                        <field name="leaders_inspection_cost" readonly="leaders_inspection_billed" help="What the vendor pays for the pre-listing inspection. It is charged to the vendor and added to the price the buyer sees."/>
+                        <field name="leaders_inspection_billed"/>
                         <field name="currency_id" invisible="1"/>
                         <field name="leaders_duplicate_ids" widget="many2many_tags" invisible="not leaders_duplicate_ids"
                                decoration-warning="1" help="Other listings with the same model, capacity, year and hours: maybe the same machine listed twice. Check before approving."/>
@@ -23,6 +24,9 @@
                     <div class="d-flex gap-2">
                         <button name="action_leaders_inspection_passed" type="object" string="Inspection matches the listing"
                                 class="btn-primary" invisible="leaders_inspected"/>
+                        <button name="action_leaders_inspection_charge" type="object" string="Charge the vendor for the inspection"
+                                class="btn-primary" confirm="Charge the inspection cost to the vendor?"
+                                invisible="leaders_inspection_result != 'passed' or leaders_inspection_billed or leaders_inspection_cost &lt;= 0"/>
                         <button name="action_leaders_inspection_mismatch" type="object" string="Inspection does not match"
                                 class="btn-secondary"/>
                     </div>

@@ -70,3 +70,6 @@ from . import test_checkout_services
 from . import test_inbox
 from . import test_service_providers
 from . import test_analytics
+from . import test_guide_bugs
+from . import test_vendor_import_language
+from . import test_vendor_import_names

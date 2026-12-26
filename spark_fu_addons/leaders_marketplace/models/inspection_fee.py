@@ -1,7 +1,7 @@
-"""Pre-listing inspection result: the vendor pays the inspection when the product does not match its listing.
+"""Pre-listing inspection result: the vendor pays the inspection, whether the product matches its listing or not.
 
 The admin picks the default way in the settings (deducted from the next settlement, or a separate invoice);
-the reviewer can change the amount and the way for one case in the wizard.
+the reviewer can change the amount and the way for one mismatch case in the wizard.
 """
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError
@@ -13,23 +13,23 @@ class ProductTemplateInspection(models.Model):
     leaders_inspection_cost = fields.Monetary(
         "Inspection cost in the price", currency_field="currency_id", copy=False,
         groups="leaders_marketplace.group_marketplace_reviewer,leaders_marketplace.group_marketplace_manager",
-        help="The pre-listing inspection the vendor paid. It is added to the price the buyer sees (never shown as an "
+        help="The pre-listing inspection the vendor pays. It is added to the price the buyer sees (never shown as an "
              "inspection fee), so the vendor gets it back when the machine sells. Only the platform sees it.")
     leaders_inspection_billed = fields.Boolean(
         "Inspection billed to the vendor", copy=False, readonly=True,
-        help="The inspection cost was already billed to the vendor (when the marketplace bills it separately).")
+        help="The inspection cost was already billed to the vendor.")
     leaders_inspection_result = fields.Selection(
         [("passed", "Matches the listing"), ("mismatch", "Does not match the listing")],
         string="Inspection result", copy=False, readonly=True, tracking=True)
 
     @api.model
     def _leaders_inspection_separate(self):
-        """Setting: the inspection cost is billed to the vendor instead of being added to the price."""
+        """Setting: the inspection cost is left out of the price the buyer sees (the vendor pays it either way)."""
         return self.env["ir.config_parameter"].sudo().get_param("leaders_marketplace.inspection_separate") in (
             "True", "true", "1")
 
     def _leaders_inspection_surcharge(self):
-        """What the inspection adds to the price the buyer sees: its cost, or nothing when it is billed separately."""
+        """What the inspection adds to the price the buyer sees: its cost, or nothing when the setting leaves it out."""
         self.ensure_one()
         if self._leaders_inspection_separate():
             return 0.0
@@ -39,8 +39,12 @@ class ProductTemplateInspection(models.Model):
         self._leaders_check_backoffice("reviewer")
         self.sudo().write({"leaders_inspected": True, "leaders_inspection_result": "passed"})
         self._leaders_log_inspection(_("Inspection: matches the listing"))
-        if self._leaders_inspection_separate():
-            self._leaders_bill_inspection()
+        self._leaders_bill_inspection()
+
+    def action_leaders_inspection_charge(self):
+        """For a cost typed after the inspection passed (the pass button is gone by then)."""
+        self._leaders_check_backoffice("reviewer")
+        self.filtered(lambda t: t.leaders_inspection_result == "passed")._leaders_bill_inspection()
 
     def _leaders_bill_inspection(self):
         """Bill the inspection cost to the vendor, once per product, the way the settings say."""
@@ -57,7 +61,7 @@ class ProductTemplateInspection(models.Model):
             tmpl.write({"leaders_inspection_billed": True})
             tmpl.message_post(body=_("Inspection cost %(amount)s billed to %(vendor)s (%(ref)s).",
                                      amount=tmpl.leaders_inspection_cost, vendor=vendor.display_name,
-                                     ref=charge.display_name))
+                                     ref=wizard._charge_ref(charge)))
 
     def _leaders_log_inspection(self, note):
         """The asset log of a rental machine keeps the result of its last inspection."""
@@ -124,10 +128,15 @@ class InspectionMismatchWizard(models.TransientModel):
         body = _("Inspection does not match the listing: %(reason)s", reason=self.reason)
         if charge:
             body += "\n" + _("Inspection fee %(amount)s charged to %(vendor)s (%(how)s, %(ref)s).",
-                             amount=self.amount, vendor=vendor.display_name, how=how, ref=charge.display_name)
+                             amount=self.amount, vendor=vendor.display_name, how=how,
+                             ref=self._charge_ref(charge))
         tmpl.sudo().message_post(body=body)
         tmpl._leaders_log_inspection(_("Inspection: does not match (%s)", self.reason))
         return {"type": "ir.actions.act_window_close"}
+
+    def _charge_ref(self, charge):
+        """The invoice number, or the wallet reference (a wallet line has no name of its own)."""
+        return charge.display_name if charge._name == "account.move" else charge.reference
 
     def _charge_wallet(self, vendor, matches=False):
         return self.env["leaders.wallet.transaction"].sudo().create({

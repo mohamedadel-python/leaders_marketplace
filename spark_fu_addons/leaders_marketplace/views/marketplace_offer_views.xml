@@ -52,9 +52,9 @@
                     </div>
                     <group>
                         <field name="product_tmpl_id"/>
-                        <field name="product_id"/>
+                        <field name="product_id" domain="[('product_tmpl_id', '=?', product_tmpl_id)]"/>
                         <field name="vendor_id"/>
-                        <field name="seller_sku" readonly="1" invisible="not id"/>
+                        <field name="seller_sku" readonly="1" required="0" invisible="not id"/>
                         <field name="price"/>
                         <field name="currency_id"/>
                         <field name="fbl_enabled" invisible="1"/>

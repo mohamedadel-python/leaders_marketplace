@@ -23,7 +23,7 @@ LATIN = re.compile(r"[٠-٩۰-۹٪]")  # Arabic-Indic digits and the Arabic perc
 MARKUP = re.compile(r"[<>]|\*\*|^#", re.M)
 WEEKDAYS = [("الاثنين", "Monday"), ("الثلاثاء", "Tuesday"), ("الأربعاء", "Wednesday"), ("الخميس", "Thursday"),
             ("الجمعة", "Friday"), ("السبت", "Saturday"), ("الأحد", "Sunday")]
-CONDITION_LABELS = {"new": ("جديد", "New"), "used": ("مستعمل", "Used"), "refurbished": ("مجدد", "Refurbished")}
+CONDITION_LABELS = {"new": ("جديد", "New"), "used": ("مستعمل", "Used")}
 # the sources counted: (key, Arabic name, English name)
 SOURCES = (("listings", "إعلانات المتجر", "Marketplace listings"),
            ("requests", "طلبات العملاء", "Customer requests"),
@@ -359,7 +359,7 @@ class AnalyticsSnapshot(models.Model):
         total = sum(r["value"] for r in fig["conditionRows"])
         if total:
             pct = "%d%%" % round(used * 100.0 / total)
-            add("supply", pct, pct, ("من المعدات المنشورة مستعملة أو مجددة", "of the listed equipment is used or refurbished"),
+            add("supply", pct, pct, ("من المعدات المنشورة مستعملة", "of the listed equipment is used"),
                 ("نسبة المعدات غير الجديدة بين كل ما هو منشور.", "The share of equipment that is not new among all that is listed."))
         add("supply", str(fig["sellers"]), str(fig["sellers"]), ("بائع بيعرض معدات على المتجر", "sellers list equipment here"),
             ("عدد من يعرضون معدات منشورة حالياً.", "The number of sellers with equipment listed now."))

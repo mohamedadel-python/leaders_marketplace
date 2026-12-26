@@ -7,7 +7,7 @@ by a second click), so there is one import path and one set of rules.
 """
 import base64
 
-from odoo import _, fields, models
+from odoo import _, api, fields, models
 from odoo.exceptions import UserError
 
 MAX_FILE_BYTES = 10 * 1024 * 1024
@@ -19,8 +19,8 @@ class VendorImportWizard(models.TransientModel):
 
     vendor_id = fields.Many2one("res.partner", string="Vendor", required=True,
                                 domain=[("is_marketplace_vendor", "=", True), ("vendor_state", "=", "approved")])
-    kind = fields.Selection(selection=lambda self: self.env["leaders.vendor.import"]._fields["kind"].selection,
-                            string="What the sheet contains", required=True, default="new_products")
+    kind = fields.Selection(selection="_selection_kind", string="What the sheet contains", required=True,
+                            default="eq_new_sale")
     template_format = fields.Selection([("xlsx", "Excel (.xlsx)"), ("csv", "CSV")], string="Template format",
                                        default="xlsx", required=True)
     file = fields.Binary(string="Filled sheet")
@@ -28,6 +28,14 @@ class VendorImportWizard(models.TransientModel):
     submit_after_import = fields.Boolean(
         string="Submit for review after import",
         help="New offers (and the products they create) are sent for review once created.")
+
+    @api.model
+    def _selection_kind(self):
+        """The sheets the vendor's own page offers come first; the two old sheets (still accepted) come last."""
+        Import = self.env["leaders.vendor.import"]
+        kinds = Import._fields["kind"]._description_selection(self.env)
+        current = Import._leaders_download_kinds(kinds)
+        return current + [kind for kind in kinds if kind not in current]
 
     def action_download_template(self):
         """The template of the chosen kind, the one the vendor downloads in his own portal."""
