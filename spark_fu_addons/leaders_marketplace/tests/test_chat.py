@@ -671,6 +671,46 @@ class TestChat(HttpCase):
         # no email, no sms: only the list and the push
         self.assertEqual(self.env["mail.mail"].search_count([("email_to", "like", "buyer.example")]), 0)
 
+    def test_opening_the_chat_reads_its_entry_in_the_bell_so_the_next_message_is_told(self):
+        _s, body = self.ask(self.alice, self.p_sub, "hello")
+        thread = self.Thread().browse(int(body["thread"]["id"]))
+        Entry = self.env["leaders.inbox.entry"]
+        thread._leaders_post("vendor", self.owner_sub, "first answer")
+        mine = Entry.search([("user_id", "=", self.alice.id), ("event", "=", "chat_message")])
+        self.assertEqual((len(mine), mine.read), (1, False))
+        # the entry tells which chat it opens
+        _s, inbox = self.call("GET", "/account/inbox", self.alice)
+        self.assertEqual(inbox["items"][0]["threadId"], str(thread.id))
+        self.assertEqual(inbox["items"][0]["kind"], "product")
+        self.assertNotIn("portalUrl", inbox["items"][0])  # a buyer opens it in the app
+        vendor_entry = self.env["leaders.inbox.entry"].search([("user_id", "=", self.owner_sub.id), ("event", "=", "chat_message")])
+        _s, vendor_inbox = self.call("GET", "/account/inbox", self.owner_sub)
+        self.assertEqual(vendor_inbox["items"][0]["portalUrl"].rsplit("/", 2)[-2:], ["messages", str(thread.id)])
+        # the buyer opens the chat: the entry is read, and the vendor's staff entries too when the vendor opens theirs
+        self.call("GET", "/chat/threads/%s" % thread.id, self.alice)
+        self.assertTrue(mine.read)
+        thread.owner_seen = False  # the buyer has gone away from the screen
+        thread._leaders_post("vendor", self.owner_sub, "second answer")
+        fresh = Entry.search([("user_id", "=", self.alice.id), ("event", "=", "chat_message"), ("read", "=", False)])
+        self.assertEqual((len(fresh), fresh.title), (1, "New message from Subco Store"))  # told again
+        vendor_entries = Entry.search([("user_id", "in", (self.owner_sub | self.staff_sub).ids), ("event", "=", "chat_message")])
+        self.assertTrue(vendor_entries and not any(vendor_entries.mapped("read")))
+        thread._leaders_mark_read("vendor")  # one of the vendor's people opens it: it is read for all of them
+        self.assertTrue(all(vendor_entries.mapped("read")))
+
+    def test_the_first_message_sent_again_is_the_same_chat(self):
+        first = self.call("POST", "/chat/threads", self.alice, {"kind": "admin", "text": "I need help", "clientId": "first-1"})
+        again = self.call("POST", "/chat/threads", self.alice, {"kind": "admin", "text": "I need help", "clientId": "first-1"})
+        self.assertEqual((first[0], again[0]), (201, 200))
+        self.assertEqual(first[1]["thread"]["id"], again[1]["thread"]["id"])
+        self.assertEqual(first[1]["message"]["id"], again[1]["message"]["id"])
+        self.assertEqual(self.Thread().search_count([("kind", "=", "admin"), ("user_id", "=", self.alice.id)]), 1)
+        # another id is another chat, and so is the same id from another person
+        other = self.call("POST", "/chat/threads", self.alice, {"kind": "admin", "text": "second subject", "clientId": "first-2"})
+        self.assertNotEqual(other[1]["thread"]["id"], first[1]["thread"]["id"])
+        bob = self.call("POST", "/chat/threads", self.bob, {"kind": "admin", "text": "mine", "clientId": "first-1"})
+        self.assertNotEqual(bob[1]["thread"]["id"], first[1]["thread"]["id"])
+
     def test_nothing_is_sent_to_a_person_who_has_the_chat_open(self):
         _s, body = self.ask(self.alice, self.p_sub, "hello")
         thread = self.Thread().browse(int(body["thread"]["id"]))

@@ -1,6 +1,6 @@
 """The notification list of the app's bell: what the pushes carried, kept for the person to read later.
 
-``GET /account/inbox`` (paged, newest first), ``POST /account/inbox/<id>/read`` and ``POST /account/inbox/read-all``.
+``GET /account/inbox`` (paged, newest first; a chat entry carries its ``threadId``, ``kind`` and, for a vendor, ``portalUrl``), ``POST /account/inbox/<id>/read`` and ``POST /account/inbox/read-all``.
 New routes; nothing that exists changes (``/account/notifications`` stays the notification settings).
 """
 from odoo import http
@@ -45,6 +45,16 @@ class StorefrontInbox(http.Controller):
             item = {"id": str(entry.id), "event": entry.event or "", "title": title, "body": body}
             if entry.reference:
                 item["reference"] = entry.reference
+            if entry.event in ("chat_message", "chat_status") and entry.res_id:
+                # the chat the entry opens, as the push says it
+                thread = request.env["leaders.chat.thread"].sudo().browse(entry.res_id).exists()
+                item["threadId"] = str(entry.res_id)
+                if thread:
+                    item["kind"] = thread.kind
+                    party = thread._leaders_party_of(user)
+                    url = request.env["leaders.chat.notify"]._portal_url(thread, party) if party else ""
+                    if url:
+                        item["portalUrl"] = url
             item.update(read=bool(entry.read), createdAt=iso(entry.create_date))
             items.append(item)
         return json_response({"items": items, "totalCount": Entry.search_count(domain), "page": page, "pageSize": size,

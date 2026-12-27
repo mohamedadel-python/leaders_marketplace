@@ -495,6 +495,22 @@ class LeadersChatThread(models.Model):
         if last and (party != "admin" or self._leaders_admin_can_write()):  # the management only looking in leaves it unread
             vals["%s_read_id" % party] = last.id
         self.sudo().write(vals)
+        self._leaders_read_bell(party)
+
+    def _leaders_read_bell(self, party):
+        """The bell keeps one entry for the chat while it is unread, and a new message sends no push until it is read:
+        opening the chat reads it, for everybody who shares the chat."""
+        self.ensure_one()
+        if party == "admin":
+            return
+        if party == "vendor" or (self.kind == "admin" and self.vendor_id):
+            users = self._leaders_vendor_users(self.vendor_id)
+        else:
+            users = self.user_id.sudo()
+        if users:
+            self.env["leaders.inbox.entry"].sudo().search([
+                ("user_id", "in", users.ids), ("event", "in", ("chat_message", "chat_status")), ("res_model", "=", self._name),
+                ("res_id", "=", self.id), ("read", "=", False)]).write({"read": True})
 
     def _leaders_is_watching(self, party):
         self.ensure_one()
@@ -503,9 +519,25 @@ class LeadersChatThread(models.Model):
 
     # ------------------------------------------------------------------ starting a chat
     @api.model
+    def _leaders_started_with(self, user, client_uid):
+        """``(chat, message)`` when this first message was already sent (the app tries again after a bad connection),
+        else None. Two tries at the same moment wait for each other."""
+        if not client_uid:
+            return None
+        client_uid = client_uid[:64]
+        self.env.cr.execute("SELECT pg_advisory_xact_lock(hashtext(%s))", ["chat_start:%s:%s" % (user.id, client_uid)])
+        message = self.env["leaders.chat.message"].sudo().search([
+            ("client_uid", "=", client_uid), ("author_id", "=", user.id), ("side", "=", "owner"),
+            ("thread_id.kind", "=", "admin")], limit=1)
+        return (message.thread_id, message) if message else None
+
+    @api.model
     def _leaders_start_admin(self, user, prepared, client_uid=None):
         """A buyer or a vendor starts a chat with the management: ``(chat, first message)``. The vendor's chat
         belongs to the vendor."""
+        found = self._leaders_started_with(user, client_uid)
+        if found:
+            return found
         vendor = self._leaders_vendor_of(user)
         thread = self.sudo().create({"kind": "admin", "user_id": user.id, "vendor_id": vendor.id or False,
                                      "state": "new", "last_message_date": fields.Datetime.now()})

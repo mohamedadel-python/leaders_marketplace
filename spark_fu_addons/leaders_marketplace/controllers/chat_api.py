@@ -222,8 +222,9 @@ class StorefrontChat(http.Controller):
             prepared = Thread._leaders_prepare(text, files)
             with request.env.cr.savepoint():  # a chat that cannot take its first message is not kept
                 if kind == "admin":
-                    thread, message = Thread._leaders_start_admin(user, prepared, client)
-                    created = True
+                    found = Thread._leaders_started_with(user, client)
+                    thread, message = found or Thread._leaders_start_admin(user, prepared, client)
+                    created = not found  # the same first message sent again is the same chat
                 else:
                     tmpl = _product(body.get("productId"))
                     vendor = _seller(tmpl, body.get("offerId"))
